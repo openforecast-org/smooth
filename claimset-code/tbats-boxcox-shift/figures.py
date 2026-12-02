@@ -65,7 +65,7 @@ def figure_pairs(study, out):
     ax.text(len(LAMBDAS) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
     ax.set_ylim(-16, -4)
     ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
-    ax.set_ylabel("largest relative difference\nbetween the two fits")
+    ax.set_ylabel("largest scaled difference\nbetween the two fits")
     ax.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "estimated"
                                         for lam in LAMBDAS])
     ax.set_xlabel("$\\lambda$")
@@ -94,7 +94,7 @@ def figure_optimiser(study, out):
     ax.text(len(fits) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
     ax.set_ylim(-16, -4)
     ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
-    ax.set_ylabel("largest relative difference\nbetween the two fits")
+    ax.set_ylabel("largest scaled difference\nbetween the two fits")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     bottom.set_ylim(0, 1)
     bottom.set_yticks([0, 0.5, 1], ["0", "50%", "100%"])

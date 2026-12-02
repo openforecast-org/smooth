@@ -56,23 +56,36 @@ DEFINITIONS = [
      "definition": "The transform of the data that TBATS is fitted to, as smooth implements it "
      "(python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and "
      "the Box-Cox parameter $\\lambda \\in [0, 1]$,\n\n"
-     "$$z_t = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\ "
-     "\\log y_t, & \\lambda = 0, \\end{cases} \\qquad "
-     "y_t = \\begin{cases} \\max(\\lambda z_t + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda \\le 1, \\\\ "
-     "\\exp(z_t), & \\lambda = 0, \\end{cases}$$\n\n"
-     "the second being the inverse applied to fitted values, forecasts and their bounds. The floor at "
-     "zero is smooth's rule where the inverse is undefined. "
-     "The Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
+     "$$z_t = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] "
+     "\\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\n"
+     "and its inverse, applied to fitted values, forecasts and their bounds,\n\n"
+     "$$y_t = \\left\\{ \\begin{array}{ll} \\max(\\lambda z_t + 1, 0)^{1/\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] "
+     "\\exp(z_t), & \\lambda = 0. \\end{array} \\right.$$\n\n"
+     "The floor at zero is smooth's rule where the inverse is undefined. The Jacobian "
+     "$\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
     {"id": "D9", "term": "shifted Box-Cox transform", "short": "SBC", "kind": "method",
      "definition": "The [[D8:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n"
-     "$$\\tilde{z}_t = z_t + \\lambda = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, "
-     "& 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad "
-     "y_t = \\begin{cases} \\max(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0)^{\\frac{1}{\\lambda}}, "
-     "& 0 < \\lambda < 1, \\\\ \\tilde{z}_t, & \\lambda = 1, \\\\ \\exp(\\tilde{z}_t), & \\lambda = 0, "
-     "\\end{cases}$$\n\n"
+     "$$\\tilde{z}_t = z_t + \\lambda = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, "
+     "& 0 < \\lambda \\le 1, \\\\[6pt] \\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\n"
+     "with the inverse\n\n"
+     "$$y_t = \\left\\{ \\begin{array}{ll} \\max\\big(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0\\big)^{1/\\lambda}, "
+     "& 0 < \\lambda < 1, \\\\[6pt] \\tilde{z}_t, & \\lambda = 1, \\\\[6pt] \\exp(\\tilde{z}_t), & \\lambda = 0, "
+     "\\end{array} \\right.$$\n\n"
      "so that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the "
      "logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that "
      "of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."},
+    {"id": "D25", "term": "linear single-source-of-error state space model", "short": "SSOE model",
+     "kind": "method", "source": "B3",
+     "definition": "A model of data $z_t$, $t = 1, \\dots, T$,\n\n"
+     "$$\\begin{aligned} z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ "
+     "\\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\n"
+     "with $\\mathbf{v}_t$ the state vector, $\\mathbf{w}$ the measurement vector, $\\mathbf{F}$ the transition "
+     "matrix and $\\mathbf{g}$ the persistence vector, set by the parameters $\\boldsymbol{\\theta}$ together "
+     "with the scale of the errors $\\epsilon_t$, and initial states $\\mathbf{v}_0$. Given them, the filter "
+     "computes the fitted values $\\hat{z}_t = \\mathbf{w}'\\mathbf{v}_{t-1}$, the errors "
+     "$e_t = z_t - \\hat{z}_t$ and the states $\\mathbf{v}_t = \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}e_t$. "
+     "ETS, ARIMA, regression and TBATS in smooth are of this form, with states of several lags stacked into one "
+     "vector."},
     {"id": "D22", "term": "ADAM framework", "kind": "theory", "source": "B4",
      "definition": "The single-source-of-error state-space framework of smooth, in which TBATS and ADAM are "
      "implemented."},
@@ -158,7 +171,7 @@ DEFINITIONS = [
 ]
 RN1_ROWS = {"C1": ["E1.T1.r1"], "C2": ["E1.T1.r2"], "C3": ["E1.T2.r1"], "C4": ["E1.T2.r2"]}
 RECORD_TERMS = ("D16", "D19")  # from the record: evaluation at identical parameters, ADAM on transformed data
-ORDER = ["D8", "D9", "D22", "D10", "D23", "D11", "D12", "D16", "D19", "D17", "D13", "D18", "D14", "D24",
+ORDER = ["D8", "D9", "D22", "D25", "D10", "D23", "D11", "D12", "D16", "D19", "D17", "D13", "D18", "D14", "D24",
          "D20", "D21", "D15"]
 MARKERS = {"[[D9:SBC]]": "[[D9:shifted Box-Cox transform]]", "[[D8:BC]]": "[[D8:Box-Cox transform]]",
            "[[D13:maximum relative difference]]": "[[D13:maximum scaled difference (four measures)]]",
@@ -294,34 +307,66 @@ def rn6_evidence():
                         "rows": rows}]}
 
 
-PROOF_STEPS = [
-    ("S1", "Lemma 1. If the data move to $z_t + c$ and the initial states to $\\mathbf{v}_0 + c\\mathbf{u}$, "
-     "with $\\mathbf{w}'\\mathbf{u} = 1$ and $\\mathbf{F}\\mathbf{u} = \\mathbf{u}$, then for every $t$ the "
-     "fitted value is $\\hat{z}_t + c$, the error is $e_t$ and the states are $\\mathbf{v}_t + c\\mathbf{u}$; "
-     "the $h$-step forecasts move by $c$, as $\\mathbf{F}^{h-1}\\mathbf{u} = \\mathbf{u}$.", ["C14"], "induction"),
-    ("S2", "Lemma 2. Least squares on an intercept and regressors moves the intercept by $c$ and leaves the "
-     "other coefficients: $(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = "
-     "\\hat{\\boldsymbol{\\beta}} + c\\,\\mathbf{e}_1$.", [], "linearity of least squares"),
-    ("S3", "Lemma 3. Backcasting runs the recursions of S1 with $\\mathbf{F}$ over the reversed data, with "
-     "turns and a sign flip of the trend that keep $\\mathbf{u}$, so states moved by $c\\mathbf{u}$ stay "
-     "moved by $c\\mathbf{u}$; initial states built by S2 or by backcasting satisfy condition (ii).",
-     ["S1", "S2", "C15"], "induction"),
-    ("S4", "Theorem. Under conditions (i) to (iii) the errors are the same for every parameter value, so the loss is the "
-     "same function of the parameters, and its minimiser, the information criteria and the selected structure "
-     "are the same; the fitted values and forecasts at the minimiser move by $c$.",
-     ["S1", "S3", "C14", "C15", "C16"], "substitution"),
-    ("S5", "Corollary. smooth's TBATS has $w_1 = 1$ and the level's column of $\\mathbf{F}$ equal to "
-     "$\\mathbf{e}_1$, initial states by backcasting or by a global regression with an intercept plus "
-     "deviations, and losses of the errors plus the Jacobian $(\\lambda - 1)\\sum_t \\log y_t$; so S4 applies "
-     "with $\\mathbf{u} = \\mathbf{e}_1$ and $c = \\lambda$ pointwise in $\\lambda$, and the inverse of the "
-     "[[D9:shifted Box-Cox transform]] maps $\\hat{z} + \\lambda$ to the inverse of the "
-     "[[D8:Box-Cox transform]] at $\\hat{z}$, except where the latter floors at zero at $\\lambda = 1$. The "
-     "gradient initialisation, an iterative solve sensitive to rounding, is left out.", ["S4", "D8", "D9", "D10"],
-     "substitution"),
-    ("S6", "Counterexamples. Regression without an intercept: the errors move by "
-     "$c\\left(1 - x_t \\frac{\\sum x_t}{\\sum x_t^2}\\right)$. ARMA(1,1) without a constant: the first error "
-     "moves by $c(1 - \\phi)$, and the minimised conditional sum of squares differs between $z_t$ and "
-     "$z_t + c$.", [], "computation"),
+THEOREM_PROOF = [  # C5: by C14 (i), C15 (ii), C16 (iii)
+    ("S1", "The initial states of the model fitted to $z_t + c$ are $\\mathbf{v}_0 + c\\mathbf{u}$.", ["C15"],
+     "assumption"),
+    ("S2", "If its states at $t - 1$ are $\\mathbf{v}_{t-1} + c\\mathbf{u}$, its fitted value and error at $t$ "
+     "are\n\n$$\\hat{z}'_t = \\mathbf{w}'(\\mathbf{v}_{t-1} + c\\mathbf{u}) = \\hat{z}_t + c, \\qquad "
+     "e'_t = (z_t + c) - (\\hat{z}_t + c) = e_t.$$", ["C14", "D25"], "substitution"),
+    ("S3", "Its states at $t$ are then\n\n$$\\mathbf{v}'_t = \\mathbf{F}(\\mathbf{v}_{t-1} + c\\mathbf{u}) + "
+     "\\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from S1, its errors are $e_t$ "
+     "and its states $\\mathbf{v}_t + c\\mathbf{u}$ for every $t$.", ["S1", "S2", "C14"], "induction"),
+    ("S4", "Its point forecasts are\n\n$$\\hat{z}'_{T+h} = \\mathbf{w}'\\mathbf{F}^{h-1}(\\mathbf{v}_T + "
+     "c\\mathbf{u}) = \\hat{z}_{T+h} + c,$$\n\nsince $\\mathbf{F}^{h-1}\\mathbf{u} = \\mathbf{u}$ and "
+     "$\\mathbf{w}'\\mathbf{u} = 1$.", ["S3", "C14"], "substitution"),
+    ("S5", "S1 to S3 hold for every parameter vector $\\boldsymbol{\\theta}$; the scale is a function of the "
+     "errors, and the loss depends on the data only through the errors and terms free of $c$, so\n\n"
+     "$$L'(\\boldsymbol{\\theta}) = L(\\boldsymbol{\\theta}) \\quad \\text{for every } \\boldsymbol{\\theta}.$$",
+     ["S3", "C16"], "substitution"),
+    ("S6", "Hence the minimiser, the minimum and every information criterion are the same, and so is any "
+     "structure they select; at the minimiser the fitted values and forecasts move by $c$.",
+     ["S5", "S2", "S4"], "substitution"),
+]
+COROLLARY_PROOF = [  # C6: applies C5 to TBATS
+    ("T1", "In smooth's TBATS $w_1 = 1$, and the level's column of $\\mathbf{F}$ is $\\mathbf{e}_1$: the trend "
+     "(damped by $\\phi$), trigonometric, ARMA and regressor states load on their own columns only. So condition "
+     "(i) holds with $\\mathbf{u} = \\mathbf{e}_1$.", ["D10"], "inspection of structure.py and fitter.py"),
+    ("T2", "For a design matrix $\\mathbf{X}$ whose first column is $\\mathbf{1}$,\n\n"
+     "$$(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\boldsymbol{\\beta}} + "
+     "c\\,\\mathbf{e}_1,$$\n\nso the initial states of the optimal and two-stage initialisations, the global "
+     "regression's coefficients with the intercept on the level plus estimated deviations, move by "
+     "$c\\mathbf{e}_1$.", ["D10"], "linearity of least squares"),
+    ("T3", "Backcasting (initialisations backcasting and complete) runs the filter with $\\mathbf{F}$ over the "
+     "reversed data from the states of a forward pass, with turns and a diagonal sign flip $\\mathbf{S}$ of the "
+     "trend between passes, $\\mathbf{S}\\mathbf{e}_1 = \\mathbf{e}_1$; by the filter argument of C5 each pass "
+     "maps states moved by $c\\mathbf{e}_1$ to states moved by $c\\mathbf{e}_1$, so condition (ii) holds.",
+     ["T1", "T2", "C5"], "induction"),
+    ("T4", "The loss is the negative log-likelihood of the errors, of a location family with a scale, plus the "
+     "Jacobian term\n\n$$(\\lambda - 1)\\sum_{t=1}^{T} \\log y_t,$$\n\nwhich depends on the data $y_t$ and not on "
+     "the transformed data, or one of the built-in losses of the errors; the selections of harmonics, ARMA "
+     "orders and outliers use the errors or the global regression. So condition (iii) holds.",
+     ["D10", "D8"], "inspection of fitter.py and tbats_model.py"),
+    ("T5", "Since $\\tilde{z}_t = z_t + \\lambda$, for each $\\lambda$ C5 applies with $c = \\lambda$: the loss "
+     "is the same function of the other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ "
+     "included, and the joint minimiser is the same.", ["T1", "T3", "T4", "C5", "D9"], "substitution"),
+    ("T6", "At the minimiser the transformed fitted values and forecasts are $\\hat{z} + \\lambda$, and\n\n"
+     "$$\\lambda\\big((\\hat{z} + \\lambda) - \\lambda\\big) + 1 = \\lambda\\hat{z} + 1,$$\n\nso for "
+     "$0 < \\lambda < 1$ the two inverses agree, floor included; at $\\lambda = 0$ both are $\\exp(\\hat{z})$; at "
+     "$\\lambda = 1$ the shifted inverse is $\\hat{z} + 1$ and the Box-Cox inverse $\\max(\\hat{z} + 1, 0)$, "
+     "equal where $\\hat{z} \\ge -1$.", ["T5", "D8", "D9"], "substitution"),
+]
+COUNTEREXAMPLE_PROOF = [  # C7
+    ("U1", "For the regression $z_t = \\beta x_t + \\epsilon_t$ without an intercept, $w_t = x_t$ and no "
+     "direction satisfies $w_t u = 1$ for every $t$ unless every $x_t$ is equal; least squares gives\n\n"
+     "$$\\hat{\\beta}(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\beta}(\\mathbf{z}) + c\\,\\frac{\\sum_t x_t}{\\sum_t "
+     "x_t^2},$$\n\nso the errors move by\n\n$$c\\left(1 - x_t\\,\\frac{\\sum_s x_s}{\\sum_s x_s^2}\\right),$$\n\n"
+     "which is not zero unless every $x_t$ is equal.", ["D25"], "computation"),
+    ("U2", "For the ARMA(1,1) $z_t = \\phi z_{t-1} + \\epsilon_t + \\theta\\epsilon_{t-1}$ without a constant, "
+     "stationary with $|\\phi| < 1$, the transition matrix has no eigenvalue 1, so no direction $\\mathbf{u}$ has "
+     "$\\mathbf{F}\\mathbf{u} = \\mathbf{u}$; with $z_0$ given and $\\epsilon_0 = 0$,\n\n"
+     "$$e_1(\\mathbf{z} + c) - e_1(\\mathbf{z}) = c(1 - \\phi) \\neq 0,$$\n\nand in the form with free initial "
+     "states the change of the errors tends to $\\frac{c(1 - \\phi)}{1 + \\theta}$, which no move of the initial "
+     "states removes.", ["D25"], "computation"),
 ]
 CONDITIONS = [
     ("C14", "The state-space model has a state direction $\\mathbf{u}$ with $\\mathbf{w}'\\mathbf{u} = 1$ and "
@@ -375,18 +420,18 @@ EXTRA = {  # per claim: name, summary, role, scope, strength or verification, re
            {**TBATS_SCOPE, "conditions": ["Box-Cox parameter lambda estimated in [0, 1]"]}, "moderate",
            "All three equivalence tests and the bound on divergent series met the planned rule, the bound only "
            "just, with 90 simulated series (L5, L2).", [("supports", "C2")], ["C17", "C18", "C19"]),
-    "C5": ("A constant added to the data leaves a state-space fit unchanged", "If a model has a state that "
+    "C5": ("Theorem: a constant added to the data leaves a state space fit unchanged", "If a model has a state that "
            "absorbs a constant, and its initial states follow the data, adding a constant to the data changes "
            "no estimate and moves fitted values and forecasts by that constant.", "principal", FORMAL_SCOPE,
            None, None, [], ["C14", "C15", "C16"]),
-    "C6": ("The shifted Box-Cox transform gives TBATS the same loss", "For TBATS, adding the Box-Cox parameter "
+    "C6": ("Corollary: the shifted Box-Cox transform gives TBATS the same loss", "For TBATS, adding the Box-Cox parameter "
            "to the transformed data leaves the loss, its minimum and the fit at the minimum unchanged, under "
            "four of its five initialisations.", "principal",
            {"population": "smooth's Python TBATS (version 1.3.0)",
             "excludes": ["the gradient initialisation", "initial states or parameters provided by the user",
                          "losses written by the user", "occurrence models"]},
            None, None, [], ["C14", "C15", "C16"]),
-    "C7": ("Without an absorbing state, a constant changes the fit", "A regression without an intercept or an "
+    "C7": ("Counterexamples: without an absorbing state, a constant changes the fit", "A regression without an intercept or an "
            "ARMA without a constant fits a shifted series differently.", "secondary", FORMAL_SCOPE, None, None,
            [("qualifies", "C5")], []),
     "C8": ("Not identical to 1e-11 at the same parameters", "Evaluated at the same parameters, the two "
@@ -571,6 +616,8 @@ def complete(d, out_dir):
     ids = lambda runs: [e["id"] for e in ev if set(e["lab_runs"]) & runs]  # noqa: E731
     pointers = {f"{e}.{k}": f"E1.{k}" for e in ids({"RN1"}) for k in ("T1", "T2", "T3")}
     cas, p1 = merge(ev, ids({"RN3"}), "E5", {"profile": "simulation", "parameters": "A3", "runs": 1,
+                                            "setup": {"studied": ["D25", "D8", "D9"], "procedure": ["D10"],
+                                                      "lens": ["D13"]},
                                             "model": "computer-algebra and numerical checks of the proof's steps"})
     cas2, p2 = merge(ev, ids({"RN9"}), "E6", {"profile": "simulation", "parameters": "A3", "runs": 1,
                                              "model": "computer-algebra and numerical checks of the corollary"})
@@ -584,10 +631,14 @@ def complete(d, out_dir):
     for e in (cas, cas2, opt, adam):
         e.pop("design", None)
         e["artefacts"] = ["A1", "A3"]
-    proof = {"id": "E14", "profile": "formal", "foundation": "linear algebra and least squares over the reals",
-             "assumptions": ["C14", "C15", "C16"], "availability": {"level": "public"}, "artefacts": ["A5"],
-             "description": "The proof of claimset-code/tbats-boxcox-shift/proof.md (A5), step by step.",
-             "steps": [{"id": i, "statement": s, "by": by, "rule": rule} for i, s, by, rule in PROOF_STEPS]}
+    proof = lambda eid, steps, assumptions, text: {  # noqa: E731
+        "id": eid, "profile": "formal", "foundation": "linear algebra and least squares over the reals",
+        "assumptions": assumptions, "availability": {"level": "public"}, "artefacts": ["A5"], "description": text,
+        "steps": [{"id": i, "statement": st, "by": by, "rule": rule} for i, st, by, rule in steps]}
+    proofs = [proof("E14", THEOREM_PROOF, ["C14", "C15", "C16"], "The proof of the theorem, as in A5."),
+              proof("E16", COROLLARY_PROOF, ["C14", "C15", "C16"], "The proof of the corollary for TBATS, as in A5: "
+                    "TBATS meets the three conditions, and the inverses map the shifted fit back."),
+              proof("E17", COUNTEREXAMPLE_PROOF, [], "The counterexamples, as in A5.")]
     big |= {t["id"] for t in cas2["tables"] if [r["values"] for r in t.get("rows", [])] ==
             [r["values"] for r in next(x for x in cas["tables"] if x["id"] == "T1").get("rows", [])]}
     cas2["tables"] = [t for t in cas2["tables"] if t["id"] not in big]
@@ -612,7 +663,7 @@ def complete(d, out_dir):
     dropped = {k for k, v in p2.items() if v.split(".")[-1] in big}
     p2 = {k: v for k, v in p2.items() if k not in dropped}
     pointers.update({**p1, **p2, **p3, **p4})
-    d["evidence"] = [e1, cas, cas2, opt, adam, proof, rn6_evidence()]
+    d["evidence"] = [e1, cas, cas2, opt, adam, *proofs, rn6_evidence()]
     d["references"] = [{"id": b, "target": doi, "id_type": "doi"} for b, doi in REFERENCES]
     record = {x["id"]: x for x in d["definitions"] if x["id"] in RECORD_TERMS}
     record["D16"]["definition"] = record["D16"]["definition"].replace(
@@ -622,6 +673,15 @@ def complete(d, out_dir):
     claims = []
     for c in d["claims"]:
         name, summary, role, scope, strength, rationale, relations, assumptions = EXTRA[c["id"]]
+        if c["id"] == "C5":
+            c["statement"] = c["statement"].replace(
+                "For a linear single-source-of-error state-space model of data $z_t$, $z_t = \\mathbf{w}' "
+                "\\mathbf{v}_{t-1} + \\epsilon_t$ and $\\mathbf{v}_t = \\mathbf{F} \\mathbf{v}_{t-1} + "
+                "\\mathbf{g} \\epsilon_t$, with",
+                "For a [[D25:linear single-source-of-error state space model]] of data $z_t$,\n\n$$\\begin{aligned} "
+                "z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ \\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} "
+                "+ \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\nwith")
+            c["about"]["subject"] = "D25"
         c.update({"statement": typeset(c["statement"]), "name": name, "summary": summary, "role": role,
                   "scope": scope, "assumptions": assumptions})
         repoint(c, pointers)
@@ -647,7 +707,8 @@ def complete(d, out_dir):
             for sup in c["support"]:
                 sup["results"] = [r for r in sup.get("results", []) if ".R" not in r]
             c["type"] = "formal"
-            c["support"] = [{"kind": "formal_proof", "evidence": "E14"}] + c["support"]
+            c["support"] = [{"kind": "formal_proof", "evidence": {"C5": "E14", "C6": "E16", "C7": "E17"}[c["id"]]}] \
+                + c["support"]
             c["verification"] = "unchecked"
             c.pop("assessments", None)
         else:

@@ -485,16 +485,17 @@ OPEN_QUESTIONS = [
 ]
 SUMMARY = (
     "The Box-Cox transform used by TBATS subtracts 1 from the data at lambda = 1 instead of leaving them "
-    "unchanged. This study asks whether adding lambda to the transform, which makes it the identity at "
-    "lambda = 1 and keeps it continuous in lambda, changes the fitted model. A proof shows that for any linear "
-    "state-space model with a state that absorbs a constant, such as a level or an intercept, and initial "
-    "states that follow the data, adding a constant to the data leaves the errors, the likelihood, the "
-    "estimates and the selected model unchanged; TBATS meets these conditions. On simulated positive series, "
-    "TBATS gave the same fits with both transforms, with scaled differences far below one in a million, the "
-    "planned tolerance, which come from rounding, carried further by the optimiser. ADAM's ETS and ARIMA models with backcast initial "
-    "states, and a regression with an intercept, behaved the same; models without such a state, and models "
-    "whose absorbing state the optimiser estimates, did not. The constant in the transform can therefore be "
-    "chosen freely, for instance to make lambda = 1 leave the data untransformed."
+    "unchanged. This study asks whether adding lambda to the transform, which makes it the identity at lambda = 1 "
+    "and keeps it continuous in lambda, changes the fitted model. A proof shows that for any linear state space "
+    "model with a state that absorbs a constant, such as a level or an intercept, and initial states that follow "
+    "the data, adding a constant to the data leaves the errors, the likelihood, the estimates and the selected "
+    "model unchanged. TBATS meets these conditions under four of its five initialisations. On simulated positive "
+    "series, TBATS gave the same fits with both transforms, with scaled differences far below one in a million, "
+    "the planned tolerance. These differences come from rounding, carried further by the optimiser. ADAM's ETS "
+    "and ARIMA models with backcast initial states, and a regression with an intercept, behaved the same; models "
+    "without such a state, and models whose absorbing state the optimiser estimates, did not. Adding a constant "
+    "to the transform therefore does not change the fit, so the constant can be chosen to make lambda = 1 leave "
+    "the data untransformed."
 )
 
 

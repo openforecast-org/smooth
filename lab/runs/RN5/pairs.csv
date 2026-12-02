@@ -1,0 +1,17 @@
+scenario,seed,lambda,initial,model,direction,failed,loglik,scaled,differs
+"ETS(M,N,M)",99,0.5,backcasting,"ETS(A,N,N)",True,,0.0,0.0,False
+"ETS(M,N,M)",99,0.5,backcasting,"ETS(A,Ad,A)",True,,0.0,2.3699483614240392e-14,False
+"ETS(M,N,M)",99,0.5,backcasting,"ARIMA(0,1,1)",True,,0.0,6.855889180506845e-15,False
+"ETS(M,N,M)",99,0.5,backcasting,"ARMA(1,1) with a constant",True,,5.902237106170105e-06,0.002508013767523692,True
+"ETS(M,N,M)",99,0.5,backcasting,regression with an intercept,True,,2.842170943040401e-14,2.9925648441828357e-15,False
+"ETS(M,N,M)",99,0.5,backcasting,"ARMA(1,1) without a constant",False,,0.002267182820759217,0.01217404668667606,True
+"ETS(M,N,M)",99,0.5,backcasting,AR(1) without a constant,False,,0.0022250445025235877,0.009859543984676946,True
+"ETS(M,N,M)",99,0.5,backcasting,regression without an intercept,False,,3.269049516605037,0.35210199054367375,True
+"ETS(M,N,M)",99,0.5,optimal,"ETS(A,N,N)",True,,2.660250544295195e-06,0.0015428756068740816,True
+"ETS(M,N,M)",99,0.5,optimal,"ETS(A,Ad,A)",True,,0.600039417846908,0.3710115823488059,True
+"ETS(M,N,M)",99,0.5,optimal,"ARIMA(0,1,1)",True,,1.339618194151626e-07,0.0009870679148789826,True
+"ETS(M,N,M)",99,0.5,optimal,"ARMA(1,1) with a constant",True,,24.290746934144863,2.1675321638824165,True
+"ETS(M,N,M)",99,0.5,optimal,regression with an intercept,True,,2.842170943040401e-14,2.9925648441828357e-15,False
+"ETS(M,N,M)",99,0.5,optimal,"ARMA(1,1) without a constant",False,,0.022234043609600462,0.25043290229958826,True
+"ETS(M,N,M)",99,0.5,optimal,AR(1) without a constant,False,,0.002242193249230695,0.006360420594982233,True
+"ETS(M,N,M)",99,0.5,optimal,regression without an intercept,False,,3.269049516605037,0.35210199054367375,True

@@ -1,0 +1,32 @@
+absolute log-likelihood difference by model {'model': 'ETS(A,N,N)', 'initial': 'backcasting'} 0.0
+scaled difference by model {'model': 'ETS(A,N,N)', 'initial': 'backcasting'} 0.0
+absolute log-likelihood difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'backcasting'} 0.0
+scaled difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'backcasting'} 2.3699483614240392e-14
+absolute log-likelihood difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'backcasting'} 0.0
+scaled difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'backcasting'} 6.855889180506845e-15
+absolute log-likelihood difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'backcasting'} 5.902237106170105e-06
+scaled difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'backcasting'} 0.002508013767523692
+absolute log-likelihood difference by model {'model': 'regression with an intercept', 'initial': 'backcasting'} 2.842170943040401e-14
+scaled difference by model {'model': 'regression with an intercept', 'initial': 'backcasting'} 2.9925648441828357e-15
+absolute log-likelihood difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'backcasting'} 0.002267182820759217
+scaled difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'backcasting'} 0.01217404668667606
+absolute log-likelihood difference by model {'model': 'AR(1) without a constant', 'initial': 'backcasting'} 0.0022250445025235877
+scaled difference by model {'model': 'AR(1) without a constant', 'initial': 'backcasting'} 0.009859543984676946
+absolute log-likelihood difference by model {'model': 'regression without an intercept', 'initial': 'backcasting'} 3.269049516605037
+scaled difference by model {'model': 'regression without an intercept', 'initial': 'backcasting'} 0.35210199054367375
+absolute log-likelihood difference by model {'model': 'ETS(A,N,N)', 'initial': 'optimal'} 2.660250544295195e-06
+scaled difference by model {'model': 'ETS(A,N,N)', 'initial': 'optimal'} 0.0015428756068740816
+absolute log-likelihood difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'optimal'} 0.600039417846908
+scaled difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'optimal'} 0.3710115823488059
+absolute log-likelihood difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'optimal'} 1.339618194151626e-07
+scaled difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'optimal'} 0.0009870679148789826
+absolute log-likelihood difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'optimal'} 24.290746934144863
+scaled difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'optimal'} 2.1675321638824165
+absolute log-likelihood difference by model {'model': 'regression with an intercept', 'initial': 'optimal'} 2.842170943040401e-14
+scaled difference by model {'model': 'regression with an intercept', 'initial': 'optimal'} 2.9925648441828357e-15
+absolute log-likelihood difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'optimal'} 0.022234043609600462
+scaled difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'optimal'} 0.25043290229958826
+absolute log-likelihood difference by model {'model': 'AR(1) without a constant', 'initial': 'optimal'} 0.002242193249230695
+scaled difference by model {'model': 'AR(1) without a constant', 'initial': 'optimal'} 0.006360420594982233
+absolute log-likelihood difference by model {'model': 'regression without an intercept', 'initial': 'optimal'} 3.269049516605037
+scaled difference by model {'model': 'regression without an intercept', 'initial': 'optimal'} 0.35210199054367375

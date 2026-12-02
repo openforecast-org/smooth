@@ -26,15 +26,15 @@ $$\max\left( \frac{|\ell_S - \ell_B|}{\max(1, |\ell_B|)}, \frac{\max_t |\hat{y}_
 
 with $\ell$ the log-likelihood, $\hat{y}_t$ the fitted values, $e_t$ the errors (the residuals in the transformed space), $\hat{y}_{T+h}$ the point forecasts, $T = 120$ and $\sigma_y = \sqrt{\frac{1}{T} \sum_t (y_t - \hat{y}_{B,t})^2}$; then the maximum over the pairs of a group. A pair where only one fit fails, or where values are missing in only one fit, is counted apart, among the units where only one transform failed.
 D9 [variable] paired differences: For a pair, the differences of the fit with the [[D2:shifted Box-Cox transform]] from that with the [[D1:Box-Cox transform]]: of the log-likelihood, $d_{\ell} = \ell_S - \ell_B$; of the scale, $d_{\sigma} = \log \frac{\sigma_S}{\sigma_B}$, $\sigma$ being TBATS's standard deviation of the transformed-space residuals; and of the one-step-ahead point forecast, $d_f = \frac{\hat{y}_{S,T+1} - \hat{y}_{B,T+1}}{\sigma_y}$, with $\sigma_y$ as in [[D8:maximum relative difference]]. Each series contributes the mean of each over its pairs.
-D10 [method] two one-sided tests: The test of equivalence of a mean to zero within margins $\pm \delta$: two one-sided t-tests of the null hypotheses $\mu \le -\delta$ and $\mu \ge \delta$, each at level $\alpha$, the p-value being the larger of the two; equivalence is shown when it is below $\alpha$, that is, when the $1 - 2\alpha$ confidence interval of the mean lies inside $(-\delta, \delta)$. Here it is applied to the 90 per-series means of each of the [[D9:paired differences]], at $\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\ell}$, 0.001 for $d_{\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an intersection-union test, with no multiplicity correction. [source B5]
-D11 [method] intersection-union test: A test of a hypothesis that holds only if each of several component hypotheses holds, rejecting when every component test rejects at level $\alpha$, with no multiplicity correction; here the three equivalence tests of the [[D10:two one-sided tests]] for one hypothesis. [source B6]
+D10 [method] intersection-union test: A test of a hypothesis that holds only if each of several component hypotheses holds, rejecting when every component test rejects at level $\alpha$, with no multiplicity correction. [source B6]
+D11 [method] two one-sided tests: The test of equivalence of a mean to zero within margins $\pm \delta$: two one-sided t-tests of the null hypotheses $\mu \le -\delta$ and $\mu \ge \delta$, each at level $\alpha$, the p-value being the larger of the two; equivalence is shown when it is below $\alpha$, that is, when the $1 - 2\alpha$ confidence interval of the mean lies inside $(-\delta, \delta)$. Here it is applied to the 90 per-series means of each of the [[D9:paired differences]], at $\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\ell}$, 0.001 for $d_{\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an [[D10:intersection-union test]], with no multiplicity correction. [source B5]
 D12 [method] Clopper-Pearson bounds: Exact confidence bounds for a binomial share; here the one-sided 99% lower and upper bounds (the 98% interval) of a share among the 90 series. [source B7]
 D13 [variable] share of divergent series: The share of the [[D6:simulated positive series]] with at least one pair where $|d_{\ell}| > 0.01$, $|d_{\sigma}| > 0.001$ or $|d_f| > 0.01$ ([[D9:paired differences]]), or where only one transform failed, with its [[D12:Clopper-Pearson bounds]].
 
 ASSUMPTIONS
 C6 [methodological; unchecked] Replacing the functions `box_cox` and `box_cox_inverse` of the module structure.py of smooth's Python TBATS replaces the transform everywhere [[D4:TBATS]] uses it.
 C7 [statistical; unchecked] The 90 [[D6:simulated positive series]] are independent of one another.
-C8 [statistical; unchecked] The per-series means of the [[D9:paired differences]] are close enough to normally distributed for the one-sample t-tests of the [[D10:two one-sided tests]].
+C8 [statistical; unchecked] The per-series means of the [[D9:paired differences]] are close enough to normally distributed for the one-sample t-tests of the [[D11:two one-sided tests]].
 C9 [data; unchecked] Positive series from multiplicative ETS and ARMA processes with a mean near 100 represent the series to which [[D4:TBATS]] applies the [[D1:Box-Cox transform]].
 
 CLAIMS
@@ -73,8 +73,8 @@ C5 "Rounding differences are larger with optimised initial states" [descriptive;
   refines C1: Locates where the rounding-level differences behind the identity are largest.
 
 EVIDENCE
-E1 [simulation; runs 1] Each of the 90 [[D6:simulated positive series]] was fitted with smooth's [[D4:TBATS]] twice in every setting of the [[D7:paired transform comparison]], once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]] (5760 fits, one run, 4 worker processes). Every pair gives its [[D8:maximum relative difference]] and [[D9:paired differences]]; the per-series means of the paired differences are tested by the [[D10:two one-sided tests]], and the [[D13:share of divergent series]] is bounded by the [[D12:Clopper-Pearson bounds]]. The per-pair values are in A4.
-  setup: studied D1, D2; cases D6; procedure D7, D4; lens D8, D9, D13, D10, D12
+E1 [simulation; runs 1] Each of the 90 [[D6:simulated positive series]] was fitted with smooth's [[D4:TBATS]] twice in every setting of the [[D7:paired transform comparison]], once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]] (5760 fits, one run, 4 worker processes). Every pair gives its [[D8:maximum relative difference]] and [[D9:paired differences]]; the per-series means of the paired differences are tested by the [[D11:two one-sided tests]], and the [[D13:share of divergent series]] is bounded by the [[D12:Clopper-Pearson bounds]]. The per-pair values are in A4.
+  setup: studied D1, D2; cases D6; procedure D7, D4; lens D8, D9, D13, D11, D12
   E1.R1 D9 (mean) = 5.289e-12 98% confidence interval -8.646e-12 to 1.922e-11 n 90 {comparison: SBC vs BC, initial: all, structure: all, scenario: all, lambda: fixed, measure: loglik}
   E1.R2 D9 (mean) = -4.407e-14 98% confidence interval -1.602e-13 to 7.206e-14 n 90 {comparison: SBC vs BC, initial: all, structure: all, scenario: all, lambda: fixed, measure: sigma}
   E1.R3 D9 (mean) = -5.5e-12 98% confidence interval -1.668e-11 to 5.679e-12 n 90 {comparison: SBC vs BC, initial: all, structure: all, scenario: all, lambda: fixed, measure: forecast 1}
@@ -89,7 +89,7 @@ E1 [simulation; runs 1] Each of the 90 [[D6:simulated positive series]] was fitt
   | r1 | fixed | 2520 | 0 | 0 | 4.915e-11 | 1.039e-08 | 1.038e-08 | 1.335e-08 | 1.335e-08 | 0 | 0 |
   | r2 | estimated | 360 | 0 | 0 | 6.218e-13 | 3.658e-10 | 1.513e-10 | 2.666e-10 | 3.658e-10 | 0 | 0 |
   key: D8 maximum relative difference
-  E1.T2 The p-values of the [[D10:two one-sided tests]] of the 90 per-series means of the [[D9:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast, for $\lambda$ fixed and estimated. {comparison: SBC vs BC, initial: all, structure: all, scenario: all}
+  E1.T2 The p-values of the [[D11:two one-sided tests]] of the 90 per-series means of the [[D9:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast, for $\lambda$ fixed and estimated. {comparison: SBC vs BC, initial: all, structure: all, scenario: all}
   | row | lambda | TOST p-value, measure loglik (p_value) | TOST p-value, measure sigma (p_value) | TOST p-value, measure forecast 1 (p_value) |
   | r1 | fixed | 0 | 0 | 0 |
   | r2 | estimated | 0 | 0 | 0 |

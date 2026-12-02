@@ -1,0 +1,47 @@
+rows 2880 {'none': 2880}
+fixed m_all 1.3348563821768043e-08 upper 0.04988149268185628 {'d loglik': (np.float64(0.0), np.float64(-8.645876029184823e-12), np.float64(1.922373701490156e-11)), 'd sigma': (np.float64(0.0), np.float64(-1.601879152250676e-13), np.float64(7.205779473386062e-14)), 'd forecast 1': (np.float64(0.0), np.float64(-1.6679418159074203e-11), np.float64(5.6789258732816716e-12))}
+estimated m_all 3.6581181155812957e-10 upper 0.04988149268185628 {'d loglik': (np.float64(0.0), np.float64(-1.3503573821720354e-12), np.float64(2.4480669597285277e-12)), 'd sigma': (np.float64(0.0), np.float64(-1.9902854548790504e-14), np.float64(1.1692755281671556e-14)), 'd forecast 1': (np.float64(0.0), np.float64(-5.285933308549747e-13), np.float64(4.625735594640899e-13))}
+pairs {'lambda_kind': 'fixed'} 2520.0
+pairs failed {'lambda_kind': 'fixed'} 0.0
+max relative difference {'lambda_kind': 'fixed', 'measure': 'loglik'} 4.9145040394607435e-11
+max relative difference {'lambda_kind': 'fixed', 'measure': 'fitted'} 1.0388427193100613e-08
+max relative difference {'lambda_kind': 'fixed', 'measure': 'errors'} 1.0377661449144006e-08
+max relative difference {'lambda_kind': 'fixed', 'measure': 'forecast'} 1.3348563821768043e-08
+max relative difference {'lambda_kind': 'fixed', 'measure': 'all'} 1.3348563821768043e-08
+pairs with different model {'lambda_kind': 'fixed'} 0.0
+max abs lambda diff {'lambda_kind': 'fixed'} 0.0
+max relative difference all by initial {'lambda_kind': 'fixed', 'initial': 'backcasting', 'n': 1260} 1.3734596316215537e-10
+max relative difference all by initial {'lambda_kind': 'fixed', 'initial': 'optimal', 'n': 1260} 1.3348563821768043e-08
+divergent pairs recomputed {'lambda_kind': 'fixed'} 0.0
+divergent flag in csv {'lambda_kind': 'fixed'} 0.0
+share divergent {'lambda_kind': 'fixed', 'n': 90, 'lower': 0.0, 'upper': np.float64(0.04988149268185628)} 0.0
+mean paired difference {'lambda_kind': 'fixed', 'measure': 'd loglik', 'lower': np.float64(-8.645876029184823e-12), 'upper': np.float64(1.922373701490156e-11), 'n': 90} 5.288930492858369e-12
+TOST p {'lambda_kind': 'fixed', 'measure': 'd loglik'} 0.0
+mean paired difference {'lambda_kind': 'fixed', 'measure': 'd sigma', 'lower': np.float64(-1.601879152250676e-13), 'upper': np.float64(7.205779473386062e-14), 'n': 90} -4.406506024560349e-14
+TOST p {'lambda_kind': 'fixed', 'measure': 'd sigma'} 0.0
+mean paired difference {'lambda_kind': 'fixed', 'measure': 'd forecast 1', 'lower': np.float64(-1.6679418159074203e-11), 'upper': np.float64(5.6789258732816716e-12), 'n': 90} -5.500246142896266e-12
+TOST p {'lambda_kind': 'fixed', 'measure': 'd forecast 1'} 0.0
+rule identity (C1/C2) supported {'lambda_kind': 'fixed'} 1.0
+rule equivalence (C3/C4) supported {'lambda_kind': 'fixed'} 1.0
+pairs {'lambda_kind': 'estimated'} 360.0
+pairs failed {'lambda_kind': 'estimated'} 0.0
+max relative difference {'lambda_kind': 'estimated', 'measure': 'loglik'} 6.217998371825173e-13
+max relative difference {'lambda_kind': 'estimated', 'measure': 'fitted'} 3.6581181155812957e-10
+max relative difference {'lambda_kind': 'estimated', 'measure': 'errors'} 1.512957552050849e-10
+max relative difference {'lambda_kind': 'estimated', 'measure': 'forecast'} 2.665677265919786e-10
+max relative difference {'lambda_kind': 'estimated', 'measure': 'all'} 3.6581181155812957e-10
+pairs with different model {'lambda_kind': 'estimated'} 0.0
+max abs lambda diff {'lambda_kind': 'estimated'} 0.0
+max relative difference all by initial {'lambda_kind': 'estimated', 'initial': 'backcasting', 'n': 180} 8.44681033095756e-11
+max relative difference all by initial {'lambda_kind': 'estimated', 'initial': 'optimal', 'n': 180} 3.6581181155812957e-10
+divergent pairs recomputed {'lambda_kind': 'estimated'} 0.0
+divergent flag in csv {'lambda_kind': 'estimated'} 0.0
+share divergent {'lambda_kind': 'estimated', 'n': 90, 'lower': 0.0, 'upper': np.float64(0.04988149268185628)} 0.0
+mean paired difference {'lambda_kind': 'estimated', 'measure': 'd loglik', 'lower': np.float64(-1.3503573821720354e-12), 'upper': np.float64(2.4480669597285277e-12), 'n': 90} 5.488547887782462e-13
+TOST p {'lambda_kind': 'estimated', 'measure': 'd loglik'} 0.0
+mean paired difference {'lambda_kind': 'estimated', 'measure': 'd sigma', 'lower': np.float64(-1.9902854548790504e-14), 'upper': np.float64(1.1692755281671556e-14), 'n': 90} -4.105049633559473e-15
+TOST p {'lambda_kind': 'estimated', 'measure': 'd sigma'} 0.0
+mean paired difference {'lambda_kind': 'estimated', 'measure': 'd forecast 1', 'lower': np.float64(-5.285933308549747e-13), 'upper': np.float64(4.625735594640899e-13), 'n': 90} -3.300988569544244e-14
+TOST p {'lambda_kind': 'estimated', 'measure': 'd forecast 1'} 0.0
+rule identity (C1/C2) supported {'lambda_kind': 'estimated'} 1.0
+rule equivalence (C3/C4) supported {'lambda_kind': 'estimated'} 1.0

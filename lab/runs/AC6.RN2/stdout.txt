@@ -1,0 +1,19 @@
+9.683033733038021e-11
+relative difference of the forecasts in the transformed space, SBC min 0.0 {'lambda': 0.0}
+forecasts where the Box-Cox inverse floors at zero, falling series 0 {'lambda': 0.0}
+forecasts in the space of the data that differ, SBC against BC, fallin 0 {'lambda': 0.0}
+forecasts that differ outside the points where BC floors, falling seri 0 {'lambda': 0.0}
+smallest SBC forecast, falling series 1.9763808932583027 {'lambda': 0.0}
+smallest BC forecast, falling series 1.9763808932583027 {'lambda': 0.0}
+relative difference of the forecasts in the transformed space, SBC min 3.2649199681394443e-13 {'lambda': 0.5}
+forecasts where the Box-Cox inverse floors at zero, falling series 24 {'lambda': 0.5}
+forecasts in the space of the data that differ, SBC against BC, fallin 0 {'lambda': 0.5}
+forecasts that differ outside the points where BC floors, falling seri 0 {'lambda': 0.5}
+smallest SBC forecast, falling series 0.0 {'lambda': 0.5}
+smallest BC forecast, falling series 0.0 {'lambda': 0.5}
+relative difference of the forecasts in the transformed space, SBC min 5.520067567594878e-14 {'lambda': 1.0}
+forecasts where the Box-Cox inverse floors at zero, falling series 54 {'lambda': 1.0}
+forecasts in the space of the data that differ, SBC against BC, fallin 54 {'lambda': 1.0}
+forecasts that differ outside the points where BC floors, falling seri 0 {'lambda': 1.0}
+smallest SBC forecast, falling series -63.94235793036928 {'lambda': 1.0}
+smallest BC forecast, falling series 0.0 {'lambda': 1.0}

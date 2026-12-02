@@ -47,34 +47,43 @@ def violins(ax, groups, positions, colour):
                    whiskerprops={"color": colour}, capprops={"color": colour})
 
 
+MEASURES = {  # column of RN1's pairs, axis label (the measure's formula)
+    "loglik": ("d loglik", "$|\\ell_S - \\ell_B|$", "log-likelihood"),
+    "fitted": ("fitted", "$\\max_t |\\hat{y}_{S,t} - \\hat{y}_{B,t}| \\,/\\, \\sigma_y$", "fitted values"),
+    "errors": ("errors", "$\\max_t |e_{S,t} - e_{B,t}| \\,/\\, \\mathrm{sd}(e_B)$", "errors"),
+    "forecast": ("forecast", "$\\max_h |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}| \\,/\\, \\sigma_y$", "point forecasts"),
+}
+
+
+def panel(ax, groups, positions, colour, label, title):
+    violins(ax, groups, positions, colour)
+    for x, g in zip(positions, groups):
+        if g.max() > 0:
+            ax.scatter([x], [np.log10(g.max())], marker="D", s=14, color=TEXT, zorder=4)
+    ax.axhline(-6, color=TEXT, linewidth=0.8, linestyle=(0, (4, 3)))
+    ax.set_ylim(-17, -4)
+    ax.set_yticks(range(-16, -3, 4), [f"$10^{{{k}}}$" for k in range(-16, -3, 4)])
+    ax.set_ylabel(label, fontsize=8)
+    ax.set_title(title, fontsize=9, loc="left")
+    style(ax)
+
+
 def figure_pairs(study, out):
-    """RN1: for each lambda, the maximum relative differences of all pairs (both initialisations and
-    structures), as a violin with a boxplot of the non-zero values and a mark at the largest value."""
+    """RN1, one panel per measure: for each lambda, the differences of all pairs (both initialisations and
+    structures) as a violin with a boxplot of the non-zero values; the diamond is the largest; the dashed line
+    is the tolerance of 1e-6."""
     rows = list(csv.DictReader(open(study / "lab/runs/RN1/pairs.csv")))
     colour = SERIES["backcasting"][0]
-    fig, ax = plt.subplots(figsize=(7.2, 3.6), dpi=200)
-    groups = [np.array([float(r["all"]) for r in rows if r["lambda"] == lam]) for lam in LAMBDAS]
-    violins(ax, groups, range(len(LAMBDAS)), colour)
-    for i, g in enumerate(groups):
-        if g.max() > 0:
-            ax.scatter([i], [np.log10(g.max())], marker="D", s=22, color=TEXT, zorder=4,
-                       label="largest difference" if i == 1 else None)
-        else:
-            ax.text(i, -15.3, "all exactly 0", ha="center", va="center", color=MUTED, fontsize=7)
-    ax.axhline(-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
-    ax.text(len(LAMBDAS) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
-    ax.set_ylim(-16, -4)
-    ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
-    ax.set_ylabel("largest scaled difference\nbetween the two fits")
-    ax.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "estimated"
-                                        for lam in LAMBDAS])
-    ax.set_xlabel("$\\lambda$")
-    ax.set_xlim(-0.6, len(LAMBDAS) - 0.4)
-    ax.legend(frameon=False, loc="upper left")
-    style(ax)
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.2), dpi=200, sharex=True)
+    for ax, (column, label, title) in zip(axes.ravel(), MEASURES.values()):
+        groups = [np.abs(np.array([float(r[column]) for r in rows if r["lambda"] == lam])) for lam in LAMBDAS]
+        panel(ax, groups, range(len(LAMBDAS)), colour, label, title)
+    for ax in axes[1]:
+        ax.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "est."
+                                            for lam in LAMBDAS], fontsize=7)
+        ax.set_xlabel("$\\lambda$")
     fig.tight_layout()
     fig.savefig(out / "fig1-pairs.png")
-    return [float(np.mean(g == 0)) for g in groups]
 
 
 def figure_optimiser(study, out):
@@ -111,4 +120,5 @@ if __name__ == "__main__":
     study, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     figure_pairs(study, out)
-    figure_optimiser(study, out)
+    if (study / "lab/runs/RN6/pairs-rn2.csv").exists():
+        figure_optimiser(study, out)

@@ -1,0 +1,18 @@
+{'initial': 'backcasting', 'lambda': 0.4} perturbed fits, range of the log-likelihood 7.9e-12
+{'initial': 'backcasting', 'lambda': 0.4} perturbed fits, range of lambda 0
+{'initial': 'backcasting', 'lambda': 0.4} perturbed fits, log-likelihood of the unperturbed fit -216
+{'initial': 'backcasting', 'lambda': 'estimated'} perturbed fits, range of the log-likelihood 6.82e-12
+{'initial': 'backcasting', 'lambda': 'estimated'} perturbed fits, range of lambda 0
+{'initial': 'backcasting', 'lambda': 'estimated'} perturbed fits, log-likelihood of the unperturbed fit -216
+{'initial': 'optimal', 'lambda': 0.4} perturbed fits, range of the log-likelihood 7.39e-12
+{'initial': 'optimal', 'lambda': 0.4} perturbed fits, range of lambda 0
+{'initial': 'optimal', 'lambda': 0.4} perturbed fits, log-likelihood of the unperturbed fit -222
+{'initial': 'optimal', 'lambda': 'estimated'} perturbed fits, range of the log-likelihood 9.41e-12
+{'initial': 'optimal', 'lambda': 'estimated'} perturbed fits, range of lambda 0
+{'initial': 'optimal', 'lambda': 'estimated'} perturbed fits, log-likelihood of the unperturbed fit -213
+{'initial': 'two-stage', 'lambda': 0.4} perturbed fits, range of the log-likelihood 0.0625
+{'initial': 'two-stage', 'lambda': 0.4} perturbed fits, range of lambda 0
+{'initial': 'two-stage', 'lambda': 0.4} perturbed fits, log-likelihood of the unperturbed fit -213
+{'initial': 'two-stage', 'lambda': 'estimated'} perturbed fits, range of the log-likelihood 0.0483
+{'initial': 'two-stage', 'lambda': 'estimated'} perturbed fits, range of lambda 0.041
+{'initial': 'two-stage', 'lambda': 'estimated'} perturbed fits, log-likelihood of the unperturbed fit -213

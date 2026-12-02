@@ -1,0 +1,17 @@
+variable,value,unit,interval,uncertainty,conditions
+random models with identical errors and level shifted by c after a forward pass,200.0,,,,"{""of"":200}"
+random models with identical errors and level shifted by c after backcasting,200.0,,,,"{""of"":200}"
+"control, w'u != 1: models with identical errors after a forward pass",0.0,,,,"{""of"":200}"
+"control, Fu != u: models with identical errors after a forward pass",0.0,,,,"{""of"":200}"
+"ARMA(1,1) SSOE, change of the errors equals c - y_t with y_t = -theta y_{t-1} + (phi+theta) c, y_0 = delta (symbolic, 8 errors)",1.0,,,,{}
+"ARMA(1,1) SSOE, limit of the change of the error, c(1-phi)/(1+theta), symbolic identity",1.0,,,,{}
+"ARMA(1,1) SSOE, errors unchanged at t=3 and t=4 for c != 0: number of solutions",0.0,,,,{}
+"regression without intercept, change of the errors equals c(1 - x_t sum(x)/sum(x^2)) (symbolic)",1.0,,,,{}
+"regression without intercept, change vanishes for x_t = k (symbolic residual of the claim at x = k)",1.0,,,,{}
+"regression with an intercept, the errors do not change (symbolic)",1.0,,,,{}
+"ARMA(1,1) conditional sum of squares, minimum",296.2827766993263,,,,"{""shift"":0.0}"
+"ARMA(1,1) conditional sum of squares, phi estimate",0.7099539780550566,,,,"{""shift"":0.0}"
+"ARMA(1,1) conditional sum of squares, theta estimate",0.2392155853025104,,,,"{""shift"":0.0}"
+"ARMA(1,1) conditional sum of squares, minimum",336.4348713740942,,,,"{""shift"":5.0}"
+"ARMA(1,1) conditional sum of squares, phi estimate",0.9761651655224416,,,,"{""shift"":5.0}"
+"ARMA(1,1) conditional sum of squares, theta estimate",0.10976920381135176,,,,"{""shift"":5.0}"

@@ -1,0 +1,28 @@
+variable,value,unit,interval,uncertainty,conditions
+two-stage fits: cases,24,,,,
+two-stage fits: largest difference of the starting parameters between the transforms,1.4455938612822905e-07,,,,
+"two-stage fits: largest difference of the estimates, each from its own start",7.920534540826109,,,,
+two-stage fits: largest difference of the estimates from the same start,2.084021843984374e-11,,,,
+"two-stage fits: largest relative difference of the minimum, each from its own start",0.01119820377107075,,,,
+"two-stage fits: largest relative difference of the minimum, from the same start",2.173203725695229e-11,,,,
+two-stage fits: cases whose estimates differ by more than 1e-6 from their own starts,19,,,,
+"two-stage fits: of those, cases that differ by more than 1e-6 from the same start",0,,,,
+"two-stage fits: start difference, estimates differ",1.1268763699945339e-14,,,,"{""distribution"":""dnorm"",""free"":0.3378766845984251,""lam"":""0.5"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.0158540675320182e-14,,,,"{""distribution"":""dlaplace"",""free"":0.09908072164260062,""lam"":""0.5"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.4455938612822905e-07,,,,"{""distribution"":""ds"",""free"":0.115333118458264,""lam"":""0.5"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",4.189870672632878e-12,,,,"{""distribution"":""dgnorm"",""free"":0.12885685842449357,""lam"":""0.5"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",3.2115976544844216e-12,,,,"{""distribution"":""dnorm"",""free"":0.20890771254852,""lam"":""1.0"",""loss"":""likelihood"",""same_start"":2.084021843984374e-11}"
+"two-stage fits: start difference, estimates differ",6.94999613415348e-13,,,,"{""distribution"":""dlaplace"",""free"":7.920534540826109,""lam"":""1.0"",""loss"":""likelihood"",""same_start"":3.0677682616442326e-12}"
+"two-stage fits: start difference, estimates differ",3.552713678800501e-15,,,,"{""distribution"":""ds"",""free"":0.4779807695677967,""lam"":""1.0"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",5.3290705182007514e-14,,,,"{""distribution"":""dgnorm"",""free"":5.354368489933552,""lam"":""1.0"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",3.939626402882368e-13,,,,"{""distribution"":""dnorm"",""free"":2.2086627412412607,""lam"":""est"",""loss"":""likelihood"",""same_start"":8.988365607365267e-13}"
+"two-stage fits: start difference, estimates differ",1.0103029524088925e-14,,,,"{""distribution"":""dlaplace"",""free"":0.8008327418469079,""lam"":""est"",""loss"":""likelihood"",""same_start"":1.7958967646336532e-12}"
+"two-stage fits: start difference, estimates differ",8.215650382226158e-15,,,,"{""distribution"":""ds"",""free"":0.8286844096079751,""lam"":""est"",""loss"":""likelihood"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.1296519275560968e-14,,,,"{""distribution"":""dnorm"",""free"":0.5161340443250761,""lam"":""0.5"",""loss"":""MSE"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.0158540675320182e-14,,,,"{""distribution"":""dnorm"",""free"":0.23822387974636533,""lam"":""0.5"",""loss"":""MAE"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.4455938612822905e-07,,,,"{""distribution"":""dnorm"",""free"":0.115333118458264,""lam"":""0.5"",""loss"":""HAM"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",7.605915897102022e-12,,,,"{""distribution"":""dnorm"",""free"":1.5181458223782638,""lam"":""0.5"",""loss"":""MSEh"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.074140776324839e-14,,,,"{""distribution"":""dnorm"",""free"":0.2396759897198213,""lam"":""0.5"",""loss"":""TMSE"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",8.826273045769994e-15,,,,"{""distribution"":""dnorm"",""free"":0.05969539459965434,""lam"":""0.5"",""loss"":""GTMSE"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",2.0761170560490427e-14,,,,"{""distribution"":""dnorm"",""free"":7.587599804812573,""lam"":""0.5"",""loss"":""MSCE"",""same_start"":0.0}"
+"two-stage fits: start difference, estimates differ",1.554312234475219e-14,,,,"{""distribution"":""dnorm"",""free"":0.00669787035565772,""lam"":""0.5"",""loss"":""GPL"",""same_start"":0.0}"

@@ -1,0 +1,47 @@
+maximum absolute log-likelihood difference {'hypothesis': 'H12'} 9.094947017729282e-13
+maximum scaled difference {'hypothesis': 'H12'} 3.1471189262973773e-12
+share of pairs differing by more than 1e-6 {'hypothesis': 'H12'} 0.0
+units where only one transform failed {'hypothesis': 'H12'} 0
+pairs compared {'hypothesis': 'H12'} 3150
+maximum absolute log-likelihood difference {'hypothesis': 'H13'} 88.11941096111607
+maximum scaled difference {'hypothesis': 'H13'} 13.220411320254556
+share of pairs differing by more than 1e-6 {'hypothesis': 'H13'} 0.8555555555555555
+units where only one transform failed {'hypothesis': 'H13'} 0
+pairs compared {'hypothesis': 'H13'} 3150
+maximum absolute log-likelihood difference {'hypothesis': 'H14'} 46.93855766612651
+maximum scaled difference {'hypothesis': 'H14'} 8.485217393092976
+share of pairs differing by more than 1e-6 {'hypothesis': 'H14'} 0.9996913580246913
+units where only one transform failed {'hypothesis': 'H14'} 0
+pairs compared {'hypothesis': 'H14'} 3240
+maximum absolute log-likelihood difference by model {'model': 'ETS(A,N,N)', 'initial': 'backcasting'} 5.684341886080802e-14
+maximum scaled difference by model {'model': 'ETS(A,N,N)', 'initial': 'backcasting'} 2.7199316997841304e-14
+maximum absolute log-likelihood difference by model {'model': 'ETS(A,N,N)', 'initial': 'optimal'} 0.6117857620444767
+maximum scaled difference by model {'model': 'ETS(A,N,N)', 'initial': 'optimal'} 0.4607784850106745
+maximum absolute log-likelihood difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'backcasting'} 9.094947017729282e-13
+maximum scaled difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'backcasting'} 3.1471189262973773e-12
+maximum absolute log-likelihood difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'optimal'} 23.766406709858018
+maximum scaled difference by model {'model': 'ETS(A,Ad,A)', 'initial': 'optimal'} 2.3374676094226188
+maximum absolute log-likelihood difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'backcasting'} 1.9895196601282805e-13
+maximum scaled difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'backcasting'} 3.527518827218521e-14
+maximum absolute log-likelihood difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'optimal'} 0.27243946472573555
+maximum scaled difference by model {'model': 'ARIMA(0,1,1)', 'initial': 'optimal'} 0.38120464367617957
+maximum absolute log-likelihood difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'backcasting'} 13.654740235911959
+maximum scaled difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'backcasting'} 1.2431428607166157
+maximum absolute log-likelihood difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'optimal'} 88.11941096111607
+maximum scaled difference by model {'model': 'ARMA(1,1) with a constant', 'initial': 'optimal'} 13.220411320254556
+maximum absolute log-likelihood difference by model {'model': 'regression with an intercept', 'initial': 'backcasting'} 3.126388037344441e-13
+maximum scaled difference by model {'model': 'regression with an intercept', 'initial': 'backcasting'} 2.555997323791717e-13
+maximum absolute log-likelihood difference by model {'model': 'regression with an intercept', 'initial': 'optimal'} 3.126388037344441e-13
+maximum scaled difference by model {'model': 'regression with an intercept', 'initial': 'optimal'} 2.555997323791717e-13
+maximum absolute log-likelihood difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'backcasting'} 46.93855766612651
+maximum scaled difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'backcasting'} 3.5125376831450605
+maximum absolute log-likelihood difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'optimal'} 46.53652839122478
+maximum scaled difference by model {'model': 'ARMA(1,1) without a constant', 'initial': 'optimal'} 8.485217393092976
+maximum absolute log-likelihood difference by model {'model': 'AR(1) without a constant', 'initial': 'backcasting'} 0.04461618249973753
+maximum scaled difference by model {'model': 'AR(1) without a constant', 'initial': 'backcasting'} 0.1471441688600058
+maximum absolute log-likelihood difference by model {'model': 'AR(1) without a constant', 'initial': 'optimal'} 3.3872838709297355
+maximum scaled difference by model {'model': 'AR(1) without a constant', 'initial': 'optimal'} 0.918070983059037
+maximum absolute log-likelihood difference by model {'model': 'regression without an intercept', 'initial': 'backcasting'} 3.451562156639227
+maximum scaled difference by model {'model': 'regression without an intercept', 'initial': 'backcasting'} 3.8156100157742956
+maximum absolute log-likelihood difference by model {'model': 'regression without an intercept', 'initial': 'optimal'} 3.451562156639227
+maximum scaled difference by model {'model': 'regression without an intercept', 'initial': 'optimal'} 3.8156100157742956

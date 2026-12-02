@@ -1,0 +1,7 @@
+5.00e+00 inverse transform: max |SBC inverse - BC inverse| where BC inverse floors (z+1<0)
+2.36e-11 inverse transform: max |SBC inverse - BC inverse| where claimed equal
+3.84e-13 max relative difference at identical parameters, errors
+3.81e-15 max relative difference at identical parameters, fitted values (data space)
+5.57e-15 max relative difference at identical parameters, own loss
+2.39e-15 max relative difference at identical parameters, point forecasts (data space)
+3.37e-13 max relative difference at identical parameters, states minus lambda on the level row

@@ -450,8 +450,13 @@ def complete(d):
     ]
     for m in d["models"]:
         m["weights"] = "api_only"
+        m.setdefault("accessed", "2026-12-02")
     for p in d["contributors"]:
-        if p["type"] == "human":
+        if p["type"] == "agent" and p["models"][0]["model"] != "M1":
+            p.update({"positions": ["contributor"], "label": "independent check",
+                      "credit_roles": ["validation"], "ai_tasks": [{"task": "review", "extent": "full"}],
+                      "tools": ["code_execution", "file_access"]})
+        elif p["type"] == "human":
             p["positions"] = ["supervisor", "guarantor"]
             p["credit_roles"] = ["conceptualization", "supervision", "validation"]
         else:

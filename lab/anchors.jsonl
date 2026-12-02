@@ -1,1 +1,2 @@
 {"seq":1,"head_hash":"sha256:8255fd7e0ade9021e0eaad1004cb85f88fdb6d8bd6b249166e8b08b6ec3ea299","service":"git_remote","receipt":{"remote":"origin","branch":"claimset/tbats-boxcox-shift","commit":"9ea76e2085e70bd4e7023598fbb6e576bcb0f984"},"at":"2026-12-02T09:55:26Z"}
+{"seq":2,"head_hash":"sha256:dcaf7e40d090902f0ab2e377b935f58a253655644fa617e5d2fad3912e41e4ca","service":"git_remote","receipt":{"remote":"origin","branch":"claimset/tbats-boxcox-shift","commit":"096cfd4287a23ab970fd71fb4d70dfcf9258443f"},"at":"2026-12-02T09:55:32Z"}

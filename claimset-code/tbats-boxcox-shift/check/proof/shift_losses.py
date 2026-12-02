@@ -54,6 +54,7 @@ for name, (data, extra) in VARIANTS.items():
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             fits[label] = smooth.TBATS(**{**BASE, **extra}).fit(data)
+    patch(None)  # the reference is evaluated with the Box-Cox transform in place
     base = fits["BC"]._best
     loss = "likelihood" if name.startswith("likelihood") or "outliers" in name or "missing" in name else extra["loss"]
     rng = np.random.default_rng(5)

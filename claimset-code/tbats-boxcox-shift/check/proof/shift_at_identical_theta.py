@@ -77,6 +77,7 @@ def case(args):
     config, initial, lam, head = args
     out = {}
     models = {name: fit(config, initial, shift, lam, head) for name, shift in SHIFTS.items()}
+    patch(None)  # the reference is evaluated with the Box-Cox transform in place
     base = models["BC"]._best
     draws = thetas(base)
     ref_loss = np.array([base["loss_function"](t, "likelihood") for t in draws])

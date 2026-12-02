@@ -17,6 +17,12 @@ results = []
 VAR = "relative difference, SBC against BC: "
 
 
+def nrel(a, b):
+    """The largest absolute difference over the largest absolute value."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    return float(np.nanmax(np.abs(a - b)) / np.nanmax(np.abs(a)))
+
+
 def run(kind, y, **kw):
     with transform(kind):
         m = TBATS(**kw).fit(y)
@@ -47,10 +53,10 @@ for initial, lam, dist, loss in cases:
         cond=dict(initial=initial, lam=str(lam), distribution=dist, loss=loss),
         loss_min=rel(fit0, fit1),
         max_param=float(np.max(np.abs(b0 - b1))),
-        loss_gain=float(min(fit0 - cross0, fit1 - cross1)),  # >0 if the other's minimiser is better
-        err=rel(m0.out["residuals"], m1.out["residuals"]),
-        fc=rel(m0.out["forecast"], m1.out["forecast"]),
-        fit=rel(m0.out["fitted"], m1.out["fitted"]),
+        loss_gain=float(abs(fit0 - fit1)),
+        err=nrel(m0.out["residuals"], m1.out["residuals"]),
+        fc=nrel(m0.out["forecast"], m1.out["forecast"]),
+        fit=nrel(m0.out["fitted"], m1.out["fitted"]),
         lam_diff=abs(m0.out["lam"] - m1.out["lam"]),
         cross=max(rel(fit0, cross0), rel(fit1, cross1)),
     ))
@@ -65,8 +71,10 @@ for key, name in [("loss_min", "loss at the minimiser"), ("max_param", "largest 
         for level in sorted({r["cond"][key2] for r in rows}):
             results.append({"variable": VAR + name, "value": max(r[key] for r in rows if r["cond"][key2] == level),
                             "conditions": {"scope": key2, "level": level}})
-results.append({"variable": "cases where the other transform's minimiser lowers the loss by more than 1e-6 relative",
-                "value": sum(r["cross"] > 1e-6 and r["loss_gain"] > 0 for r in rows)})
+results.append({"variable": "cases where the minima of the two losses differ by more than 1e-6 relative",
+                "value": sum(r["loss_min"] > 1e-6 for r in rows)})
+results.append({"variable": "cases where the minima differ by more than 1e-6 relative, not two-stage",
+                "value": sum(r["loss_min"] > 1e-6 and r["cond"]["initial"] != "two-stage" for r in rows)})
 results.append({"variable": "cases compared, full estimation", "value": len(rows)})
 worst = sorted(rows, key=lambda r: -r["max_param"])[:5]
 for r in worst:
@@ -92,8 +100,8 @@ for initial, outliers in itertools.product(("backcasting", "complete", "optimal"
     ic0, ic1 = m0.ICs, m1.ICs
     sel.append(dict(initial=initial, outliers=outliers, same=sig(m0) == sig(m1), s0=str(sig(m0)), s1=str(sig(m1)),
                     same_ic_keys=list(ic0) == list(ic1),
-                    ic=max(rel(ic0[k], ic1[k]) for k in ic0 if k in ic1),
-                    lam=abs(m0.out["lam"] - m1.out["lam"]), fc=rel(m0.out["forecast"], m1.out["forecast"])))
+                    ic=max(rel(ic0[k], ic1[k]) for k in ic0 if k in ic1), ic_keys=len(ic0),
+                    lam=abs(m0.out["lam"] - m1.out["lam"]), fc=nrel(m0.out["forecast"], m1.out["forecast"])))
 results += [
     {"variable": "selections compared (harmonics, trend, ARMA orders, distribution, outlier dummies)", "value": len(sel)},
     {"variable": "selections identical between BC and SBC", "value": sum(s["same"] for s in sel)},
@@ -102,6 +110,11 @@ results += [
     {"variable": "maximum absolute difference of the estimated lambda, selection runs", "value": max(s["lam"] for s in sel)},
     {"variable": "maximum relative difference of the forecasts, selection runs", "value": max(s["fc"] for s in sel)},
 ]
+for initial in ("backcasting", "complete", "optimal", "two-stage"):
+    results.append({"variable": "maximum relative difference of the information criteria of the candidates, SBC against BC",
+                    "value": max(s["ic"] for s in sel if s["initial"] == initial), "conditions": {"initial": initial}})
+    results.append({"variable": "maximum relative difference of the forecasts, selection runs",
+                    "value": max(s["fc"] for s in sel if s["initial"] == initial), "conditions": {"initial": initial}})
 for s in sel:
     if not s["same"]:
         results.append({"variable": "selection differs", "value": 1.0, "conditions": {"initial": s["initial"], "outliers": s["outliers"], "bc": s["s0"], "sbc": s["s1"]}})

@@ -81,15 +81,19 @@ for initial in INITIALS:
             with transform(kind):
                 fits[kind] = model("additive", 0.5, loss, "dnorm", initial).fit(y)
         names = fits["bc"].coef_names
-        Bd = draw(names, float(np.std(st.box_cox(y, 0.5))))
-        B = np.array([Bd[n] for n in names])
-        v = {}
-        for kind in ("bc", "scaled"):
-            with transform(kind):
-                v[kind] = fits[kind]._best["loss_function"](B, loss)
+        for _try in range(60):
+            Bd = draw(names, float(np.std(st.box_cox(y, 0.5))))
+            B = np.array([Bd[n] for n in names])
+            v = {}
+            for kind in ("bc", "scaled"):
+                with transform(kind):
+                    v[kind] = fits[kind]._best["loss_function"](B, loss)
+            if v["bc"] < 1e90:
+                break
         control.append(rel(v["bc"], v["scaled"]))
 results.append({"variable": "smallest relative difference of the loss, scaled control against BC",
                 "value": min(control), "conditions": {"cases": len(control)}})
+results.append({"variable": "control cases with a feasible draw", "value": sum(c > 0 for c in control)})
 
 worst = max(r[1] for r in rows)
 n_eval = sum(r[2] for r in rows)

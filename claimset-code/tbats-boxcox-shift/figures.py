@@ -29,29 +29,40 @@ def style(ax):
 
 
 def figure_pairs(study, out):
+    """Violins of log10 of the non-zero maximum relative differences, with boxplots on top,
+    by lambda and initialisation; the share of pairs that are exactly 0 under each."""
     rows = list(csv.DictReader(open(study / "lab/runs/RN1/pairs.csv")))
-    fig, ax = plt.subplots(figsize=(7.2, 3.6), dpi=200)
-    rng = np.random.default_rng(1)
-    for k, (initial, (colour, marker)) in enumerate(SERIES.items()):
+    fig, ax = plt.subplots(figsize=(7.2, 3.8), dpi=200)
+    for k, (initial, (colour, _)) in enumerate(SERIES.items()):
         for i, lam in enumerate(LAMBDAS):
             values = np.array([float(r["all"]) for r in rows
                                if r["lambda"] == lam and r["initial"] == initial])
-            x = i + (k - 0.5) * 0.36 + rng.uniform(-0.12, 0.12, len(values))
-            ax.scatter(x, np.maximum(values, FLOOR), s=9, marker=marker, color=colour, alpha=0.55,
-                       linewidths=0, label=initial if i == 0 else None)
-    ax.axhline(1e-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
-    ax.text(len(LAMBDAS) - 0.5, 1.6e-6, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
-    ax.set_yscale("log")
-    ax.set_ylim(FLOOR / 3, 1e-4)
-    ax.set_yticks([FLOOR] + [10.0 ** k for k in range(-16, -3, 2)],
-                  ["exactly 0"] + [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
-    ax.minorticks_off()
+            x = i + (k - 0.5) * 0.4
+            nonzero = np.log10(values[values > 0])
+            share = 1 - len(nonzero) / len(values)
+            ax.text(x, -17.6, f"{share:.0%}", ha="center", va="center", color=MUTED, fontsize=7)
+            if len(nonzero) < 2:
+                continue
+            body = ax.violinplot(nonzero, [x], widths=0.36, showextrema=False)["bodies"][0]
+            body.set_facecolor(colour)
+            body.set_edgecolor(colour)
+            body.set_alpha(0.35)
+            ax.boxplot(nonzero, positions=[x], widths=0.1, showfliers=False, patch_artist=True,
+                       boxprops={"facecolor": "white", "edgecolor": colour, "linewidth": 1.2},
+                       medianprops={"color": colour, "linewidth": 1.6},
+                       whiskerprops={"color": colour}, capprops={"color": colour})
+        ax.scatter([], [], color=colour, s=30, label=initial)
+    ax.axhline(-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
+    ax.text(len(LAMBDAS) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
+    ax.text(-0.72, -16.9, "share exactly 0", ha="left", va="center", color=MUTED, fontsize=7)
+    ax.set_ylim(-18.2, -4)
+    ax.set_xlim(-0.75, len(LAMBDAS) - 0.4)
+    ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
     ax.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "estimated"
                                         for lam in LAMBDAS])
     ax.set_xlabel("$\\lambda$")
     ax.set_ylabel("maximum relative difference")
-    ax.legend(title="initialisation", frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0),
-              ncol=2, markerscale=1.6)
+    ax.legend(title="initialisation", frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     style(ax)
     fig.tight_layout()
     fig.savefig(out / "fig1-pairs.png")

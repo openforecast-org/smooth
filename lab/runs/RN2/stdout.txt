@@ -1,0 +1,26 @@
+maximum relative difference {'comparison': 'SBC at BC parameters vs BC'} 1.2144374919388424e-10
+units where only one transform failed {'comparison': 'SBC at BC parameters vs BC'} 0
+maximum relative difference {'comparison': 'SBC vs BC'} 3.107980324233188e-07
+pairs compared {'comparison': 'SBC vs BC'} 1440
+maximum relative difference by initialisation {'initial': 'backcasting', 'fit': 'identical parameters'} 1.5111721116104506e-12
+median relative difference by initialisation {'initial': 'backcasting', 'fit': 'identical parameters'} 1.876335121954463e-14
+share of pairs identical to the last bit {'initial': 'backcasting', 'fit': 'identical parameters'} 0.40694444444444444
+maximum relative difference by initialisation {'initial': 'backcasting', 'fit': 'after estimation'} 2.886861802085505e-09
+median relative difference by initialisation {'initial': 'backcasting', 'fit': 'after estimation'} 2.935190353303999e-14
+share of pairs identical to the last bit {'initial': 'backcasting', 'fit': 'after estimation'} 0.3819444444444444
+maximum relative difference by initialisation {'initial': 'optimal', 'fit': 'identical parameters'} 1.2144374919388424e-10
+median relative difference by initialisation {'initial': 'optimal', 'fit': 'identical parameters'} 3.789862614361912e-14
+share of pairs identical to the last bit {'initial': 'optimal', 'fit': 'identical parameters'} 0.21388888888888888
+maximum relative difference by initialisation {'initial': 'optimal', 'fit': 'after estimation'} 3.107980324233188e-07
+median relative difference by initialisation {'initial': 'optimal', 'fit': 'after estimation'} 5.533895425276269e-14
+share of pairs identical to the last bit {'initial': 'optimal', 'fit': 'after estimation'} 0.1986111111111111
+series excluded by ties {'hypothesis': 'H9'} 67
+series with a positive sign {'hypothesis': 'H9'} 23
+series with a negative sign {'hypothesis': 'H9'} 0
+sign test p-value {'hypothesis': 'H9', 'sides': 'greater'} 1.1920928955078125e-07
+sign test p-value {'hypothesis': 'H9', 'sides': 'less'} 1.0
+series excluded by ties {'hypothesis': 'H10'} 0
+series with a positive sign {'hypothesis': 'H10'} 70
+series with a negative sign {'hypothesis': 'H10'} 20
+sign test p-value {'hypothesis': 'H10', 'sides': 'greater'} 5.6817825421190045e-08
+sign test p-value {'hypothesis': 'H10', 'sides': 'less'} 0.9999999843640887

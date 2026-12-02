@@ -1,0 +1,11 @@
+variable,value,unit,interval,uncertainty,conditions
+pairs refitted,48,,,,{}
+"maximum relative difference, refit",1.2087863124123122e-10,,,,"{""lambda"":""all""}"
+"maximum relative difference, pairs.csv same pairs",5.3200092427990515e-11,,,,{}
+"largest absolute gap, refit vs pairs.csv (all, d loglik, d sigma, d forecast 1)",1.8565060599939898e-10,,,,{}
+"pairs with a different model, refit",0,,,,{}
+"largest lambda difference, refit",0.0,,,,{}
+"pairs with relative difference above 1e-6, refit",0,,,,{}
+"pairs with relative difference above 1e-6, pairs.csv",0,,,,{}
+lambda fixed pairs,24,,,,{}
+lambda estimated pairs,24,,,,{}

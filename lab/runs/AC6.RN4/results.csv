@@ -1,0 +1,33 @@
+variable,value,unit,interval,uncertainty,conditions
+"smallest relative difference of the loss, scaled control against BC",0.0024365724176824183,,,,"{""cases"":8}"
+control cases with a feasible draw,8,,,,
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""scope"":""all cases""}"
+cases compared,416,,,,
+loss evaluations without a boundary penalty,2496,,,,
+loss evaluations,6523,,,,
+cases with fewer than the planned feasible draws,0,,,,
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.7761795719820162e-14,,,,"{""cases"":104,""level"":""backcasting"",""scope"":""initial""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.4383193413250992e-14,,,,"{""cases"":104,""level"":""complete"",""scope"":""initial""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""cases"":104,""level"":""optimal"",""scope"":""initial""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.897649966131718e-14,,,,"{""cases"":104,""level"":""two-stage"",""scope"":""initial""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",6.945370223718794e-15,,,,"{""cases"":32,""level"":""GPL"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",2.764918138223122e-15,,,,"{""cases"":32,""level"":""GTMSE"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.512908063048444e-15,,,,"{""cases"":32,""level"":""HAM"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",2.5227520570415466e-15,,,,"{""cases"":32,""level"":""MAE"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""cases"":32,""level"":""MSCE"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",5.53489722598032e-15,,,,"{""cases"":32,""level"":""MSE"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",8.92635680245859e-15,,,,"{""cases"":32,""level"":""MSEh"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",7.032479063905336e-15,,,,"{""cases"":32,""level"":""TMSE"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",2.377188134596877e-15,,,,"{""cases"":160,""level"":""likelihood"",""scope"":""loss""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",0.0,,,,"{""cases"":96,""level"":""0.0"",""scope"":""lam""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.7761795719820162e-14,,,,"{""cases"":96,""level"":""0.3"",""scope"":""lam""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""cases"":96,""level"":""0.7"",""scope"":""lam""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.5275972572582323e-14,,,,"{""cases"":96,""level"":""1.0"",""scope"":""lam""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.4371464769988455e-15,,,,"{""cases"":32,""level"":""est"",""scope"":""lam""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",1.0559553104080485e-15,,,,"{""cases"":40,""level"":""dgnorm"",""scope"":""distribution""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",9.487429209571133e-16,,,,"{""cases"":40,""level"":""dlaplace"",""scope"":""distribution""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""cases"":296,""level"":""dnorm"",""scope"":""distribution""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",2.377188134596877e-15,,,,"{""cases"":40,""level"":""ds"",""scope"":""distribution""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",3.17279393811187e-14,,,,"{""cases"":208,""level"":""additive"",""scope"":""trend""}"
+"maximum relative difference of the loss, SBC against BC, at identical parameters",7.971553369747608e-15,,,,"{""cases"":208,""level"":""damped"",""scope"":""trend""}"
+smallest spread of the BC loss across the draws of a case,0.0001504061918211133,,,,

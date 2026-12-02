@@ -74,18 +74,21 @@ DEFINITIONS = [
      "so that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the "
      "logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that "
      "of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."},
-    {"id": "D25", "term": "linear single-source-of-error state space model", "short": "SSOE model",
-     "kind": "method", "source": "B3",
-     "definition": "A model of data $z_t$, $t = 1, \\dots, T$,\n\n"
-     "$$\\begin{aligned} z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ "
-     "\\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\n"
-     "with $\\mathbf{v}_t$ the state vector, $\\mathbf{w}$ the measurement vector, $\\mathbf{F}$ the transition "
-     "matrix and $\\mathbf{g}$ the persistence vector, set by the parameters $\\boldsymbol{\\theta}$ together "
-     "with the scale of the errors $\\epsilon_t$, and initial states $\\mathbf{v}_0$. Given them, the filter "
-     "computes the fitted values $\\hat{z}_t = \\mathbf{w}'\\mathbf{v}_{t-1}$, the errors "
-     "$e_t = z_t - \\hat{z}_t$ and the states $\\mathbf{v}_t = \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}e_t$. "
-     "ETS, ARIMA, regression and TBATS in smooth are of this form, with states of several lags stacked into one "
-     "vector."},
+    {"id": "D25", "term": "ADAM single-source-of-error state space model", "short": "ADAM SSOE model",
+     "kind": "method", "source": "B4",
+     "definition": "The pure additive model of the [[D22:ADAM framework]] for data $z_t$, $t = 1, \\dots, T$,\n\n"
+     "$$\\begin{aligned} z_t &= \\mathbf{w}_t'\\mathbf{v}_{t-\\boldsymbol{l}} + \\epsilon_t, \\\\ "
+     "\\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-\\boldsymbol{l}} + \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\n"
+     "where $\\mathbf{v}_t$ is the vector of states, $\\boldsymbol{l}$ the vector of their lags, "
+     "$\\mathbf{v}_{t-\\boldsymbol{l}}$ the vector whose $i$-th element is the $i$-th state at time $t - l_i$, "
+     "$\\mathbf{w}_t$ the measurement vector (constant, except for the values of explanatory variables), "
+     "$\\mathbf{F}$ the transition matrix, $\\mathbf{g}$ the persistence vector and $\\epsilon_t$ the error, of "
+     "scale $\\sigma$. The parameter vector $\\boldsymbol{\\theta}$ sets $\\mathbf{w}_t$, $\\mathbf{F}$, $\\mathbf{g}$ "
+     "and $\\sigma$, and the initial states $\\mathbf{v}_0$ are the states before $t = 1$ at their lags. Given "
+     "them, the filter computes the fitted values $\\hat{z}_t = \\mathbf{w}_t'\\mathbf{v}_{t-\\boldsymbol{l}}$, the "
+     "errors $e_t = z_t - \\hat{z}_t$ and the states $\\mathbf{v}_t = \\mathbf{F}\\mathbf{v}_{t-\\boldsymbol{l}} + "
+     "\\mathbf{g}e_t$, and the $h$-step point forecasts by the same recursion with zero errors. ETS with additive "
+     "components, ARIMA, regression and TBATS in smooth are of this form."},
     {"id": "D22", "term": "ADAM framework", "kind": "theory", "source": "B4",
      "definition": "The single-source-of-error state-space framework of smooth, in which TBATS and ADAM are "
      "implemented."},
@@ -102,10 +105,11 @@ DEFINITIONS = [
     {"id": "D11", "term": "simulated positive series", "kind": "data",
      "definition": "Positive monthly series of 120 observations, 15 from each of six data-generating "
      "processes for each set of seeds, simulated by claimset-code/tbats-boxcox-shift/compare.py with "
-     "smooth's `sim_es()` and `sim_ssarima()` (seed $1000k + s$ for the $k$-th process): ETS(M,N,N) with "
-     "$\\alpha = 0.1$ and level 100; ETS(M,Md,N) with $\\alpha = 0.1$, $\\beta = 0.01$, $\\phi = 0.95$, "
-     "level 100 and trend 1.005; ETS(M,N,M) with $\\alpha = 0.1$, $\\gamma = 0.05$ and seasonal indices "
-     "$1 + 0.2 \\sin\\frac{2 \\pi j}{12}$; ETS(M,Md,M) combining the two; all [[D23:multiplicative ETS]] "
+     "smooth's `sim_es()` and `sim_ssarima()` (seed $1000k + s$ for the $k$-th process, $k = 0, \\dots, 5$, "
+     "and $s$ the seed within the process): ETS(M,N,N) with level smoothing 0.1 and initial level 100; "
+     "ETS(M,Md,N) with level smoothing 0.1, trend smoothing 0.01, damping 0.95, initial level 100 and initial "
+     "trend 1.005; ETS(M,N,M) with level smoothing 0.1, seasonal smoothing 0.05 and initial seasonal indices "
+     "$1 + 0.2 \\sin\\frac{2 \\pi j}{12}$ for the months $j = 1, \\dots, 12$; ETS(M,Md,M) combining the two; all [[D23:multiplicative ETS]] "
      "with log-normal errors of standard deviation 0.02 on the log scale; ARMA(1,1) with AR 0.7 and MA "
      "0.3, and ARMA(2,1) with AR 0.5 and 0.2 and MA 0.3, both with constant 23.08 (mean 100) and normal "
      "errors of standard deviation 3, keeping the last 120 of 180 observations. Seeds 1 to 15 give the "
@@ -146,14 +150,15 @@ DEFINITIONS = [
      "from that with the [[D8:Box-Cox transform]]: of the log-likelihood, $d_{\\ell} = \\ell_S - "
      "\\ell_B$; of the scale, $d_{\\sigma} = \\log \\frac{\\sigma_S}{\\sigma_B}$, $\\sigma$ being "
      "TBATS's standard deviation of the transformed-space residuals; and of the one-step-ahead point "
-     "forecast, $d_f = \\frac{\\hat{y}_{S,T+1} - \\hat{y}_{B,T+1}}{\\sigma_y}$. Each series contributes the "
+     "forecast, $d_f = \\frac{\\hat{y}_{S,T+1} - \\hat{y}_{B,T+1}}{\\sigma_y}$, with $\\sigma_y$ as in "
+     "[[D13:maximum scaled difference (four measures)]]. Each series contributes the "
      "mean of each over its pairs."},
     {"id": "D24", "term": "intersection-union test", "kind": "method", "source": "B6",
      "definition": "A test of a hypothesis that holds only if each of several component hypotheses "
      "holds, rejecting when every component test rejects at level $\\alpha$, with no multiplicity "
      "correction."},
     {"id": "D20", "term": "two one-sided tests", "short": "TOST", "kind": "method", "source": "B5",
-     "definition": "The test of equivalence of a mean to zero within margins $\\pm \\delta$: two "
+     "definition": "The test of equivalence of a mean $\\mu$ to zero within margins $\\pm \\delta$: two "
      "one-sided t-tests of the null hypotheses $\\mu \\le -\\delta$ and $\\mu \\ge \\delta$, each at "
      "level $\\alpha$, the p-value being the larger of the two; equivalence is shown when it is below "
      "$\\alpha$, that is, when the $1 - 2\\alpha$ confidence interval of the mean lies inside "
@@ -307,20 +312,21 @@ def rn6_evidence():
                         "rows": rows}]}
 
 
-THEOREM_PROOF = [  # C5: by C14 (i), C15 (ii), C16 (iii)
-    ("S1", "The initial states of the model fitted to $z_t + c$ are $\\mathbf{v}_0 + c\\mathbf{u}$.", ["C15"],
-     "assumption"),
-    ("S2", "If its states at $t - 1$ are $\\mathbf{v}_{t-1} + c\\mathbf{u}$, its fitted value and error at $t$ "
-     "are\n\n$$\\hat{z}'_t = \\mathbf{w}'(\\mathbf{v}_{t-1} + c\\mathbf{u}) = \\hat{z}_t + c, \\qquad "
-     "e'_t = (z_t + c) - (\\hat{z}_t + c) = e_t.$$", ["C14", "D25"], "substitution"),
-    ("S3", "Its states at $t$ are then\n\n$$\\mathbf{v}'_t = \\mathbf{F}(\\mathbf{v}_{t-1} + c\\mathbf{u}) + "
-     "\\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from S1, its errors are $e_t$ "
-     "and its states $\\mathbf{v}_t + c\\mathbf{u}$ for every $t$.", ["S1", "S2", "C14"], "induction"),
-    ("S4", "Its point forecasts are\n\n$$\\hat{z}'_{T+h} = \\mathbf{w}'\\mathbf{F}^{h-1}(\\mathbf{v}_T + "
-     "c\\mathbf{u}) = \\hat{z}_{T+h} + c,$$\n\nsince $\\mathbf{F}^{h-1}\\mathbf{u} = \\mathbf{u}$ and "
-     "$\\mathbf{w}'\\mathbf{u} = 1$.", ["S3", "C14"], "substitution"),
-    ("S5", "S1 to S3 hold for every parameter vector $\\boldsymbol{\\theta}$; the scale is a function of the "
-     "errors, and the loss depends on the data only through the errors and terms free of $c$, so\n\n"
+THEOREM_PROOF = [  # C5: by C14 (i), C15 (ii), C16 (iii); a prime marks the model fitted to z_t + c
+    ("S1", "Mark with a prime the quantities of the model fitted to $z_t + c$. Its initial states are "
+     "$\\mathbf{v}'_0 = \\mathbf{v}_0 + c\\mathbf{u}$.", ["C15", "D25"], "assumption"),
+    ("S2", "If the lagged states before $t$ are $\\mathbf{v}'_{t-\\boldsymbol{l}} = \\mathbf{v}_{t-\\boldsymbol{l}} + "
+     "c\\mathbf{u}$, the fitted value and error at $t$ are\n\n$$\\hat{z}'_t = \\mathbf{w}_t'(\\mathbf{v}_{t-\\boldsymbol{l}} "
+     "+ c\\mathbf{u}) = \\hat{z}_t + c, \\qquad e'_t = (z_t + c) - (\\hat{z}_t + c) = e_t.$$", ["C14"],
+     "substitution"),
+    ("S3", "The states at $t$ are then\n\n$$\\mathbf{v}'_t = \\mathbf{F}(\\mathbf{v}_{t-\\boldsymbol{l}} + c\\mathbf{u}) "
+     "+ \\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from S1, $e'_t = e_t$ and "
+     "$\\mathbf{v}'_t = \\mathbf{v}_t + c\\mathbf{u}$ for every $t$.", ["S1", "S2", "C14"], "induction"),
+    ("S4", "The point forecasts follow the recursion of S2 and S3 with zero errors, so\n\n"
+     "$$\\hat{z}'_{T+h} = \\hat{z}_{T+h} + c \\quad \\text{for every horizon } h.$$", ["S3", "C14"], "induction"),
+    ("S5", "Let $L(\\boldsymbol{\\theta})$ and $L'(\\boldsymbol{\\theta})$ be the losses of the model fitted to $z_t$ "
+     "and to $z_t + c$. S1 to S3 hold for every $\\boldsymbol{\\theta}$; the scale is a function of the errors, and "
+     "the loss depends on the data only through the errors and terms free of $c$, so\n\n"
      "$$L'(\\boldsymbol{\\theta}) = L(\\boldsymbol{\\theta}) \\quad \\text{for every } \\boldsymbol{\\theta}.$$",
      ["S3", "C16"], "substitution"),
     ("S6", "Hence the minimiser, the minimum and every information criterion are the same, and so is any "
@@ -328,19 +334,21 @@ THEOREM_PROOF = [  # C5: by C14 (i), C15 (ii), C16 (iii)
      ["S5", "S2", "S4"], "substitution"),
 ]
 COROLLARY_PROOF = [  # C6: applies C5 to TBATS
-    ("T1", "In smooth's TBATS $w_1 = 1$, and the level's column of $\\mathbf{F}$ is $\\mathbf{e}_1$: the trend "
-     "(damped by $\\phi$), trigonometric, ARMA and regressor states load on their own columns only. So condition "
-     "(i) holds with $\\mathbf{u} = \\mathbf{e}_1$.", ["D10"], "inspection of structure.py and fitter.py"),
-    ("T2", "For a design matrix $\\mathbf{X}$ whose first column is $\\mathbf{1}$,\n\n"
-     "$$(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\boldsymbol{\\beta}} + "
-     "c\\,\\mathbf{e}_1,$$\n\nso the initial states of the optimal and two-stage initialisations, the global "
-     "regression's coefficients with the intercept on the level plus estimated deviations, move by "
+    ("T1", "In smooth's TBATS the level has measurement weight 1, and the level's column of $\\mathbf{F}$ is "
+     "$\\mathbf{e}_1$, the vector with 1 in the first position and 0 elsewhere: the trend, trigonometric, ARMA "
+     "and regressor states load on their own columns only. So condition (i) holds with $\\mathbf{u} = "
+     "\\mathbf{e}_1$.", ["D10", "D25"], "inspection of structure.py and fitter.py"),
+    ("T2", "Let $\\mathbf{X}$ be the design matrix of TBATS's global regression, whose first column is the vector "
+     "of ones $\\mathbf{1}$, and $\\hat{\\boldsymbol{\\beta}}$ the least-squares coefficients of $\\mathbf{z} = "
+     "(z_1, \\dots, z_T)'$. Then\n\n$$(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = "
+     "\\hat{\\boldsymbol{\\beta}} + c\\,\\mathbf{e}_1,$$\n\nso the initial states of the optimal and two-stage "
+     "initialisations, these coefficients with the intercept on the level plus estimated deviations, move by "
      "$c\\mathbf{e}_1$.", ["D10"], "linearity of least squares"),
     ("T3", "Backcasting (initialisations backcasting and complete) runs the filter with $\\mathbf{F}$ over the "
-     "reversed data from the states of a forward pass, with turns and a diagonal sign flip $\\mathbf{S}$ of the "
-     "trend between passes, $\\mathbf{S}\\mathbf{e}_1 = \\mathbf{e}_1$; by the filter argument of C5 each pass "
-     "maps states moved by $c\\mathbf{e}_1$ to states moved by $c\\mathbf{e}_1$, so condition (ii) holds.",
-     ["T1", "T2", "C5"], "induction"),
+     "reversed data from the states of a forward pass, and between passes turns the states with zero errors and "
+     "flips the sign of the trend, a diagonal matrix $\\mathbf{S}$ with $\\mathbf{S}\\mathbf{e}_1 = \\mathbf{e}_1$; "
+     "by the induction of C5 each pass maps states moved by $c\\mathbf{e}_1$ to states moved by "
+     "$c\\mathbf{e}_1$, so condition (ii) holds.", ["T1", "T2", "C5"], "induction"),
     ("T4", "The loss is the negative log-likelihood of the errors, of a location family with a scale, plus the "
      "Jacobian term\n\n$$(\\lambda - 1)\\sum_{t=1}^{T} \\log y_t,$$\n\nwhich depends on the data $y_t$ and not on "
      "the transformed data, or one of the built-in losses of the errors; the selections of harmonics, ARMA "
@@ -349,27 +357,30 @@ COROLLARY_PROOF = [  # C6: applies C5 to TBATS
     ("T5", "Since $\\tilde{z}_t = z_t + \\lambda$, for each $\\lambda$ C5 applies with $c = \\lambda$: the loss "
      "is the same function of the other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ "
      "included, and the joint minimiser is the same.", ["T1", "T3", "T4", "C5", "D9"], "substitution"),
-    ("T6", "At the minimiser the transformed fitted values and forecasts are $\\hat{z} + \\lambda$, and\n\n"
+    ("T6", "At the minimiser the transformed fitted values and forecasts of the shifted fit are $\\hat{z} + "
+     "\\lambda$, with $\\hat{z}$ those of the Box-Cox fit, and\n\n"
      "$$\\lambda\\big((\\hat{z} + \\lambda) - \\lambda\\big) + 1 = \\lambda\\hat{z} + 1,$$\n\nso for "
      "$0 < \\lambda < 1$ the two inverses agree, floor included; at $\\lambda = 0$ both are $\\exp(\\hat{z})$; at "
      "$\\lambda = 1$ the shifted inverse is $\\hat{z} + 1$ and the Box-Cox inverse $\\max(\\hat{z} + 1, 0)$, "
      "equal where $\\hat{z} \\ge -1$.", ["T5", "D8", "D9"], "substitution"),
 ]
-COUNTEREXAMPLE_PROOF = [  # C7
-    ("U1", "For the regression $z_t = \\beta x_t + \\epsilon_t$ without an intercept, $w_t = x_t$ and no "
-     "direction satisfies $w_t u = 1$ for every $t$ unless every $x_t$ is equal; least squares gives\n\n"
+COUNTEREXAMPLE_PROOF = [  # C7, in the ADAM form
+    ("U1", "A regression on one explanatory variable $x_t$ without an intercept is the ADAM model with one state, "
+     "its coefficient $\\beta$, $\\mathbf{w}_t = x_t$, $\\mathbf{F} = 1$ and $\\mathbf{g} = 0$; condition (i) "
+     "needs $x_t u = 1$ for every $t$, impossible unless every $x_t$ is equal. Least squares gives\n\n"
      "$$\\hat{\\beta}(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\beta}(\\mathbf{z}) + c\\,\\frac{\\sum_t x_t}{\\sum_t "
      "x_t^2},$$\n\nso the errors move by\n\n$$c\\left(1 - x_t\\,\\frac{\\sum_s x_s}{\\sum_s x_s^2}\\right),$$\n\n"
      "which is not zero unless every $x_t$ is equal.", ["D25"], "computation"),
-    ("U2", "For the ARMA(1,1) $z_t = \\phi z_{t-1} + \\epsilon_t + \\theta\\epsilon_{t-1}$ without a constant, "
-     "stationary with $|\\phi| < 1$, the transition matrix has no eigenvalue 1, so no direction $\\mathbf{u}$ has "
-     "$\\mathbf{F}\\mathbf{u} = \\mathbf{u}$; with $z_0$ given and $\\epsilon_0 = 0$,\n\n"
-     "$$e_1(\\mathbf{z} + c) - e_1(\\mathbf{z}) = c(1 - \\phi) \\neq 0,$$\n\nand in the form with free initial "
-     "states the change of the errors tends to $\\frac{c(1 - \\phi)}{1 + \\theta}$, which no move of the initial "
-     "states removes.", ["D25"], "computation"),
+    ("U2", "An ARMA(1,1) without a constant, with autoregressive coefficient $\\phi_1$, $|\\phi_1| < 1$, and moving "
+     "average coefficient $\\theta_1$, is the ADAM model with one state of lag 1, $\\mathbf{w}_t = 1$, "
+     "$\\mathbf{F} = \\phi_1$ and $\\mathbf{g} = \\phi_1 + \\theta_1$; condition (i) would need $\\phi_1 u = u$ and "
+     "$u = 1$, impossible. Moving the initial state by $\\delta$, the first two errors of $z_t + c$ change by\n\n"
+     "$$e'_1 - e_1 = c - \\delta, \\qquad e'_2 - e_2 = c - \\phi_1\\delta - (\\phi_1 + \\theta_1)(c - \\delta),$$\n\n"
+     "and both vanish only if $\\delta = c$ and $c(1 - \\phi_1) = 0$: for $c \\neq 0$ no initial state keeps "
+     "the errors.", ["D25"], "computation"),
 ]
 CONDITIONS = [
-    ("C14", "The state-space model has a state direction $\\mathbf{u}$ with $\\mathbf{w}'\\mathbf{u} = 1$ and "
+    ("C14", "The state space model has a state direction $\\mathbf{u}$ with $\\mathbf{w}_t'\\mathbf{u} = 1$ for every $t$ and "
      "$\\mathbf{F}\\mathbf{u} = \\mathbf{u}$ for every parameter value (condition (i) of the theorem)."),
     ("C15", "When the data move by a constant $c$, the initial states the method gives move by $c\\mathbf{u}$ "
      "(condition (ii) of the theorem)."),
@@ -678,10 +689,13 @@ def complete(d, out_dir):
                 "For a linear single-source-of-error state-space model of data $z_t$, $z_t = \\mathbf{w}' "
                 "\\mathbf{v}_{t-1} + \\epsilon_t$ and $\\mathbf{v}_t = \\mathbf{F} \\mathbf{v}_{t-1} + "
                 "\\mathbf{g} \\epsilon_t$, with",
-                "For a [[D25:linear single-source-of-error state space model]] of data $z_t$,\n\n$$\\begin{aligned} "
-                "z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ \\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} "
-                "+ \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\nwith")
+                "For an [[D25:ADAM single-source-of-error state space model]] of data $z_t$, with")
             c["about"]["subject"] = "D25"
+        if c["id"] in ("C5", "C7"):
+            c["statement"] = c["statement"].replace("\\mathbf{w}' \\mathbf{u} = 1$ and",
+                                                    "\\mathbf{w}_t' \\mathbf{u} = 1$ for every $t$ and").replace(
+                "A linear single-source-of-error state-space model with no",
+                "An [[D25:ADAM single-source-of-error state space model]] with no")
         c.update({"statement": typeset(c["statement"]), "name": name, "summary": summary, "role": role,
                   "scope": scope, "assumptions": assumptions})
         repoint(c, pointers)

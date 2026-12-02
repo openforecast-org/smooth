@@ -2,25 +2,23 @@
 
 ## Setting
 
-A linear single-source-of-error state-space model of data $z_1, \dots, z_T$:
+The pure additive single-source-of-error state space model of ADAM (Svetunkov, 2023) for data $z_1, \dots, z_T$:
 
-$$z_t = \mathbf{w}' \mathbf{v}_{t-1} + \epsilon_t, \qquad \mathbf{v}_t = \mathbf{F} \mathbf{v}_{t-1} + \mathbf{g} \epsilon_t,$$
+$$\begin{aligned} z_t &= \mathbf{w}_t'\mathbf{v}_{t-\boldsymbol{l}} + \epsilon_t, \\ \mathbf{v}_t &= \mathbf{F}\mathbf{v}_{t-\boldsymbol{l}} + \mathbf{g}\epsilon_t, \end{aligned}$$
 
-with parameters $\theta$ (which set $\mathbf{w}$, $\mathbf{F}$, $\mathbf{g}$, the scale and the shape) and initial
-states $\mathbf{v}_0$. Given $\theta$ and $\mathbf{v}_0$, the filter computes the one-step fitted values
-$\hat{z}_t = \mathbf{w}' \mathbf{v}_{t-1}$, the errors $e_t = z_t - \hat{z}_t$ and the states
-$\mathbf{v}_t = \mathbf{F} \mathbf{v}_{t-1} + \mathbf{g} e_t$.
+with $\mathbf{v}_t$ the states, $\boldsymbol{l}$ their lags, $\mathbf{v}_{t-\boldsymbol{l}}$ the vector whose $i$-th element is the
+$i$-th state at $t - l_i$, $\mathbf{w}_t$ the measurement vector (constant except for explanatory variables),
+$\mathbf{F}$ the transition matrix, $\mathbf{g}$ the persistence vector and $\epsilon_t$ the error of scale $\sigma$;
+the parameters $\boldsymbol{\theta}$ set $\mathbf{w}_t$, $\mathbf{F}$, $\mathbf{g}$ and $\sigma$, and $\mathbf{v}_0$ are the
+initial states. Given them, the filter computes $\hat{z}_t = \mathbf{w}_t'\mathbf{v}_{t-\boldsymbol{l}}$,
+$e_t = z_t - \hat{z}_t$ and $\mathbf{v}_t = \mathbf{F}\mathbf{v}_{t-\boldsymbol{l}} + \mathbf{g}e_t$; the point forecasts
+follow the same recursion with zero errors.
 
 Conditions:
 
-- (C1) there is a state direction $\mathbf{u}$ with $\mathbf{w}' \mathbf{u} = 1$ and $\mathbf{F} \mathbf{u} = \mathbf{u}$, for every $\theta$;
+- (C1) there is a state direction $\mathbf{u}$ with $\mathbf{w}_t'\mathbf{u} = 1$ for every $t$ and $\mathbf{F}\mathbf{u} = \mathbf{u}$, for every $\boldsymbol{\theta}$;
 - (C2) the initial states are equivariant: when the data move to $z_t + c$, the initial states the method gives move to $\mathbf{v}_0 + c \mathbf{u}$, for every $\theta$;
 - (C3) the loss depends on the data only through the errors $e_t$ and terms that do not depend on $c$.
-
-A model with a time-varying measurement vector $\mathbf{w}_t$ (a regression) needs $\mathbf{w}_t'\mathbf{u} = 1$ at
-every $t$. The models of smooth keep lagged states (ADAM's profile: a component of lag $m$ is read $m$ periods
-back); stacking the lagged cells of every component into one state vector gives the form above, with $\mathbf{u}$
-the cell of the level, so everything below applies to them.
 
 ## Lemma 1 (the filter)
 
@@ -28,13 +26,12 @@ If the data move to $z_t + c$ and the initial states to $\mathbf{v}_0 + c\mathbf
 errors are $e_t$ and the states are $\mathbf{v}_t + c \mathbf{u}$.
 
 Proof, by induction on $t$. At $t = 0$ the states are $\mathbf{v}_0 + c\mathbf{u}$. If the states at $t - 1$ are
-$\mathbf{v}_{t-1} + c\mathbf{u}$, the fitted value is $\mathbf{w}'\mathbf{v}_{t-1} + c\,\mathbf{w}'\mathbf{u} =
+$\mathbf{v}_{t-\boldsymbol{l}} + c\mathbf{u}$, the fitted value is $\mathbf{w}_t'\mathbf{v}_{t-\boldsymbol{l}} + c\,\mathbf{w}_t'\mathbf{u} =
 \hat{z}_t + c$ by (C1), so the error is $(z_t + c) - (\hat{z}_t + c) = e_t$, and the states are
-$\mathbf{F}\mathbf{v}_{t-1} + c\,\mathbf{F}\mathbf{u} + \mathbf{g} e_t = \mathbf{v}_t + c\mathbf{u}$ by (C1).
+$\mathbf{F}\mathbf{v}_{t-\boldsymbol{l}} + c\,\mathbf{F}\mathbf{u} + \mathbf{g} e_t = \mathbf{v}_t + c\mathbf{u}$ by (C1).
 
-Consequence: the fitted values move by $c$, and the $h$-step point forecasts
-$\mathbf{w}'\mathbf{F}^{h-1}(\mathbf{v}_T + c\mathbf{u}) = \hat{z}_{T+h} + c$ move by $c$, since
-$\mathbf{F}^{h-1}\mathbf{u} = \mathbf{u}$.
+Consequence: the fitted values move by $c$, and so do the $h$-step point forecasts, which follow the same
+recursion with zero errors: $\hat{z}'_{T+h} = \hat{z}_{T+h} + c$.
 
 ## Lemma 2 (regression with an intercept)
 

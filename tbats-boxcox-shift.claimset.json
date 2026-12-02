@@ -1,1676 +1,2037 @@
 {
- "schema_version": "0.45",
- "paper": {
-  "title": "Box-Cox and the shifted Box-Cox in smooth's TBATS: are the fits identical?",
-  "contributions": [
-   "C1",
-   "C2"
+  "schema_version": "0.45",
+  "paper": {
+    "title": "Box-Cox and the shifted Box-Cox in smooth's TBATS: are the fits identical?",
+    "contributions": [],
+    "autonomy": "unknown",
+    "contribution_record": "complete",
+    "origin": "native",
+    "exploration": {
+      "lab_record": "A2",
+      "questions": 1,
+      "hypotheses": {
+        "total": 4,
+        "supported": 4,
+        "not_supported": 0,
+        "inconclusive": 0,
+        "revised": 0,
+        "abandoned": 0,
+        "open": 0,
+        "from_exploration": 0
+      },
+      "tests": {
+        "total": 4,
+        "supported": 4,
+        "not_supported": 0,
+        "inconclusive": 0
+      },
+      "runs": {
+        "total": 1,
+        "confirmatory": 1,
+        "exploratory": 0,
+        "failed": 0
+      }
+    },
+    "study": "tbats-boxcox-shift"
+  },
+  "contributors": [
+    {
+      "id": "P1",
+      "type": "agent",
+      "name": "Research agent",
+      "credit_roles": [
+        "conceptualization",
+        "methodology",
+        "formal_analysis"
+      ],
+      "positions": [
+        "author"
+      ],
+      "models": [
+        {
+          "model": "M1",
+          "role": "sole"
+        }
+      ],
+      "run_period": {
+        "start": "2026-12-02",
+        "end": "2026-12-02"
+      },
+      "tools": [
+        "code_execution"
+      ],
+      "system": {
+        "name": "Claude Code"
+      },
+      "record_source": "self_reported"
+    },
+    {
+      "id": "P2",
+      "type": "human",
+      "name": "Ivan Svetunkov",
+      "credit_roles": [
+        "supervision"
+      ],
+      "positions": [
+        "contributor"
+      ],
+      "orcid": "0000-0001-7826-0281"
+    }
   ],
-  "autonomy": "human_supervised",
-  "contribution_record": "complete",
-  "origin": "native",
-  "exploration": {
-   "lab_record": "A2",
-   "questions": 1,
-   "hypotheses": {
-    "total": 4,
-    "supported": 4,
-    "not_supported": 0,
-    "inconclusive": 0,
-    "revised": 0,
-    "abandoned": 0,
-    "open": 0,
-    "from_exploration": 0
-   },
-   "tests": {
-    "total": 4,
-    "supported": 4,
-    "not_supported": 0,
-    "inconclusive": 0
-   },
-   "runs": {
-    "total": 1,
-    "confirmatory": 1,
-    "exploratory": 0,
-    "failed": 0
-   }
-  },
-  "study": "tbats-boxcox-shift",
-  "licence": "CC-BY-4.0",
-  "summary": "TBATS forecasts a time series after a Box-Cox transform with parameter lambda between 0 and 1. At lambda = 1 the usual Box-Cox formula subtracts 1 from the data instead of leaving it unchanged. This study asks whether a shifted version of the formula, which adds lambda back and so becomes the identity at lambda = 1 and stays continuous in lambda, changes anything in smooth's TBATS. On 90 simulated positive series from multiplicative exponential smoothing and ARMA processes, each fitted 5760 times in all with both transforms over seven fixed values of lambda, estimated lambda, two initialisations and two structures, the two transforms gave the same log-likelihood, fitted values, errors and point forecasts up to rounding (differences below one in a hundred million), the same estimated lambda and the same selected models. Planned equivalence tests confirmed that the two cannot be told apart statistically. The constant in the transform only moves the origin of the model's level, so it can be chosen freely, for instance to make lambda = 1 the untransformed data. The tests used simulated positive data and the Python implementation only.",
-  "classification": {
-   "subfield": "openalex:subfields/2613",
-   "keywords": [
-    "Box-Cox transformation",
-    "TBATS",
-    "exponential smoothing",
-    "state space models",
-    "equivalence testing",
-    "time series forecasting"
-   ]
-  },
-  "declarations": {
-   "funding": [],
-   "competing_interests": "Ivan Svetunkov develops and maintains the smooth package whose TBATS is studied."
-  }
- },
- "contributors": [
-  {
-   "id": "P1",
-   "type": "agent",
-   "name": "Research agent",
-   "credit_roles": [
-    "methodology",
-    "software",
-    "formal_analysis",
-    "investigation",
-    "writing_original_draft"
-   ],
-   "positions": [
-    "author"
-   ],
-   "models": [
+  "models": [
     {
-     "model": "M1",
-     "role": "sole"
+      "id": "M1",
+      "provider": "Anthropic",
+      "name": "Claude Opus",
+      "version": "5.5",
+      "identifier": "claude-opus-5-5",
+      "accessed": "2026-12-02"
     }
-   ],
-   "run_period": {
-    "start": "2026-12-02",
-    "end": "2026-12-02"
-   },
-   "tools": [
-    "code_execution",
-    "file_access",
-    "web_search"
-   ],
-   "system": {
-    "name": "Claude Code"
-   },
-   "record_source": "self_reported",
-   "label": "research and drafting",
-   "ai_tasks": [
+  ],
+  "definitions": [
     {
-     "task": "analysis",
-     "extent": "full"
+      "id": "D1",
+      "term": "Box-Cox (1964)",
+      "kind": "theory",
+      "definition": "Box, G. E. P. and Cox, D. R. (1964). An analysis of transformations. Journal of the Royal Statistical Society: Series B, 26(2), 211-243. doi:10.1111/j.2517-6161.1964.tb00553.x. The power transform (y^lambda - 1)/lambda, log(y) at lambda = 0, with lambda estimated by likelihood including the Jacobian; the basis of BC, and of SBC as the same family moved by a constant."
     },
     {
-     "task": "writing",
-     "extent": "full"
+      "id": "D2",
+      "term": "De Livera, Hyndman and Snyder (2011)",
+      "kind": "theory",
+      "definition": "De Livera, A. M., Hyndman, R. J. and Snyder, R. D. (2011). Forecasting time series with complex seasonal patterns using exponential smoothing. Journal of the American Statistical Association, 106(496), 1513-1527. doi:10.1198/jasa.2011.tm09771. TBATS: a Box-Cox transform with estimated lambda, ETS level and trend, trigonometric seasonality and ARMA errors; the model whose transform is studied."
     },
     {
-     "task": "json_preparation",
-     "extent": "full"
-    }
-   ]
-  },
-  {
-   "id": "P2",
-   "type": "human",
-   "name": "Ivan Svetunkov",
-   "credit_roles": [
-    "conceptualization",
-    "supervision",
-    "validation"
-   ],
-   "positions": [
-    "supervisor",
-    "guarantor"
-   ],
-   "orcid": "0000-0001-7826-0281"
-  }
- ],
- "models": [
-  {
-   "id": "M1",
-   "provider": "Anthropic",
-   "name": "Claude Opus",
-   "version": "5.5",
-   "identifier": "claude-opus-5-5",
-   "accessed": "2026-12-02",
-   "weights": "api_only"
-  }
- ],
- "definitions": [
-  {
-   "id": "D8",
-   "term": "Box-Cox transform",
-   "short": "BC",
-   "kind": "method",
-   "source": "B1",
-   "definition": "The transform of the data that TBATS is fitted to, as smooth implements it (python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and the Box-Cox parameter $\\lambda \\in [0, 1]$,\n\n$$z_t = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad y_t = \\begin{cases} \\max(\\lambda z_t + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda \\le 1, \\\\ \\exp(z_t), & \\lambda = 0, \\end{cases}$$\n\nthe second being the inverse applied to fitted values, forecasts and their bounds. The Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."
-  },
-  {
-   "id": "D9",
-   "term": "shifted Box-Cox transform",
-   "short": "SBC",
-   "kind": "method",
-   "definition": "The [[D8:Box-Cox transform]] moved by the constant $\\lambda$, so that it is the identity at $\\lambda = 1$ and the logarithm at $\\lambda = 0$:\n\n$$z_t = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, & 0 < \\lambda < 1, \\\\ y_t, & \\lambda = 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad y_t = \\begin{cases} \\max(\\lambda (z_t - \\lambda) + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda < 1, \\\\ z_t, & \\lambda = 1, \\\\ \\exp(z_t), & \\lambda = 0. \\end{cases}$$\n\nIt is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that of the Box-Cox transform, $y_t^{\\lambda - 1}$. In the study it replaces the two functions `box_cox` and `box_cox_inverse` of smooth's TBATS (claimset-code/tbats-boxcox-shift/compare.py), with nothing else changed."
-  },
-  {
-   "id": "D18",
-   "term": "ADAM framework",
-   "kind": "theory",
-   "source": "B4",
-   "definition": "The single-source-of-error state-space framework of smooth, in which TBATS is implemented and from which `sim_es()` and `sim_ssarima()` simulate ETS and ARIMA data."
-  },
-  {
-   "id": "D10",
-   "term": "TBATS",
-   "kind": "method",
-   "source": "B2",
-   "definition": "smooth's Python TBATS (version 1.3.0 at the code commit of the run), built on the [[D18:ADAM framework]]: ETS level and trend, trigonometric seasonality and ARMA errors fitted to the transformed data by likelihood with NLopt. Its initial states are the coefficients of a global regression with an intercept on the transformed data plus estimated deviations (`initial=\"optimal\"`), or are found by backcasting (`initial=\"backcasting\"`, the default)."
-  },
-  {
-   "id": "D19",
-   "term": "multiplicative ETS",
-   "kind": "method",
-   "source": "B3",
-   "definition": "Exponential smoothing state-space models with multiplicative errors, used here only as data-generating processes."
-  },
-  {
-   "id": "D11",
-   "term": "simulated positive series",
-   "kind": "data",
-   "definition": "90 series of 120 monthly observations, 15 (seeds 1 to 15) from each of six data-generating processes, simulated by claimset-code/tbats-boxcox-shift/compare.py with smooth's `sim_es()` and `sim_ssarima()`: ETS(M,N,N) with $\\alpha = 0.1$ and level 100; ETS(M,Md,N) with $\\alpha = 0.1$, $\\beta = 0.01$, $\\phi = 0.95$, level 100 and trend 1.005; ETS(M,N,M) with $\\alpha = 0.1$, $\\gamma = 0.05$ and seasonal indices $1 + 0.2 \\sin\\frac{2 \\pi j}{12}$; ETS(M,Md,M) combining the two; all [[D19:multiplicative ETS]] with log-normal errors of standard deviation 0.02 on the log scale; ARMA(1,1) with AR 0.7 and MA 0.3, and ARMA(2,1) with AR 0.5 and 0.2 and MA 0.3, both with constant 23.08 (mean 100) and normal errors of standard deviation 3, keeping the last 120 of 180 observations. Every value is positive."
-  },
-  {
-   "id": "D12",
-   "term": "paired transform comparison",
-   "kind": "design",
-   "definition": "Each pair (a series of the [[D11:simulated positive series]], a value of $\\lambda$, an initialisation and a structure) is fitted once with the [[D8:Box-Cox transform]] and once with the [[D9:shifted Box-Cox transform]], all other settings equal: $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1 (28 pairs per series, 2520 in all) or estimated (4 pairs per series, 360 in all); initialisation backcasting or optimal; structure selected (trend, harmonics and ARMA orders chosen by AICc, the defaults) or fixed at the generating process's own (trend none or damped, one harmonic of period 12 for the seasonal processes, the ARMA orders of the ARMA processes); point forecasts 12 steps ahead from the end of each series."
-  },
-  {
-   "id": "D13",
-   "term": "maximum relative difference",
-   "kind": "variable",
-   "definition": "For a pair, the largest of four relative differences between its fit with the [[D9:shifted Box-Cox transform]] ($S$) and with the [[D8:Box-Cox transform]] ($B$):\n\n$$\\max\\left( \\frac{|\\ell_S - \\ell_B|}{\\max(1, |\\ell_B|)}, \\frac{\\max_t |\\hat{y}_{S,t} - \\hat{y}_{B,t}|}{\\sigma_y}, \\frac{\\max_t |e_{S,t} - e_{B,t}|}{\\mathrm{sd}(e_B)}, \\frac{\\max_{h \\le 12} |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}|}{\\sigma_y} \\right),$$\n\nwith $\\ell$ the log-likelihood, $\\hat{y}_t$ the fitted values, $e_t$ the errors (the residuals in the transformed space), $\\hat{y}_{T+h}$ the point forecasts, $T = 120$ and $\\sigma_y = \\sqrt{\\frac{1}{T} \\sum_t (y_t - \\hat{y}_{B,t})^2}$; then the maximum over the pairs of a group. A pair where only one fit fails, or where values are missing in only one fit, is counted apart, among the units where only one transform failed."
-  },
-  {
-   "id": "D14",
-   "term": "paired differences",
-   "kind": "variable",
-   "definition": "For a pair, the differences of the fit with the [[D9:shifted Box-Cox transform]] from that with the [[D8:Box-Cox transform]]: of the log-likelihood, $d_{\\ell} = \\ell_S - \\ell_B$; of the scale, $d_{\\sigma} = \\log \\frac{\\sigma_S}{\\sigma_B}$, $\\sigma$ being TBATS's standard deviation of the transformed-space residuals; and of the one-step-ahead point forecast, $d_f = \\frac{\\hat{y}_{S,T+1} - \\hat{y}_{B,T+1}}{\\sigma_y}$, with $\\sigma_y$ as in [[D13:maximum relative difference]]. Each series contributes the mean of each over its pairs."
-  },
-  {
-   "id": "D16",
-   "term": "two one-sided tests",
-   "short": "TOST",
-   "kind": "method",
-   "source": "B5",
-   "definition": "The test of equivalence of a mean to zero within margins $\\pm \\delta$: two one-sided t-tests of the null hypotheses $\\mu \\le -\\delta$ and $\\mu \\ge \\delta$, each at level $\\alpha$, the p-value being the larger of the two; equivalence is shown when it is below $\\alpha$, that is, when the $1 - 2\\alpha$ confidence interval of the mean lies inside $(-\\delta, \\delta)$. Here it is applied to the 90 per-series means of each of the [[D14:paired differences]], at $\\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\\ell}$, 0.001 for $d_{\\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an intersection-union test, with no multiplicity correction."
-  },
-  {
-   "id": "D20",
-   "term": "intersection-union test",
-   "kind": "method",
-   "source": "B6",
-   "definition": "A test of a hypothesis that holds only if each of several component hypotheses holds, rejecting when every component test rejects at level $\\alpha$, with no multiplicity correction; here the three equivalence tests of the [[D16:two one-sided tests]] for one hypothesis."
-  },
-  {
-   "id": "D17",
-   "term": "Clopper-Pearson bounds",
-   "kind": "method",
-   "source": "B7",
-   "definition": "Exact confidence bounds for a binomial share; here the one-sided 99% lower and upper bounds (the 98% interval) of a share among the 90 series."
-  },
-  {
-   "id": "D15",
-   "term": "share of divergent series",
-   "kind": "variable",
-   "definition": "The share of the [[D11:simulated positive series]] with at least one pair where $|d_{\\ell}| > 0.01$, $|d_{\\sigma}| > 0.001$ or $|d_f| > 0.01$ ([[D14:paired differences]]), or where only one transform failed, with its [[D17:Clopper-Pearson bounds]]."
-  }
- ],
- "claims": [
-  {
-   "id": "C1",
-   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D10:TBATS]] fitted with the [[D9:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with the [[D8:Box-Cox transform]] on the [[D11:simulated positive series]]: the [[D13:maximum relative difference]] is at most $10^{-6}$ and no pair fails with only one of them.",
-   "about": {
-    "subject": "D9",
-    "relation": "gives identical fits to",
-    "object": "D13",
-    "comparator": "D8",
-    "conditions": [
-     "D11",
-     "lambda fixed"
-    ]
-   },
-   "type": "descriptive",
-   "role": "principal",
-   "novelty": "no_prior_found",
-   "support": [
-    {
-     "kind": "simulation",
-     "evidence": "E1",
-     "artefacts": [
-      "A3"
-     ],
-     "results": [
-      "E1.T1.r1"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H1",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-12-02T10:49:21Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "deterministic",
-    "parameters": {
-     "eps": 1e-06,
-     "alpha": 0.01,
-     "pi0": 0.05,
-     "d_ll": 0.01,
-     "d_s": 0.001,
-     "d_f": 0.01,
-     "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis"
+      "id": "D3",
+      "term": "Hyndman, Koehler, Ord and Snyder (2008)",
+      "kind": "theory",
+      "definition": "Hyndman, R. J., Koehler, A. B., Ord, J. K. and Snyder, R. D. (2008). Forecasting with Exponential Smoothing: The State Space Approach. Springer. doi:10.1007/978-3-540-71918-2. The single-source-of-error state-space ETS models with multiplicative errors from which the ETS series are simulated."
     },
-    "quantities": {
-     "m1": {
-      "variable": "D13",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
+    {
+      "id": "D4",
+      "term": "Svetunkov (2023)",
+      "kind": "theory",
+      "definition": "Svetunkov, I. (2023). Forecasting and Analytics with the Augmented Dynamic Adaptive Model (ADAM). Chapman and Hall/CRC. doi:10.1201/9781003452652. The state-space framework of smooth, in which TBATS is implemented and from which sim_es and sim_ssarima simulate ETS and ARIMA data."
+    },
+    {
+      "id": "D5",
+      "term": "Schuirmann (1987)",
+      "kind": "method",
+      "definition": "Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. Journal of Pharmacokinetics and Biopharmaceutics, 15(6), 657-680. doi:10.1007/BF01068419. The two one-sided tests (TOST) for equivalence of a mean to zero within margins +-delta, equivalent to the 1 - 2 alpha confidence interval lying inside them."
+    },
+    {
+      "id": "D6",
+      "term": "Berger and Hsu (1996)",
+      "kind": "method",
+      "definition": "Berger, R. L. and Hsu, J. C. (1996). Bioequivalence trials, intersection-union tests and equivalence confidence sets. Statistical Science, 11(4), 283-319. doi:10.1214/ss/1032280304. Equivalence on several measures as an intersection-union test: each at level alpha, with no multiplicity correction."
+    },
+    {
+      "id": "D7",
+      "term": "Clopper and Pearson (1934)",
+      "kind": "method",
+      "definition": "Clopper, C. J. and Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika, 26(4), 404-413. doi:10.1093/biomet/26.4.404. Exact confidence bounds for a binomial share, used for the share of divergent series."
+    },
+    {
+      "id": "D8",
+      "term": "BC",
+      "kind": "method",
+      "definition": "The Box-Cox transform of smooth's TBATS (python/src/smooth/adam_general/core/tbats/structure.py): z = (y^lambda - 1)/lambda for 0 < lambda <= 1 and z = log(y) for lambda = 0; inverse y = max(lambda*z + 1, 0)^(1/lambda), and exp(z) for lambda = 0."
+    },
+    {
+      "id": "D9",
+      "term": "SBC",
+      "kind": "method",
+      "definition": "The shifted Box-Cox transform: z = (y^lambda - 1)/lambda + lambda for 0 < lambda < 1, z = y for lambda = 1 and z = log(y) for lambda = 0; inverse y = max(lambda*(z - lambda) + 1, 0)^(1/lambda), y = z for lambda = 1 and exp(z) for lambda = 0. For each lambda it differs from BC by the constant lambda, and has the same Jacobian, y^(lambda - 1)."
+    },
+    {
+      "id": "D10",
+      "term": "TBATS",
+      "kind": "method",
+      "definition": "smooth's Python TBATS (version 1.3.0 at the code commit of the runs): ETS level and trend, trigonometric seasonality and ARMA errors on the transformed data, estimated by likelihood with NLopt; its initial states are the coefficients of a global regression with an intercept on the transformed data plus estimated deviations (initial='optimal'), or found by backcasting (initial='backcasting', the default). BC or SBC is swapped in by replacing structure.box_cox and structure.box_cox_inverse; nothing else changes."
+    },
+    {
+      "id": "D11",
+      "term": "simulated positive series",
+      "kind": "data",
+      "definition": "90 series of 120 monthly observations, 15 (seeds 1-15) from each of six data-generating processes simulated by claimset-code/tbats-boxcox-shift/compare.py with smooth's sim_es and sim_ssarima (seed 1000*scenario index + seed): ETS(M,N,N) (alpha 0.1, level 100), ETS(M,Md,N) (alpha 0.1, beta 0.01, phi 0.95, level 100, trend 1.005), ETS(M,N,M) (alpha 0.1, gamma 0.05, seasonal indices 1 + 0.2 sin(2 pi j/12)), ETS(M,Md,M) (the two combined), all with log-normal errors, sdlog 0.02; ARMA(1,1) (ar 0.7, ma 0.3) and ARMA(2,1) (ar 0.5, 0.2, ma 0.3) with constant 23.08 (mean 100) and normal errors with sd 3, the last 120 of 180 observations."
+    },
+    {
+      "id": "D12",
+      "term": "paired transform comparison",
+      "kind": "design",
+      "definition": "Each pair (a series, a value of lambda, an initialisation and a structure) is fitted once with BC and once with SBC, all other settings equal: lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 and 1 (28 pairs per series) or estimated (4 pairs per series); initial 'backcasting' or 'optimal'; structure 'selected' (TBATS defaults: trend, harmonics and ARMA orders selected by AICc) or 'fixed' (the generating process's own: trend none or damped, 1 harmonic of period 12 for seasonal processes, the ARMA orders of the ARMA processes, none otherwise); point forecasts 12 steps ahead from the end of the series."
+    },
+    {
+      "id": "D13",
+      "term": "maximum relative difference",
+      "kind": "variable",
+      "definition": "Over the pairs of a group, the largest of four relative differences between the two fits of a pair: |logLik difference| / max(1, |logLik of BC|); max |fitted difference| / sigma_y; max |error difference| / sd(errors of BC), the errors being TBATS's residuals in the transformed space; max |point forecast difference| / sigma_y, over 12 steps; sigma_y is the root mean square of y minus the fitted values of BC. A pair where only one fit fails, or where values are missing in only one fit, is left out of the maximum and counted in 'units where only one transform failed'."
+    },
+    {
+      "id": "D14",
+      "term": "paired differences",
+      "kind": "variable",
+      "definition": "For each pair, SBC minus BC: d loglik = logLik difference; d sigma = log(sigma of SBC / sigma of BC), sigma being TBATS's sigma of the transformed-space residuals; d forecast 1 = (one-step-ahead point forecast difference) / sigma_y. Each series contributes the mean of each over its pairs to the TOST."
+    },
+    {
+      "id": "D15",
+      "term": "share of divergent series",
+      "kind": "variable",
+      "definition": "The share of series with at least one pair beyond a margin (|d loglik| > 0.01, |d sigma| > 0.001 or |d forecast 1| > 0.01) or with a pair where only one transform failed, with its one-sided 99% Clopper-Pearson bounds (the 98% interval)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "With lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D10:TBATS]] fitted with [[D9:SBC]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D8:BC]] on the [[D11:simulated positive series]]: the [[D13:maximum relative difference]] is at most 1e-6 and no pair fails with only one of them.",
+      "about": {
+        "subject": "D9",
+        "relation": "gives identical fits to",
+        "object": "D13",
+        "comparator": "D8",
+        "conditions": [
+          "lambda fixed"
+        ]
+      },
+      "type": "descriptive",
+      "role": "supporting",
+      "novelty": "no_prior_found",
+      "support": [
+        {
+          "kind": "empirical_quant",
+          "evidence": "E1",
+          "results": [
+            "E1.T1.r1",
+            "E1.T1.r2",
+            "E1.R1",
+            "E1.T1.r3",
+            "E1.R2",
+            "E1.T1.r4",
+            "E1.R3",
+            "E1.R4",
+            "E1.T1.r5",
+            "E1.T1.r6",
+            "E1.R5",
+            "E1.T1.r7",
+            "E1.R6",
+            "E1.T1.r8",
+            "E1.R7",
+            "E1.R8"
+          ]
+        }
+      ],
+      "provenance": "author_stated",
+      "hypothesis": {
+        "lab_event": "H1",
+        "outcome": "supported"
+      },
+      "planning": "confirmatory",
+      "planned_at": "2026-12-02T10:49:21Z",
+      "planned_at_anchor": "git_remote",
+      "test": {
+        "framework": "deterministic",
+        "parameters": {
+          "eps": 1e-06,
+          "alpha": 0.01,
+          "pi0": 0.05,
+          "d_ll": 0.01,
+          "d_s": 0.001,
+          "d_f": 0.01,
+          "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis"
+        },
+        "quantities": {
+          "m1": {
+            "variable": "D13",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            }
+          },
+          "f1": {
+            "variable": "units where only one transform failed",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            }
+          }
+        },
+        "supported": "m1 <= eps and f1 == 0",
+        "not_supported": "m1 > eps or f1 > 0",
+        "verdict": "computed",
+        "runs": 1,
+        "lab_plan": "PL1"
       }
-     },
-     "f1": {
-      "variable": "units where only one transform failed",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
+    },
+    {
+      "id": "C2",
+      "statement": "With lambda estimated, [[D10:TBATS]] fitted with [[D9:SBC]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D8:BC]] on the [[D11:simulated positive series]]: the [[D13:maximum relative difference]] is at most 1e-6 and no pair fails with only one of them.",
+      "about": {
+        "subject": "D9",
+        "relation": "gives identical fits to",
+        "object": "D13",
+        "comparator": "D8",
+        "conditions": [
+          "lambda estimated"
+        ]
+      },
+      "type": "descriptive",
+      "role": "supporting",
+      "novelty": "no_prior_found",
+      "support": [
+        {
+          "kind": "empirical_quant",
+          "evidence": "E2",
+          "results": [
+            "E2.T1.r5",
+            "E2.T1.r1",
+            "E2.T1.r2",
+            "E2.R1",
+            "E2.T1.r3",
+            "E2.R2",
+            "E2.T1.r4",
+            "E2.R3",
+            "E2.R4",
+            "E2.T1.r6",
+            "E2.R5",
+            "E2.T1.r7",
+            "E2.R6",
+            "E2.T1.r8",
+            "E2.R7",
+            "E2.R8"
+          ]
+        }
+      ],
+      "provenance": "author_stated",
+      "hypothesis": {
+        "lab_event": "H2",
+        "outcome": "supported"
+      },
+      "planning": "confirmatory",
+      "planned_at": "2026-12-02T10:49:21Z",
+      "planned_at_anchor": "git_remote",
+      "test": {
+        "framework": "deterministic",
+        "parameters": {
+          "eps": 1e-06,
+          "alpha": 0.01,
+          "pi0": 0.05,
+          "d_ll": 0.01,
+          "d_s": 0.001,
+          "d_f": 0.01,
+          "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis"
+        },
+        "quantities": {
+          "m2": {
+            "variable": "D13",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            }
+          },
+          "f2": {
+            "variable": "units where only one transform failed",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            }
+          }
+        },
+        "supported": "m2 <= eps and f2 == 0",
+        "not_supported": "m2 > eps or f2 > 0",
+        "verdict": "computed",
+        "runs": 1,
+        "lab_plan": "PL1"
       }
-     }
     },
-    "supported": "m1 <= eps and f1 == 0",
-    "not_supported": "m1 > eps or f1 > 0",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1"
-   },
-   "name": "Identical fits with lambda fixed",
-   "summary": "With the Box-Cox parameter fixed at any of seven values, shifting the transform by that parameter leaves TBATS's likelihood, fitted values, errors and forecasts unchanged up to rounding.",
-   "relations": [
     {
-     "type": "addresses",
-     "reference": "B1",
-     "note": "The Box-Cox family is defined up to a constant for each lambda; the claim measures that the shifted member leaves a TBATS fit unchanged."
-    }
-   ],
-   "scope": {
-    "population": "smooth's Python TBATS (version 1.3.0)",
-    "data_type": "simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes",
-    "excludes": [
-     "series with zero or negative values",
-     "R's `tbats()` in smooth",
-     "initialisations two-stage, complete and gradient",
-     "occurrence models, explanatory variables and losses other than the likelihood"
-    ],
-    "conditions": [
-     "Box-Cox parameter lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1"
-    ]
-   },
-   "assumptions": [
-    "C6",
-    "C9"
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "The planned test was met with the largest difference two orders of magnitude below its tolerance, in one run on simulated positive series of smooth's Python TBATS only (L1, L2, L3, L4)."
-    }
-   ]
-  },
-  {
-   "id": "C2",
-   "statement": "With $\\lambda$ estimated, [[D10:TBATS]] fitted with the [[D9:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with the [[D8:Box-Cox transform]] on the [[D11:simulated positive series]]: the [[D13:maximum relative difference]] is at most $10^{-6}$ and no pair fails with only one of them.",
-   "about": {
-    "subject": "D9",
-    "relation": "gives identical fits to",
-    "object": "D13",
-    "comparator": "D8",
-    "conditions": [
-     "D11",
-     "lambda estimated"
-    ]
-   },
-   "type": "descriptive",
-   "role": "principal",
-   "novelty": "no_prior_found",
-   "support": [
-    {
-     "kind": "simulation",
-     "evidence": "E1",
-     "artefacts": [
-      "A3"
-     ],
-     "results": [
-      "E1.T1.r2"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H2",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-12-02T10:49:21Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "deterministic",
-    "parameters": {
-     "eps": 1e-06,
-     "alpha": 0.01,
-     "pi0": 0.05,
-     "d_ll": 0.01,
-     "d_s": 0.001,
-     "d_f": 0.01,
-     "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis"
-    },
-    "quantities": {
-     "m2": {
-      "variable": "D13",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
+      "id": "C3",
+      "statement": "With lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D10:TBATS]] fitted with [[D9:SBC]] is statistically indistinguishable from [[D8:BC]] on the [[D11:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D15:share of divergent series]] is below 5%.",
+      "about": {
+        "subject": "D9",
+        "relation": "is statistically indistinguishable from",
+        "object": "D14",
+        "comparator": "D8",
+        "conditions": [
+          "lambda fixed"
+        ]
+      },
+      "type": "descriptive",
+      "role": "supporting",
+      "novelty": "no_prior_found",
+      "support": [
+        {
+          "kind": "empirical_quant",
+          "evidence": "E3",
+          "results": [
+            "E3.T1.r2",
+            "E3.R1",
+            "E3.T1.r3",
+            "E3.R2",
+            "E3.T1.r4",
+            "E3.R3",
+            "E3.R4",
+            "E3.T1.r1",
+            "E3.T1.r5",
+            "E3.T1.r6",
+            "E3.R5",
+            "E3.T1.r7",
+            "E3.R6",
+            "E3.T1.r8",
+            "E3.R7",
+            "E3.R8"
+          ]
+        }
+      ],
+      "provenance": "author_stated",
+      "hypothesis": {
+        "lab_event": "H3",
+        "outcome": "supported"
+      },
+      "planning": "confirmatory",
+      "planned_at": "2026-12-02T10:49:21Z",
+      "planned_at_anchor": "git_remote",
+      "test": {
+        "framework": "equivalence",
+        "parameters": {
+          "eps": 1e-06,
+          "alpha": 0.01,
+          "pi0": 0.05,
+          "d_ll": 0.01,
+          "d_s": 0.001,
+          "d_f": 0.01,
+          "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis",
+          "lower_bound": -0.01,
+          "upper_bound": 0.01,
+          "test": "TOST: one-sample t-tests of the per-series mean paired differences against -delta and +delta (Schuirmann 1987), 98% CI; Clopper-Pearson one-sided 99% bounds of the share of divergent series; margins: d_ll for logLik and d_f for the one-step forecast (the bounds), d_s for sigma",
+          "sides": "two_sided",
+          "correction": "none: H3 and H4 each require all of their tests (intersection-union, Berger and Hsu 1996)"
+        },
+        "quantities": {
+          "p_ll3": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            }
+          },
+          "lo_ll3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            },
+            "field": "interval.lower"
+          },
+          "up_ll3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            },
+            "field": "interval.upper"
+          },
+          "p_s3": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            }
+          },
+          "lo_s3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            },
+            "field": "interval.lower"
+          },
+          "up_s3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            },
+            "field": "interval.upper"
+          },
+          "p_f3": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            }
+          },
+          "lo_f3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            },
+            "field": "interval.lower"
+          },
+          "up_f3": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            },
+            "field": "interval.upper"
+          },
+          "u3": {
+            "variable": "D15",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            },
+            "field": "interval.upper"
+          },
+          "l3": {
+            "variable": "D15",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "fixed",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            },
+            "field": "interval.lower"
+          }
+        },
+        "supported": "p_ll3 < alpha and p_s3 < alpha and p_f3 < alpha and u3 < pi0",
+        "not_supported": "lo_ll3 > d_ll or up_ll3 < -d_ll or lo_s3 > d_s or up_s3 < -d_s or lo_f3 > d_f or up_f3 < -d_f or l3 > pi0",
+        "verdict": "computed",
+        "runs": 1,
+        "lab_plan": "PL1"
       }
-     },
-     "f2": {
-      "variable": "units where only one transform failed",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
+    },
+    {
+      "id": "C4",
+      "statement": "With lambda estimated, [[D10:TBATS]] fitted with [[D9:SBC]] is statistically indistinguishable from [[D8:BC]] on the [[D11:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D15:share of divergent series]] is below 5%.",
+      "about": {
+        "subject": "D9",
+        "relation": "is statistically indistinguishable from",
+        "object": "D14",
+        "comparator": "D8",
+        "conditions": [
+          "lambda estimated"
+        ]
+      },
+      "type": "descriptive",
+      "role": "supporting",
+      "novelty": "no_prior_found",
+      "support": [
+        {
+          "kind": "empirical_quant",
+          "evidence": "E4",
+          "results": [
+            "E4.T1.r6",
+            "E4.R5",
+            "E4.T1.r7",
+            "E4.R6",
+            "E4.T1.r8",
+            "E4.R7",
+            "E4.R8",
+            "E4.T1.r1",
+            "E4.T1.r2",
+            "E4.R1",
+            "E4.T1.r3",
+            "E4.R2",
+            "E4.T1.r4",
+            "E4.R3",
+            "E4.R4",
+            "E4.T1.r5"
+          ]
+        }
+      ],
+      "provenance": "author_stated",
+      "hypothesis": {
+        "lab_event": "H4",
+        "outcome": "supported"
+      },
+      "planning": "confirmatory",
+      "planned_at": "2026-12-02T10:49:21Z",
+      "planned_at_anchor": "git_remote",
+      "test": {
+        "framework": "equivalence",
+        "parameters": {
+          "eps": 1e-06,
+          "alpha": 0.01,
+          "pi0": 0.05,
+          "d_ll": 0.01,
+          "d_s": 0.001,
+          "d_f": 0.01,
+          "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis",
+          "lower_bound": -0.01,
+          "upper_bound": 0.01,
+          "test": "TOST: one-sample t-tests of the per-series mean paired differences against -delta and +delta (Schuirmann 1987), 98% CI; Clopper-Pearson one-sided 99% bounds of the share of divergent series; margins: d_ll for logLik and d_f for the one-step forecast (the bounds), d_s for sigma",
+          "sides": "two_sided",
+          "correction": "none: H3 and H4 each require all of their tests (intersection-union, Berger and Hsu 1996)"
+        },
+        "quantities": {
+          "p_ll4": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            }
+          },
+          "lo_ll4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            },
+            "field": "interval.lower"
+          },
+          "up_ll4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "loglik"
+            },
+            "field": "interval.upper"
+          },
+          "p_s4": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            }
+          },
+          "lo_s4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            },
+            "field": "interval.lower"
+          },
+          "up_s4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "sigma"
+            },
+            "field": "interval.upper"
+          },
+          "p_f4": {
+            "variable": "TOST p-value",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            }
+          },
+          "lo_f4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            },
+            "field": "interval.lower"
+          },
+          "up_f4": {
+            "variable": "mean paired difference",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "forecast 1"
+            },
+            "field": "interval.upper"
+          },
+          "u4": {
+            "variable": "D15",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            },
+            "field": "interval.upper"
+          },
+          "l4": {
+            "variable": "D15",
+            "conditions": {
+              "comparison": "SBC vs BC",
+              "lambda": "estimated",
+              "initial": "all",
+              "structure": "all",
+              "scenario": "all",
+              "measure": "all"
+            },
+            "field": "interval.lower"
+          }
+        },
+        "supported": "p_ll4 < alpha and p_s4 < alpha and p_f4 < alpha and u4 < pi0",
+        "not_supported": "lo_ll4 > d_ll or up_ll4 < -d_ll or lo_s4 > d_s or up_s4 < -d_s or lo_f4 > d_f or up_f4 < -d_f or l4 > pi0",
+        "verdict": "computed",
+        "runs": 1,
+        "lab_plan": "PL1"
       }
-     }
-    },
-    "supported": "m2 <= eps and f2 == 0",
-    "not_supported": "m2 > eps or f2 > 0",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1"
-   },
-   "name": "Identical fits with lambda estimated",
-   "summary": "When TBATS estimates the Box-Cox parameter, the shifted transform gives the same estimate, likelihood, fitted values, errors and forecasts as the original, up to rounding.",
-   "relations": [
-    {
-     "type": "addresses",
-     "reference": "B1",
-     "note": "The Box-Cox family is defined up to a constant for each lambda; the claim measures that the shifted member leaves a TBATS fit unchanged."
     }
-   ],
-   "scope": {
-    "population": "smooth's Python TBATS (version 1.3.0)",
-    "data_type": "simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes",
-    "excludes": [
-     "series with zero or negative values",
-     "R's `tbats()` in smooth",
-     "initialisations two-stage, complete and gradient",
-     "occurrence models, explanatory variables and losses other than the likelihood"
-    ],
-    "conditions": [
-     "Box-Cox parameter lambda estimated in [0, 1]"
-    ]
-   },
-   "assumptions": [
-    "C6",
-    "C9"
-   ],
-   "assessments": [
+  ],
+  "evidence": [
     {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "The planned test was met with the largest difference four orders of magnitude below its tolerance and identical estimates of lambda, in one run on simulated positive series of smooth's Python TBATS only (L1, L2, L3, L4)."
-    }
-   ]
-  },
-  {
-   "id": "C3",
-   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D10:TBATS]] fitted with the [[D9:shifted Box-Cox transform]] is statistically indistinguishable from the [[D8:Box-Cox transform]] on the [[D11:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D15:share of divergent series]] is below 5%.",
-   "about": {
-    "subject": "D9",
-    "relation": "is statistically indistinguishable from",
-    "object": "D14",
-    "comparator": "D8",
-    "conditions": [
-     "D11",
-     "lambda fixed"
-    ]
-   },
-   "type": "descriptive",
-   "role": "secondary",
-   "novelty": "no_prior_found",
-   "support": [
-    {
-     "kind": "simulation",
-     "evidence": "E1",
-     "artefacts": [
-      "A3"
-     ],
-     "results": [
-      "E1.T2.r1"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H3",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-12-02T10:49:21Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "equivalence",
-    "parameters": {
-     "eps": 1e-06,
-     "alpha": 0.01,
-     "pi0": 0.05,
-     "d_ll": 0.01,
-     "d_s": 0.001,
-     "d_f": 0.01,
-     "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis",
-     "lower_bound": -0.01,
-     "upper_bound": 0.01,
-     "test": "TOST: one-sample t-tests of the per-series mean paired differences against -delta and +delta (Schuirmann 1987), 98% CI; Clopper-Pearson one-sided 99% bounds of the share of divergent series; margins: d_ll for logLik and d_f for the one-step forecast (the bounds), d_s for sigma",
-     "sides": "two_sided",
-     "correction": "none: H3 and H4 each require all of their tests (intersection-union, Berger and Hsu 1996)"
-    },
-    "quantities": {
-     "p_ll3": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
+      "id": "E1",
+      "profile": "quant",
+      "design": "other",
+      "description": "Lab runs RN1 under plan PL1. Design: python/.venv/bin/python claimset-code/tbats-boxcox-shift/compare.py at the recorded commit, with smooth's Python TBATS built from the same commit, 4 worker processes, one run. The 90 simulated positive series; for each, 28 pairs with lambda fixed (7 lambdas x 2 initialisations x 2 structures) and 4 pairs with lambda estimated (2 initialisations x 2 structures), each pair fitted with BC and SBC (5,760 fits); point forecasts 12 steps ahead. Analysis: H1 (fixed lambda) and H2 (estimated lambda): the maximum relative difference over the pairs and the number of pairs where only one transform failed. H3 and H4 use the same fits, nothing is rerun, and are read as the next step when H1 or H2 is refuted (if H1 or H2 holds, H3 or H4 follows from it): for each series, the mean over its pairs of each paired difference (logLik, sigma, one-step forecast); TOST of the 90 means against the margins d_ll, d_s, d_f at alpha = 0.01, with the 98% confidence interval; the share of divergent series with its one-sided 99% Clopper-Pearson bounds. Descriptive, not in the decision: the maximum relative differences by measure, initialisation, structure, scenario and fixed lambda, the pairs with a different selected model and the largest difference in estimated lambda. If H2 is refuted, the pairs (pairs.csv) are examined by BC's estimated lambda to see where the divergence occurs, as exploration, with no test.",
+      "availability": {
+        "level": "public"
+      },
+      "lab_runs": [
+        "RN1"
+      ],
+      "results": [
+        {
+          "id": "R1",
+          "variable": "mean paired difference",
+          "value": 5.289e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -8.645876029184825e-12,
+            "upper": 1.922373701490156e-11
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R2",
+          "variable": "mean paired difference",
+          "value": -4.407e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.601879152250676e-13,
+            "upper": 7.205779473386062e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R3",
+          "variable": "mean paired difference",
+          "value": -5.5e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.6679418159074206e-11,
+            "upper": 5.6789258732816716e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R4",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R5",
+          "variable": "mean paired difference",
+          "value": 5.489e-13,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.3503573821720354e-12,
+            "upper": 2.4480669597285277e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R6",
+          "variable": "mean paired difference",
+          "value": -4.105e-15,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.9902854548790504e-14,
+            "upper": 1.1692755281671556e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R7",
+          "variable": "mean paired difference",
+          "value": -3.301e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -5.285933308549746e-13,
+            "upper": 4.625735594640898e-13
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R8",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "T1",
+          "description": "units where only one transform failed, maximum relative difference, TOST p-value by lambda, measure; comparison: SBC vs BC, initial: all, scenario: all, structure: all (lab runs RN1)",
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "scenario": "all",
+            "structure": "all"
+          },
+          "row_labels": [
+            "lambda",
+            "measure"
+          ],
+          "columns": [
+            "units where only one transform failed",
+            "D13",
+            "TOST p-value"
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "label": [
+                "fixed",
+                "all"
+              ],
+              "values": [
+                0,
+                1.3348563821768043e-08,
+                null
+              ]
+            },
+            {
+              "id": "r2",
+              "label": [
+                "fixed",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                "fixed",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r4",
+              "label": [
+                "fixed",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r5",
+              "label": [
+                "estimated",
+                "all"
+              ],
+              "values": [
+                0,
+                3.658e-10,
+                null
+              ]
+            },
+            {
+              "id": "r6",
+              "label": [
+                "estimated",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r7",
+              "label": [
+                "estimated",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r8",
+              "label": [
+                "estimated",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            }
+          ],
+          "artefact": "A1"
+        }
+      ],
+      "artefacts": [
+        "A1"
+      ],
+      "setup": {
+        "studied": [
+          "D8",
+          "D9"
+        ],
+        "cases": [
+          "D11"
+        ],
+        "procedure": [
+          "D12",
+          "D10"
+        ],
+        "lens": [
+          "D13",
+          "D14",
+          "D15"
+        ]
+      },
+      "execution": {
+        "code_version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
+        "software": {
+          "python": "3.13.18",
+          "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+        }
       }
-     },
-     "lo_ll3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
+    },
+    {
+      "id": "E2",
+      "profile": "quant",
+      "design": "other",
+      "description": "Lab runs RN1 under plan PL1. Design: python/.venv/bin/python claimset-code/tbats-boxcox-shift/compare.py at the recorded commit, with smooth's Python TBATS built from the same commit, 4 worker processes, one run. The 90 simulated positive series; for each, 28 pairs with lambda fixed (7 lambdas x 2 initialisations x 2 structures) and 4 pairs with lambda estimated (2 initialisations x 2 structures), each pair fitted with BC and SBC (5,760 fits); point forecasts 12 steps ahead. Analysis: H1 (fixed lambda) and H2 (estimated lambda): the maximum relative difference over the pairs and the number of pairs where only one transform failed. H3 and H4 use the same fits, nothing is rerun, and are read as the next step when H1 or H2 is refuted (if H1 or H2 holds, H3 or H4 follows from it): for each series, the mean over its pairs of each paired difference (logLik, sigma, one-step forecast); TOST of the 90 means against the margins d_ll, d_s, d_f at alpha = 0.01, with the 98% confidence interval; the share of divergent series with its one-sided 99% Clopper-Pearson bounds. Descriptive, not in the decision: the maximum relative differences by measure, initialisation, structure, scenario and fixed lambda, the pairs with a different selected model and the largest difference in estimated lambda. If H2 is refuted, the pairs (pairs.csv) are examined by BC's estimated lambda to see where the divergence occurs, as exploration, with no test.",
+      "availability": {
+        "level": "public"
       },
-      "field": "interval.lower"
-     },
-     "up_ll3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
+      "lab_runs": [
+        "RN1"
+      ],
+      "results": [
+        {
+          "id": "R1",
+          "variable": "mean paired difference",
+          "value": 5.289e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -8.645876029184825e-12,
+            "upper": 1.922373701490156e-11
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R2",
+          "variable": "mean paired difference",
+          "value": -4.407e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.601879152250676e-13,
+            "upper": 7.205779473386062e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R3",
+          "variable": "mean paired difference",
+          "value": -5.5e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.6679418159074206e-11,
+            "upper": 5.6789258732816716e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R4",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R5",
+          "variable": "mean paired difference",
+          "value": 5.489e-13,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.3503573821720354e-12,
+            "upper": 2.4480669597285277e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R6",
+          "variable": "mean paired difference",
+          "value": -4.105e-15,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.9902854548790504e-14,
+            "upper": 1.1692755281671556e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R7",
+          "variable": "mean paired difference",
+          "value": -3.301e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -5.285933308549746e-13,
+            "upper": 4.625735594640898e-13
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R8",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "T1",
+          "description": "units where only one transform failed, maximum relative difference, TOST p-value by lambda, measure; comparison: SBC vs BC, initial: all, scenario: all, structure: all (lab runs RN1)",
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "scenario": "all",
+            "structure": "all"
+          },
+          "row_labels": [
+            "lambda",
+            "measure"
+          ],
+          "columns": [
+            "units where only one transform failed",
+            "D13",
+            "TOST p-value"
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "label": [
+                "fixed",
+                "all"
+              ],
+              "values": [
+                0,
+                1.335e-08,
+                null
+              ]
+            },
+            {
+              "id": "r2",
+              "label": [
+                "fixed",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                "fixed",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r4",
+              "label": [
+                "fixed",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r5",
+              "label": [
+                "estimated",
+                "all"
+              ],
+              "values": [
+                0,
+                3.6581181155812957e-10,
+                null
+              ]
+            },
+            {
+              "id": "r6",
+              "label": [
+                "estimated",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r7",
+              "label": [
+                "estimated",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r8",
+              "label": [
+                "estimated",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            }
+          ],
+          "artefact": "A1"
+        }
+      ],
+      "artefacts": [
+        "A1"
+      ],
+      "setup": {
+        "studied": [
+          "D8",
+          "D9"
+        ],
+        "cases": [
+          "D11"
+        ],
+        "procedure": [
+          "D12",
+          "D10"
+        ],
+        "lens": [
+          "D13",
+          "D14",
+          "D15"
+        ]
       },
-      "field": "interval.upper"
-     },
-     "p_s3": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
+      "execution": {
+        "code_version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
+        "software": {
+          "python": "3.13.18",
+          "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+        }
       }
-     },
-     "lo_s3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
+    },
+    {
+      "id": "E3",
+      "profile": "quant",
+      "design": "other",
+      "description": "Lab runs RN1 under plan PL1. Design: python/.venv/bin/python claimset-code/tbats-boxcox-shift/compare.py at the recorded commit, with smooth's Python TBATS built from the same commit, 4 worker processes, one run. The 90 simulated positive series; for each, 28 pairs with lambda fixed (7 lambdas x 2 initialisations x 2 structures) and 4 pairs with lambda estimated (2 initialisations x 2 structures), each pair fitted with BC and SBC (5,760 fits); point forecasts 12 steps ahead. Analysis: H1 (fixed lambda) and H2 (estimated lambda): the maximum relative difference over the pairs and the number of pairs where only one transform failed. H3 and H4 use the same fits, nothing is rerun, and are read as the next step when H1 or H2 is refuted (if H1 or H2 holds, H3 or H4 follows from it): for each series, the mean over its pairs of each paired difference (logLik, sigma, one-step forecast); TOST of the 90 means against the margins d_ll, d_s, d_f at alpha = 0.01, with the 98% confidence interval; the share of divergent series with its one-sided 99% Clopper-Pearson bounds. Descriptive, not in the decision: the maximum relative differences by measure, initialisation, structure, scenario and fixed lambda, the pairs with a different selected model and the largest difference in estimated lambda. If H2 is refuted, the pairs (pairs.csv) are examined by BC's estimated lambda to see where the divergence occurs, as exploration, with no test.",
+      "availability": {
+        "level": "public"
       },
-      "field": "interval.lower"
-     },
-     "up_s3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
+      "lab_runs": [
+        "RN1"
+      ],
+      "results": [
+        {
+          "id": "R1",
+          "variable": "mean paired difference",
+          "value": 5.288930492858368e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -8.645876029184825e-12,
+            "upper": 1.922373701490156e-11
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R2",
+          "variable": "mean paired difference",
+          "value": -4.406506024560349e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.601879152250676e-13,
+            "upper": 7.205779473386062e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R3",
+          "variable": "mean paired difference",
+          "value": -5.500246142896268e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.6679418159074206e-11,
+            "upper": 5.6789258732816716e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R4",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R5",
+          "variable": "mean paired difference",
+          "value": 5.489e-13,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.3503573821720354e-12,
+            "upper": 2.4480669597285277e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R6",
+          "variable": "mean paired difference",
+          "value": -4.105e-15,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.9902854548790504e-14,
+            "upper": 1.1692755281671556e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R7",
+          "variable": "mean paired difference",
+          "value": -3.301e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -5.285933308549746e-13,
+            "upper": 4.625735594640898e-13
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R8",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "T1",
+          "description": "units where only one transform failed, maximum relative difference, TOST p-value by lambda, measure; comparison: SBC vs BC, initial: all, scenario: all, structure: all (lab runs RN1)",
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "scenario": "all",
+            "structure": "all"
+          },
+          "row_labels": [
+            "lambda",
+            "measure"
+          ],
+          "columns": [
+            "units where only one transform failed",
+            "D13",
+            "TOST p-value"
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "label": [
+                "fixed",
+                "all"
+              ],
+              "values": [
+                0,
+                1.335e-08,
+                null
+              ]
+            },
+            {
+              "id": "r2",
+              "label": [
+                "fixed",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                "fixed",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r4",
+              "label": [
+                "fixed",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r5",
+              "label": [
+                "estimated",
+                "all"
+              ],
+              "values": [
+                0,
+                3.658e-10,
+                null
+              ]
+            },
+            {
+              "id": "r6",
+              "label": [
+                "estimated",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r7",
+              "label": [
+                "estimated",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r8",
+              "label": [
+                "estimated",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            }
+          ],
+          "artefact": "A1"
+        }
+      ],
+      "artefacts": [
+        "A1"
+      ],
+      "setup": {
+        "studied": [
+          "D8",
+          "D9"
+        ],
+        "cases": [
+          "D11"
+        ],
+        "procedure": [
+          "D12",
+          "D10"
+        ],
+        "lens": [
+          "D13",
+          "D14",
+          "D15"
+        ]
       },
-      "field": "interval.upper"
-     },
-     "p_f3": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
+      "execution": {
+        "code_version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
+        "software": {
+          "python": "3.13.18",
+          "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+        }
       }
-     },
-     "lo_f3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
-      },
-      "field": "interval.lower"
-     },
-     "up_f3": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
-      },
-      "field": "interval.upper"
-     },
-     "u3": {
-      "variable": "D15",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
-      },
-      "field": "interval.upper"
-     },
-     "l3": {
-      "variable": "D15",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "fixed",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
-      },
-      "field": "interval.lower"
-     }
-    },
-    "supported": "p_ll3 < alpha and p_s3 < alpha and p_f3 < alpha and u3 < pi0",
-    "not_supported": "lo_ll3 > d_ll or up_ll3 < -d_ll or lo_s3 > d_s or up_s3 < -d_s or lo_f3 > d_f or up_f3 < -d_f or l3 > pi0",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1"
-   },
-   "name": "Statistically equivalent fits with lambda fixed",
-   "summary": "With the Box-Cox parameter fixed, the log-likelihood, sigma and one-step forecast of the two transforms are statistically equivalent, and no series diverges.",
-   "relations": [
-    {
-     "type": "addresses",
-     "reference": "B1",
-     "note": "The Box-Cox family is defined up to a constant for each lambda; the claim measures that the shifted member leaves a TBATS fit unchanged."
     },
     {
-     "type": "supports",
-     "target": "C1",
-     "id_type": "local",
-     "note": "Equivalence follows from identity; the test was planned for the case where identity failed."
-    }
-   ],
-   "scope": {
-    "population": "smooth's Python TBATS (version 1.3.0)",
-    "data_type": "simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes",
-    "excludes": [
-     "series with zero or negative values",
-     "R's `tbats()` in smooth",
-     "initialisations two-stage, complete and gradient",
-     "occurrence models, explanatory variables and losses other than the likelihood"
-    ],
-    "conditions": [
-     "Box-Cox parameter lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1"
-    ]
-   },
-   "assumptions": [
-    "C6",
-    "C7",
-    "C8",
-    "C9"
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "All three equivalence tests and the bound on divergent series met the planned rule, the bound only just, with 90 simulated series (L5, L2)."
-    }
-   ]
-  },
-  {
-   "id": "C4",
-   "statement": "With $\\lambda$ estimated, [[D10:TBATS]] fitted with the [[D9:shifted Box-Cox transform]] is statistically indistinguishable from the [[D8:Box-Cox transform]] on the [[D11:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D15:share of divergent series]] is below 5%.",
-   "about": {
-    "subject": "D9",
-    "relation": "is statistically indistinguishable from",
-    "object": "D14",
-    "comparator": "D8",
-    "conditions": [
-     "D11",
-     "lambda estimated"
-    ]
-   },
-   "type": "descriptive",
-   "role": "secondary",
-   "novelty": "no_prior_found",
-   "support": [
-    {
-     "kind": "simulation",
-     "evidence": "E1",
-     "artefacts": [
-      "A3"
-     ],
-     "results": [
-      "E1.T2.r2"
-     ]
-    }
-   ],
-   "provenance": "author_stated",
-   "hypothesis": {
-    "lab_event": "H4",
-    "outcome": "supported"
-   },
-   "planning": "confirmatory",
-   "planned_at": "2026-12-02T10:49:21Z",
-   "planned_at_anchor": "git_remote",
-   "test": {
-    "framework": "equivalence",
-    "parameters": {
-     "eps": 1e-06,
-     "alpha": 0.01,
-     "pi0": 0.05,
-     "d_ll": 0.01,
-     "d_s": 0.001,
-     "d_f": 0.01,
-     "sample": "90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis",
-     "lower_bound": -0.01,
-     "upper_bound": 0.01,
-     "test": "TOST: one-sample t-tests of the per-series mean paired differences against -delta and +delta (Schuirmann 1987), 98% CI; Clopper-Pearson one-sided 99% bounds of the share of divergent series; margins: d_ll for logLik and d_f for the one-step forecast (the bounds), d_s for sigma",
-     "sides": "two_sided",
-     "correction": "none: H3 and H4 each require all of their tests (intersection-union, Berger and Hsu 1996)"
-    },
-    "quantities": {
-     "p_ll4": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
+      "id": "E4",
+      "profile": "quant",
+      "design": "other",
+      "description": "Lab runs RN1 under plan PL1. Design: python/.venv/bin/python claimset-code/tbats-boxcox-shift/compare.py at the recorded commit, with smooth's Python TBATS built from the same commit, 4 worker processes, one run. The 90 simulated positive series; for each, 28 pairs with lambda fixed (7 lambdas x 2 initialisations x 2 structures) and 4 pairs with lambda estimated (2 initialisations x 2 structures), each pair fitted with BC and SBC (5,760 fits); point forecasts 12 steps ahead. Analysis: H1 (fixed lambda) and H2 (estimated lambda): the maximum relative difference over the pairs and the number of pairs where only one transform failed. H3 and H4 use the same fits, nothing is rerun, and are read as the next step when H1 or H2 is refuted (if H1 or H2 holds, H3 or H4 follows from it): for each series, the mean over its pairs of each paired difference (logLik, sigma, one-step forecast); TOST of the 90 means against the margins d_ll, d_s, d_f at alpha = 0.01, with the 98% confidence interval; the share of divergent series with its one-sided 99% Clopper-Pearson bounds. Descriptive, not in the decision: the maximum relative differences by measure, initialisation, structure, scenario and fixed lambda, the pairs with a different selected model and the largest difference in estimated lambda. If H2 is refuted, the pairs (pairs.csv) are examined by BC's estimated lambda to see where the divergence occurs, as exploration, with no test.",
+      "availability": {
+        "level": "public"
+      },
+      "lab_runs": [
+        "RN1"
+      ],
+      "results": [
+        {
+          "id": "R1",
+          "variable": "mean paired difference",
+          "value": 5.289e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -8.645876029184825e-12,
+            "upper": 1.922373701490156e-11
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R2",
+          "variable": "mean paired difference",
+          "value": -4.407e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.601879152250676e-13,
+            "upper": 7.205779473386062e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R3",
+          "variable": "mean paired difference",
+          "value": -5.5e-12,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.6679418159074206e-11,
+            "upper": 5.6789258732816716e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R4",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "fixed",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R5",
+          "variable": "mean paired difference",
+          "value": 5.488547887782462e-13,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.3503573821720354e-12,
+            "upper": 2.4480669597285277e-12
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "loglik",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R6",
+          "variable": "mean paired difference",
+          "value": -4.105049633559473e-15,
+          "interval": {
+            "level": 0.98,
+            "lower": -1.9902854548790504e-14,
+            "upper": 1.1692755281671556e-14
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "sigma",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R7",
+          "variable": "mean paired difference",
+          "value": -3.30098856954424e-14,
+          "interval": {
+            "level": 0.98,
+            "lower": -5.285933308549746e-13,
+            "upper": 4.625735594640898e-13
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "forecast 1",
+            "scenario": "all",
+            "structure": "all"
+          }
+        },
+        {
+          "id": "R8",
+          "variable": "D15",
+          "value": 0.0,
+          "interval": {
+            "level": 0.98,
+            "lower": 0.0,
+            "upper": 0.04988149268185628
+          },
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "lambda": "estimated",
+            "measure": "all",
+            "scenario": "all",
+            "structure": "all"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "id": "T1",
+          "description": "units where only one transform failed, maximum relative difference, TOST p-value by lambda, measure; comparison: SBC vs BC, initial: all, scenario: all, structure: all (lab runs RN1)",
+          "conditions": {
+            "comparison": "SBC vs BC",
+            "initial": "all",
+            "scenario": "all",
+            "structure": "all"
+          },
+          "row_labels": [
+            "lambda",
+            "measure"
+          ],
+          "columns": [
+            "units where only one transform failed",
+            "D13",
+            "TOST p-value"
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "label": [
+                "fixed",
+                "all"
+              ],
+              "values": [
+                0,
+                1.335e-08,
+                null
+              ]
+            },
+            {
+              "id": "r2",
+              "label": [
+                "fixed",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                "fixed",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r4",
+              "label": [
+                "fixed",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r5",
+              "label": [
+                "estimated",
+                "all"
+              ],
+              "values": [
+                0,
+                3.658e-10,
+                null
+              ]
+            },
+            {
+              "id": "r6",
+              "label": [
+                "estimated",
+                "loglik"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r7",
+              "label": [
+                "estimated",
+                "sigma"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            },
+            {
+              "id": "r8",
+              "label": [
+                "estimated",
+                "forecast 1"
+              ],
+              "values": [
+                null,
+                null,
+                0.0
+              ]
+            }
+          ],
+          "artefact": "A1"
+        }
+      ],
+      "artefacts": [
+        "A1"
+      ],
+      "setup": {
+        "studied": [
+          "D8",
+          "D9"
+        ],
+        "cases": [
+          "D11"
+        ],
+        "procedure": [
+          "D12",
+          "D10"
+        ],
+        "lens": [
+          "D13",
+          "D14",
+          "D15"
+        ]
+      },
+      "execution": {
+        "code_version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
+        "software": {
+          "python": "3.13.18",
+          "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+        }
       }
-     },
-     "lo_ll4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
-      },
-      "field": "interval.lower"
-     },
-     "up_ll4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "loglik"
-      },
-      "field": "interval.upper"
-     },
-     "p_s4": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
-      }
-     },
-     "lo_s4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
-      },
-      "field": "interval.lower"
-     },
-     "up_s4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "sigma"
-      },
-      "field": "interval.upper"
-     },
-     "p_f4": {
-      "variable": "TOST p-value",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
-      }
-     },
-     "lo_f4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
-      },
-      "field": "interval.lower"
-     },
-     "up_f4": {
-      "variable": "D14",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "forecast 1"
-      },
-      "field": "interval.upper"
-     },
-     "u4": {
-      "variable": "D15",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
-      },
-      "field": "interval.upper"
-     },
-     "l4": {
-      "variable": "D15",
-      "conditions": {
-       "comparison": "SBC vs BC",
-       "lambda": "estimated",
-       "initial": "all",
-       "structure": "all",
-       "scenario": "all",
-       "measure": "all"
-      },
-      "field": "interval.lower"
-     }
-    },
-    "supported": "p_ll4 < alpha and p_s4 < alpha and p_f4 < alpha and u4 < pi0",
-    "not_supported": "lo_ll4 > d_ll or up_ll4 < -d_ll or lo_s4 > d_s or up_s4 < -d_s or lo_f4 > d_f or up_f4 < -d_f or l4 > pi0",
-    "verdict": "computed",
-    "runs": 1,
-    "lab_plan": "PL1"
-   },
-   "name": "Statistically equivalent fits with lambda estimated",
-   "summary": "With the Box-Cox parameter estimated, the log-likelihood, sigma and one-step forecast of the two transforms are statistically equivalent, and no series diverges.",
-   "relations": [
-    {
-     "type": "addresses",
-     "reference": "B1",
-     "note": "The Box-Cox family is defined up to a constant for each lambda; the claim measures that the shifted member leaves a TBATS fit unchanged."
-    },
-    {
-     "type": "supports",
-     "target": "C2",
-     "id_type": "local",
-     "note": "Equivalence follows from identity; the test was planned for the case where identity failed."
     }
-   ],
-   "scope": {
-    "population": "smooth's Python TBATS (version 1.3.0)",
-    "data_type": "simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes",
-    "excludes": [
-     "series with zero or negative values",
-     "R's `tbats()` in smooth",
-     "initialisations two-stage, complete and gradient",
-     "occurrence models, explanatory variables and losses other than the likelihood"
-    ],
-    "conditions": [
-     "Box-Cox parameter lambda estimated in [0, 1]"
-    ]
-   },
-   "assumptions": [
-    "C6",
-    "C7",
-    "C8",
-    "C9"
-   ],
-   "assessments": [
+  ],
+  "warrants": [],
+  "limitations": [],
+  "artefacts": [
     {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "All three equivalence tests and the bound on divergent series met the planned rule, the bound only just, with 90 simulated series (L5, L2)."
+      "id": "A1",
+      "kind": "data",
+      "uri": "files/tbats-boxcox-shift.results.csv",
+      "version": "sha256:f87e042fa9bff72797cd98b8972e28b686ec25cae503ec24e3a99c089fa67e7b",
+      "availability": {
+        "level": "public"
+      },
+      "description": "Every result of the lab record (306 results of 1 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
+      "columns": [
+        {
+          "name": "lab_result",
+          "dimension": "the result event of the lab record"
+        },
+        {
+          "name": "run",
+          "dimension": "the lab run that produced it"
+        },
+        {
+          "name": "quantity",
+          "dimension": "the quantity, as the run's script named it"
+        },
+        {
+          "name": "conditions",
+          "dimension": "the result's conditions, as JSON"
+        },
+        {
+          "name": "value",
+          "variable": "the value of the quantity, as JSON, at full precision"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "lab_record",
+      "uri": "https://github.com/openforecast-org/smooth/blob/383e623dba687f0f65a5d7c00c02b5f7857d5d5a/lab/lab.jsonl",
+      "version": "sha256:e56d6ac6426dee77979c43c05709ce4d55ac7ebbddf3bef97155907e23605349",
+      "availability": {
+        "level": "public"
+      },
+      "description": "Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-12-02; exported with claimset 0.45.4)."
     }
-   ]
-  },
-  {
-   "id": "C5",
-   "statement": "The [[D13:maximum relative difference]] between the fits of [[D10:TBATS]] with the [[D9:shifted Box-Cox transform]] and with the [[D8:Box-Cox transform]] on the [[D11:simulated positive series]] is larger when the initial states are estimated by the optimiser than when they are found by backcasting, both with $\\lambda$ fixed and with $\\lambda$ estimated.",
-   "name": "Rounding differences are larger with optimised initial states",
-   "summary": "The tiny differences between the two transforms are largest when TBATS optimises its initial states, and smallest with backcasting.",
-   "about": {
-    "subject": "optimised initial states",
-    "relation": "give a larger difference than",
-    "object": "D13",
-    "comparator": "backcasting",
-    "conditions": [
-     "D11"
-    ]
-   },
-   "type": "descriptive",
-   "role": "secondary",
-   "novelty": "not_applicable",
-   "support": [
-    {
-     "kind": "simulation",
-     "evidence": "E1",
-     "artefacts": [
-      "A3"
-     ],
-     "results": [
-      "E1.T3.r1",
-      "E1.T3.r2"
-     ]
-    }
-   ],
-   "planning": "exploratory",
-   "provenance": "author_stated",
-   "scope": {
-    "population": "smooth's Python TBATS (version 1.3.0)",
-    "data_type": "simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes",
-    "excludes": [
-     "series with zero or negative values",
-     "R's `tbats()` in smooth",
-     "initialisations two-stage, complete and gradient",
-     "occurrence models, explanatory variables and losses other than the likelihood"
-    ],
-    "conditions": [
-     "initialisation backcasting or optimal"
-    ]
-   },
-   "assumptions": [
-    "C6"
-   ],
-   "relations": [
-    {
-     "type": "refines",
-     "target": "C1",
-     "id_type": "local",
-     "note": "Locates where the rounding-level differences behind the identity are largest."
-    }
-   ],
-   "assessments": [
-    {
-     "by": "author",
-     "strength": "moderate",
-     "rationale": "An exploratory reading of one run's breakdown, not planned in advance; the differences compared are all below $10^{-7}$."
-    }
-   ]
-  },
-  {
-   "id": "C6",
-   "statement": "Replacing the functions `box_cox` and `box_cox_inverse` of the module structure.py of smooth's Python TBATS replaces the transform everywhere [[D10:TBATS]] uses it.",
-   "type": "descriptive",
-   "role": "supporting",
-   "support": [
-    {
-     "kind": "assumption"
-    }
-   ],
-   "assumption_category": "methodological",
-   "check": "unchecked",
-   "provenance": "author_stated"
-  },
-  {
-   "id": "C7",
-   "statement": "The 90 [[D11:simulated positive series]] are independent of one another.",
-   "type": "descriptive",
-   "role": "secondary",
-   "support": [
-    {
-     "kind": "assumption"
-    }
-   ],
-   "assumption_category": "statistical",
-   "check": "unchecked",
-   "provenance": "author_stated"
-  },
-  {
-   "id": "C8",
-   "statement": "The per-series means of the [[D14:paired differences]] are close enough to normally distributed for the one-sample t-tests of the [[D16:two one-sided tests]].",
-   "type": "descriptive",
-   "role": "secondary",
-   "support": [
-    {
-     "kind": "assumption"
-    }
-   ],
-   "assumption_category": "statistical",
-   "check": "unchecked",
-   "provenance": "author_stated"
-  },
-  {
-   "id": "C9",
-   "statement": "Positive series from multiplicative ETS and ARMA processes with a mean near 100 represent the series to which [[D10:TBATS]] applies the [[D8:Box-Cox transform]].",
-   "type": "descriptive",
-   "role": "supporting",
-   "support": [
-    {
-     "kind": "assumption"
-    }
-   ],
-   "assumption_category": "data",
-   "check": "unchecked",
-   "provenance": "author_stated"
-  }
- ],
- "evidence": [
-  {
-   "id": "E1",
-   "profile": "simulation",
-   "description": "Each of the 90 [[D11:simulated positive series]] was fitted with smooth's [[D10:TBATS]] twice in every setting of the [[D12:paired transform comparison]], once with the [[D8:Box-Cox transform]] and once with the [[D9:shifted Box-Cox transform]] (5760 fits, one run, 4 worker processes). Every pair gives its [[D13:maximum relative difference]] and [[D14:paired differences]]; the per-series means of the paired differences are tested by the [[D16:two one-sided tests]], and the [[D15:share of divergent series]] is bounded by the [[D17:Clopper-Pearson bounds]]. The per-pair values are in A4.",
-   "setup": {
-    "studied": [
-     "D8",
-     "D9"
-    ],
-    "cases": [
-     "D11"
-    ],
-    "procedure": [
-     "D12",
-     "D10"
-    ],
-    "lens": [
-     "D13",
-     "D14",
-     "D15",
-     "D16",
-     "D17"
-    ]
-   },
-   "model": "TBATS fitted to each simulated series with the Box-Cox and with the shifted Box-Cox transform, all other settings equal",
-   "parameters": "A3",
-   "runs": 1,
-   "seeds": "1000 k + s for the k-th process (k = 0 to 5) and s = 1 to 15",
-   "availability": {
-    "level": "public"
-   },
-   "lab_runs": [
-    "RN1"
-   ],
-   "artefacts": [
-    "A1",
-    "A3",
-    "A4"
-   ],
-   "execution": {
-    "code_version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
-    "software": {
-     "python": "3.13.18",
-     "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
-    }
-   },
-   "tables": [
-    {
-     "id": "T1",
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all"
-     },
-     "row_labels": [
-      "lambda"
-     ],
-     "description": "The identity check of the [[D12:paired transform comparison]] of the [[D9:shifted Box-Cox transform]] against the [[D8:Box-Cox transform]] on the 90 [[D11:simulated positive series]], over all initialisations, structures and processes: for $\\lambda$ fixed (2520 pairs) and estimated (360 pairs), the pairs compared, the pairs where only one or both transforms failed, the [[D13:maximum relative difference]] of each measure and of all four, the pairs whose selected model differs and the largest difference in the estimated $\\lambda$.",
-     "columns": [
-      {
-       "variable": "pairs compared",
-       "conditions": {
-        "measure": "all"
-       }
-      },
-      {
-       "variable": "units where only one transform failed",
-       "conditions": {
-        "measure": "all"
-       }
-      },
-      {
-       "variable": "pairs excluded by both failed",
-       "conditions": {
-        "measure": "all"
-       }
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "measure": "loglik"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "measure": "fitted"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "measure": "errors"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "measure": "forecast"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "measure": "all"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "pairs with a different model",
-       "conditions": {
-        "measure": "all"
-       }
-      },
-      {
-       "variable": "maximum absolute difference in lambda",
-       "conditions": {
-        "measure": "all"
-       },
-       "statistic": "max"
-      }
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        "fixed"
-       ],
-       "values": [
-        2520,
-        0,
-        0,
-        4.915e-11,
-        1.039e-08,
-        1.038e-08,
-        1.335e-08,
-        1.335e-08,
-        0,
-        0.0
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        "estimated"
-       ],
-       "values": [
-        360,
-        0,
-        0,
-        6.218e-13,
-        3.658e-10,
-        1.513e-10,
-        2.666e-10,
-        3.658e-10,
-        0,
-        0.0
-       ]
-      }
-     ]
-    },
-    {
-     "id": "T2",
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all"
-     },
-     "row_labels": [
-      "lambda"
-     ],
-     "description": "The p-values of the [[D16:two one-sided tests]] of the 90 per-series means of the [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast, for $\\lambda$ fixed and estimated.",
-     "columns": [
-      {
-       "variable": "TOST p-value",
-       "conditions": {
-        "measure": "loglik"
-       },
-       "statistic": "p_value"
-      },
-      {
-       "variable": "TOST p-value",
-       "conditions": {
-        "measure": "sigma"
-       },
-       "statistic": "p_value"
-      },
-      {
-       "variable": "TOST p-value",
-       "conditions": {
-        "measure": "forecast 1"
-       },
-       "statistic": "p_value"
-      }
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        "fixed"
-       ],
-       "values": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        "estimated"
-       ],
-       "values": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ]
-    },
-    {
-     "id": "T3",
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "structure": "all",
-      "scenario": "all"
-     },
-     "row_labels": [
-      "initial"
-     ],
-     "description": "The [[D13:maximum relative difference]] over all four measures by initialisation of [[D10:TBATS]], for $\\lambda$ fixed (1260 pairs each) and estimated (180 pairs each), over all structures and processes.",
-     "columns": [
-      {
-       "variable": "D13",
-       "conditions": {
-        "lambda": "fixed",
-        "measure": "all"
-       },
-       "statistic": "max"
-      },
-      {
-       "variable": "D13",
-       "conditions": {
-        "lambda": "estimated",
-        "measure": "all"
-       },
-       "statistic": "max"
-      }
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        "backcasting"
-       ],
-       "values": [
-        1.373e-10,
-        8.447e-11
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        "optimal"
-       ],
-       "values": [
-        1.335e-08,
-        3.658e-10
-       ]
-      }
-     ]
-    }
-   ],
-   "results": [
-    {
-     "id": "R1",
-     "variable": "D14",
-     "value": 5.289e-12,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "fixed",
-      "measure": "loglik"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -8.646e-12,
-      "upper": 1.922e-11,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R2",
-     "variable": "D14",
-     "value": -4.407e-14,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "fixed",
-      "measure": "sigma"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -1.602e-13,
-      "upper": 7.206e-14,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R3",
-     "variable": "D14",
-     "value": -5.5e-12,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "fixed",
-      "measure": "forecast 1"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -1.668e-11,
-      "upper": 5.679e-12,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R4",
-     "variable": "D15",
-     "value": 0.0,
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "fixed",
-      "measure": "all"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": 0.0,
-      "upper": 0.04988,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R5",
-     "variable": "D14",
-     "value": 5.489e-13,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "estimated",
-      "measure": "loglik"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -1.35e-12,
-      "upper": 2.448e-12,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R6",
-     "variable": "D14",
-     "value": -4.105e-15,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "estimated",
-      "measure": "sigma"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -1.99e-14,
-      "upper": 1.169e-14,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R7",
-     "variable": "D14",
-     "value": -3.301e-14,
-     "statistic": "mean",
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "estimated",
-      "measure": "forecast 1"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": -5.286e-13,
-      "upper": 4.626e-13,
-      "kind": "confidence"
-     }
-    },
-    {
-     "id": "R8",
-     "variable": "D15",
-     "value": 0.0,
-     "n": 90,
-     "artefact": "A1",
-     "conditions": {
-      "comparison": "SBC vs BC",
-      "initial": "all",
-      "structure": "all",
-      "scenario": "all",
-      "lambda": "estimated",
-      "measure": "all"
-     },
-     "interval": {
-      "level": 0.98,
-      "lower": 0.0,
-      "upper": 0.04988,
-      "kind": "confidence"
-     }
-    }
-   ]
-  }
- ],
- "warrants": [],
- "limitations": [
-  {
-   "id": "L1",
-   "category": "sampling",
-   "statement": "Only smooth's Python TBATS was fitted; R's `tbats()` in the same package was not run.",
-   "affects": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
-   ],
-   "impact": "reduces_transferability",
-   "mitigation": "none"
-  },
-  {
-   "id": "L2",
-   "category": "sampling",
-   "statement": "All series are simulated, positive, monthly and 120 observations long, from six processes with a mean near 100 and small noise; no real series was fitted.",
-   "affects": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
-   ],
-   "impact": "reduces_transferability",
-   "mitigation": "none"
-  },
-  {
-   "id": "L3",
-   "category": "model_specification",
-   "statement": "Of the five initialisations of TBATS only backcasting and optimal were run.",
-   "affects": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
-   ],
-   "impact": "reduces_transferability",
-   "mitigation": "none"
-  },
-  {
-   "id": "L4",
-   "category": "model_specification",
-   "statement": "Every fit used TBATS's default error distribution and the likelihood loss, with no occurrence model and no explanatory variables.",
-   "affects": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
-   ],
-   "impact": "reduces_transferability",
-   "mitigation": "none"
-  },
-  {
-   "id": "L5",
-   "category": "sample_size",
-   "statement": "With 90 series the bound on the share of divergent series is just below its threshold when no series diverges, so a single divergent series would have left the equivalence rule unmet.",
-   "affects": [
-    "C3",
-    "C4"
-   ],
-   "impact": "reduces_precision",
-   "mitigation": "none"
-  }
- ],
- "artefacts": [
-  {
-   "id": "A1",
-   "kind": "data",
-   "uri": "files/tbats-boxcox-shift.results.csv",
-   "version": "sha256:f87e042fa9bff72797cd98b8972e28b686ec25cae503ec24e3a99c089fa67e7b",
-   "availability": {
-    "level": "public"
-   },
-   "description": "Every result of the lab record (306 results of 1 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
-   "columns": [
-    {
-     "name": "lab_result",
-     "dimension": "the result event of the lab record"
-    },
-    {
-     "name": "run",
-     "dimension": "the lab run that produced it"
-    },
-    {
-     "name": "quantity",
-     "dimension": "the quantity, as the run's script named it"
-    },
-    {
-     "name": "conditions",
-     "dimension": "the result's conditions, as JSON"
-    },
-    {
-     "name": "value",
-     "variable": "the value of the quantity, as JSON, at full precision"
-    }
-   ],
-   "licence": "CC-BY-4.0"
-  },
-  {
-   "id": "A2",
-   "kind": "lab_record",
-   "uri": "https://github.com/openforecast-org/smooth/blob/88a5c0780aec954c6d79acdf06f19d228798d6d1/lab/lab.jsonl",
-   "version": "sha256:e56d6ac6426dee77979c43c05709ce4d55ac7ebbddf3bef97155907e23605349",
-   "availability": {
-    "level": "public"
-   },
-   "description": "Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-12-02; exported with claimset 0.45.4).",
-   "licence": "CC-BY-4.0"
-  },
-  {
-   "id": "A3",
-   "kind": "code",
-   "licence": "LGPL-2.1-only",
-   "availability": {
-    "level": "public"
-   },
-   "uri": "https://github.com/openforecast-org/smooth/tree/a76ec4f8e9c932018b7a1bd58839ce066dd0b72d/claimset-code/tbats-boxcox-shift",
-   "version": "a76ec4f8e9c932018b7a1bd58839ce066dd0b72d",
-   "description": "The study's script compare.py, which simulates the series, fits each pair, and computes the differences and the tests, at the commit of the run, with smooth's Python package in the same repository."
-  },
-  {
-   "id": "A4",
-   "kind": "data",
-   "licence": "CC-BY-4.0",
-   "availability": {
-    "level": "public"
-   },
-   "uri": "https://github.com/openforecast-org/smooth/blob/9bc4d126fcd43f09ccd79bca0ab36bf65209c87d/lab/runs/RN1/pairs.csv",
-   "version": "9bc4d126fcd43f09ccd79bca0ab36bf65209c87d",
-   "description": "One row per pair of run RN1 (2880 rows): the process, seed, lambda, initialisation and structure, whether a fit failed, the four relative differences and their maximum, the three paired differences, whether the pair diverges, whether the selected models agree, and the lambda of each fit."
-  }
- ],
- "references": [
-  {
-   "id": "B1",
-   "target": "10.1111/j.2517-6161.1964.tb00553.x",
-   "id_type": "doi"
-  },
-  {
-   "id": "B2",
-   "target": "10.1198/jasa.2011.tm09771",
-   "id_type": "doi"
-  },
-  {
-   "id": "B3",
-   "target": "10.1007/978-3-540-71918-2",
-   "id_type": "doi"
-  },
-  {
-   "id": "B4",
-   "target": "10.1201/9781003452652",
-   "id_type": "doi"
-  },
-  {
-   "id": "B5",
-   "target": "10.1007/BF01068419",
-   "id_type": "doi"
-  },
-  {
-   "id": "B6",
-   "target": "10.1214/ss/1032280304",
-   "id_type": "doi"
-  },
-  {
-   "id": "B7",
-   "target": "10.1093/biomet/26.4.404",
-   "id_type": "doi"
-  }
- ],
- "open_questions": [
-  {
-   "id": "O1",
-   "question": "Whether the shifted and the original Box-Cox transforms give the same TBATS fits for series with zeros, under the losses other than the likelihood, is not established.",
-   "claims": [
-    "C1",
-    "C2"
-   ]
-  }
- ]
+  ]
 }

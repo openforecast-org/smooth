@@ -104,7 +104,8 @@ DEFINITIONS = [
      "\\frac{\\max_t |e_{S,t} - e_{B,t}|}{\\mathrm{sd}(e_B)}, "
      "\\frac{\\max_{h \\le 12} |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}|}{\\sigma_y} \\right),$$\n\n"
      "with $\\ell$ the log-likelihood, $\\hat{y}_t$ the fitted values, $e_t$ the errors (the residuals "
-     "in the transformed space), $\\hat{y}_{T+h}$ the point forecasts, $T = 120$ and "
+     "in the transformed space), $\\mathrm{sd}(e_B)$ their standard deviation with divisor $T$, "
+     "$\\hat{y}_{T+h}$ the point forecasts, $T = 120$ and "
      "$\\sigma_y = \\sqrt{\\frac{1}{T} \\sum_t (y_t - \\hat{y}_{B,t})^2}$; then the maximum over the "
      "pairs of a group. A pair where only one fit fails, or where values are missing in only one fit, "
      "is counted apart, among the units where only one transform failed."},

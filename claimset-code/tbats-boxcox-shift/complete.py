@@ -56,20 +56,20 @@ DEFINITIONS = [
      "definition": "The transform of the data that TBATS is fitted to, as smooth implements it "
      "(python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and "
      "the Box-Cox parameter $\\lambda \\in [0, 1]$,\n\n"
-     "$$z_t = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] "
+     "$$z_t = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\ "
      "\\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\n"
      "and its inverse, applied to fitted values, forecasts and their bounds,\n\n"
-     "$$y_t = \\left\\{ \\begin{array}{ll} \\max(\\lambda z_t + 1, 0)^{1/\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] "
+     "$$y_t = \\left\\{ \\begin{array}{ll} \\max(\\lambda z_t + 1, 0)^{1/\\lambda}, & 0 < \\lambda \\le 1, \\\\ "
      "\\exp(z_t), & \\lambda = 0. \\end{array} \\right.$$\n\n"
      "The floor at zero is smooth's rule where the inverse is undefined. The Jacobian "
      "$\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
     {"id": "D9", "term": "shifted Box-Cox transform", "short": "SBC", "kind": "method",
      "definition": "The [[D8:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n"
      "$$\\tilde{z}_t = z_t + \\lambda = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, "
-     "& 0 < \\lambda \\le 1, \\\\[6pt] \\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\n"
+     "& 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\n"
      "with the inverse\n\n"
      "$$y_t = \\left\\{ \\begin{array}{ll} \\max\\big(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0\\big)^{1/\\lambda}, "
-     "& 0 < \\lambda < 1, \\\\[6pt] \\tilde{z}_t, & \\lambda = 1, \\\\[6pt] \\exp(\\tilde{z}_t), & \\lambda = 0, "
+     "& 0 < \\lambda < 1, \\\\ \\tilde{z}_t, & \\lambda = 1, \\\\ \\exp(\\tilde{z}_t), & \\lambda = 0, "
      "\\end{array} \\right.$$\n\n"
      "so that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the "
      "logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that "
@@ -284,6 +284,44 @@ def repoint(claim, pointers):
             s["evidence"] = next(v for k, v in pointers.items() if k.startswith(s["evidence"] + ".")).split(".")[0]
 
 
+ADAM_GROUPS = {"H12": "backcast state or intercept", "H13": "estimated by the optimiser", "H14": "none"}
+ADAM_MODELS = ["ETS(A,N,N)", "ETS(A,Ad,A)", "ARIMA(0,1,1)", "regression with an intercept", "ARMA(1,1) with a constant",
+               "ARMA(1,1) without a constant", "AR(1) without a constant", "regression without an intercept"]
+
+
+def adam_tables():
+    """RN8: the three groups of models, every value of each, and the models one by one."""
+    res = run_results("RN8")
+    val = lambda v, **c: next(r["value"] for r in res if r["variable"] == v and r["conditions"] == c)  # noqa: E731
+    group_vars = [("pairs compared", "pairs compared"), ("maximum absolute log-likelihood difference",
+                  "maximum absolute log-likelihood difference"), ("D18", "maximum scaled difference"),
+                  ("share of pairs differing by more than 1e-6", "share of pairs differing by more than 1e-6"),
+                  ("units where only one transform failed", "units where only one transform failed")]
+    t1 = {"id": "T1", "artefact": "A1", "row_labels": ["hypothesis", "absorbing direction"],
+          "description": "ADAM and ALM fitted to the [[D8:Box-Cox transform]] and to the "
+          "[[D9:shifted Box-Cox transform]], by group of models as the absorbing direction is a backcast state or "
+          "an intercept, is estimated by the optimiser, or is missing ($\\lambda > 0$ for the last).",
+          "columns": [{"variable": v} for v, _ in group_vars],
+          "rows": [{"id": f"r{i}", "label": [h, g], "values": [val(name, hypothesis=h) for _, name in group_vars]}
+                   for i, (h, g) in enumerate(ADAM_GROUPS.items(), 1)]}
+    cols = [(v, ini) for v in ("maximum absolute log-likelihood difference by model", "maximum scaled difference by model")
+            for ini in ("backcasting", "optimal")]
+    t2 = {"id": "T2", "artefact": "A1", "row_labels": ["model"],
+          "description": "The largest [[D17:absolute log-likelihood difference]] and the largest "
+          "[[D18:maximum scaled difference (three measures)]] of each model, by initialisation (the regressions, "
+          "fitted by ALM, have none).",
+          "columns": [{"variable": "D17" if "log-likelihood" in v else "D18", "conditions": {"initial": ini},
+                       "statistic": "max"} for v, ini in cols],
+          "rows": [{"id": f"r{i}", "label": [m], "values": [sig(float(val(v, model=m, initial=ini))) for v, ini in cols]}
+                   for i, m in enumerate(ADAM_MODELS, 1)]}
+    return [t1, t2]
+
+
+ADAM_ROWS = {"C11": ["E11.T1.r1", "E11.T2.r1", "E11.T2.r2", "E11.T2.r3", "E11.T2.r4"],
+             "C12": ["E11.T1.r2", "E11.T2.r1", "E11.T2.r2", "E11.T2.r3", "E11.T2.r5"],
+             "C13": ["E11.T1.r3", "E11.T2.r6", "E11.T2.r7", "E11.T2.r8"]}
+
+
 def rn6_evidence():
     """The exploratory reanalysis (RN6): the largest absolute log-likelihood difference and the largest scaled
     difference of each measure, by group."""
@@ -320,12 +358,12 @@ THEOREM_PROOF = [  # C5: by C14 (i), C15 (ii), C16 (iii); a prime marks the mode
      "+ c\\mathbf{u}) = \\hat{z}_t + c, \\qquad e'_t = (z_t + c) - (\\hat{z}_t + c) = e_t.$$", ["C14"],
      "substitution"),
     ("S3", "The states at $t$ are then\n\n$$\\mathbf{v}'_t = \\mathbf{F}(\\mathbf{v}_{t-\\boldsymbol{l}} + c\\mathbf{u}) "
-     "+ \\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from S1, $e'_t = e_t$ and "
+     "+ \\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from the initial states, $e'_t = e_t$ and "
      "$\\mathbf{v}'_t = \\mathbf{v}_t + c\\mathbf{u}$ for every $t$.", ["S1", "S2", "C14"], "induction"),
-    ("S4", "The point forecasts follow the recursion of S2 and S3 with zero errors, so\n\n"
+    ("S4", "The point forecasts follow the same recursion with zero errors, so\n\n"
      "$$\\hat{z}'_{T+h} = \\hat{z}_{T+h} + c \\quad \\text{for every horizon } h.$$", ["S3", "C14"], "induction"),
     ("S5", "Let $L(\\boldsymbol{\\theta})$ and $L'(\\boldsymbol{\\theta})$ be the losses of the model fitted to $z_t$ "
-     "and to $z_t + c$. S1 to S3 hold for every $\\boldsymbol{\\theta}$; the scale is a function of the errors, and "
+     "and to $z_t + c$. The steps above hold for every $\\boldsymbol{\\theta}$; the scale is a function of the errors, and "
      "the loss depends on the data only through the errors and terms free of $c$, so\n\n"
      "$$L'(\\boldsymbol{\\theta}) = L(\\boldsymbol{\\theta}) \\quad \\text{for every } \\boldsymbol{\\theta}.$$",
      ["S3", "C16"], "substitution"),
@@ -354,15 +392,24 @@ COROLLARY_PROOF = [  # C6: applies C5 to TBATS
      "the transformed data, or one of the built-in losses of the errors; the selections of harmonics, ARMA "
      "orders and outliers use the errors or the global regression. So condition (iii) holds.",
      ["D10", "D8"], "inspection of fitter.py and tbats_model.py"),
-    ("T5", "Since $\\tilde{z}_t = z_t + \\lambda$, for each $\\lambda$ C5 applies with $c = \\lambda$: the loss "
-     "is the same function of the other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ "
-     "included, and the joint minimiser is the same.", ["T1", "T3", "T4", "C5", "D9"], "substitution"),
-    ("T6", "At the minimiser the transformed fitted values and forecasts of the shifted fit are $\\hat{z} + "
+    ("T5", "So TBATS is a model of the ADAM corollary C21, which gives the statement.", ["T1", "T3", "T4", "C21"],
+     "substitution"),
+]
+ADAM_PROOF = [  # C21: the shifted transform in any ADAM model meeting the conditions of C5
+    ("V1", "The shifted transform is $\\tilde{z}_t = z_t + \\lambda$, so fitting a model to it is fitting the "
+     "model to the Box-Cox transform moved by the constant $c = \\lambda$; its Jacobian\n\n"
+     "$$\\frac{\\partial \\tilde{z}_t}{\\partial y_t} = \\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$$"
+     "\n\nis that of the Box-Cox transform, so the two log-likelihoods of the data $y_t$ differ only through "
+     "the errors.", ["D8", "D9"], "substitution"),
+    ("V2", "For each $\\lambda$ the theorem C5 applies with $c = \\lambda$: the loss is the same function of the "
+     "other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ included, and the joint minimiser "
+     "is the same.", ["V1", "C5"], "substitution"),
+    ("V3", "At the minimiser the transformed fitted values and forecasts of the shifted fit are $\\hat{z} + "
      "\\lambda$, with $\\hat{z}$ those of the Box-Cox fit, and\n\n"
      "$$\\lambda\\big((\\hat{z} + \\lambda) - \\lambda\\big) + 1 = \\lambda\\hat{z} + 1,$$\n\nso for "
      "$0 < \\lambda < 1$ the two inverses agree, floor included; at $\\lambda = 0$ both are $\\exp(\\hat{z})$; at "
      "$\\lambda = 1$ the shifted inverse is $\\hat{z} + 1$ and the Box-Cox inverse $\\max(\\hat{z} + 1, 0)$, "
-     "equal where $\\hat{z} \\ge -1$.", ["T5", "D8", "D9"], "substitution"),
+     "equal where $\\hat{z} \\ge -1$.", ["V2", "D8", "D9"], "substitution"),
 ]
 COUNTEREXAMPLE_PROOF = [  # C7, in the ADAM form
     ("U1", "A regression on one explanatory variable $x_t$ without an intercept is the ADAM model with one state, "
@@ -467,7 +514,7 @@ EXTRA = {  # per claim: name, summary, role, scope, strength or verification, re
             {**ADAM_SCOPE, "excludes": ["optimised initial states", "ARMA with a constant"]}, "moderate",
             "The planned test was met with the largest differences six orders of magnitude below the "
             "tolerance, on 90 new series, for the hypothesis suggested by one exploratory series (L2, L7).",
-            [("supports", "C5")], []),
+            [("supports", "C21")], []),
     "C12": ("ADAM fits differ when the optimiser estimates the absorbing direction", "With optimised initial "
             "states, or an ARMA constant, ADAM's fits to the two transforms differ in most cases.", "secondary",
             {**ADAM_SCOPE, "excludes": ["initial states by backcasting, except for ARMA with a constant"]}, "moderate", "The planned threshold was exceeded several times over, on 90 new series "
@@ -505,7 +552,7 @@ LIMITATIONS = [
      ["C6"], "reduces_transferability", "none"),
     ("L9", "computational", "The equality holds for the loss and its minimiser, not for every optimiser run: with "
      "the two-stage initialisation a change of $10^{-14}$ in the start moved the returned optimum by up to 1% of "
-     "the loss in an independent check, so returned fits can differ materially.", ["C6", "C5"],
+     "the loss in an independent check, so returned fits can differ materially.", ["C6", "C5", "C21"],
      "reduces_transferability", "none"),
     ("L10", "deviation", "The proof's plan stated a symbolic check for a generic direction $\\mathbf{u}$; the "
      "direction was checked symbolically in the basis $\\mathbf{u} = \\mathbf{e}_1$ and numerically for random "
@@ -513,6 +560,26 @@ LIMITATIONS = [
      "between that plan and its run, which flags the plan's code as changed; it is not analysis code.",
      ["C5", "C7"], "reduces_precision", "none"),
 ]
+ADAM_COROLLARY = {
+    "id": "C21", "type": "formal", "role": "principal", "novelty": "no_prior_found",
+    "statement": "For an [[D25:ADAM single-source-of-error state space model]] that meets the conditions of the "
+                 "theorem, with a state absorbing a constant, such as a level, a unit root or an intercept, and "
+                 "initial states that move with the data, and for every $\\lambda \\in [0, 1]$, fixed or "
+                 "estimated, fitting the model to the [[D9:shifted Box-Cox transform]] of positive data gives the "
+                 "same loss, minimiser, errors, fitted values and point forecasts at the minimum as fitting it to "
+                 "the [[D8:Box-Cox transform]], the fitted values and forecasts in the space of the data except at "
+                 "$\\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.",
+    "name": "Corollary: the shifted Box-Cox transform gives an ADAM model the same fit",
+    "summary": "Any ADAM model with a level, a unit root or an intercept, and initial states that follow the data, "
+               "gives the same fit to the shifted and to the original Box-Cox transform.",
+    "about": {"subject": "D9", "relation": "gives the same fit as", "object": "D25", "comparator": "D8",
+              "conditions": []},
+    "support": [{"kind": "formal_proof", "evidence": "E18"}], "verification": "unchecked",
+    "provenance": "author_stated", "depends_on": ["C5"], "assumptions": ["C14", "C15", "C16"],
+    "scope": {"population": "smooth's ADAM single-source-of-error models and greybox's ALM regression",
+              "excludes": ["initial states or parameters provided by the user", "losses written by the user"]},
+    "limitations": ["L9"],
+}
 REANALYSIS = {
     "id": "C20", "type": "descriptive", "role": "secondary", "planning": "exploratory", "novelty": "not_applicable",
     "statement": "With each measure kept apart, every difference "
@@ -649,7 +716,8 @@ def complete(d, out_dir):
     proofs = [proof("E14", THEOREM_PROOF, ["C14", "C15", "C16"], "The proof of the theorem, as in A5."),
               proof("E16", COROLLARY_PROOF, ["C14", "C15", "C16"], "The proof of the corollary for TBATS, as in A5: "
                     "TBATS meets the three conditions, and the inverses map the shifted fit back."),
-              proof("E17", COUNTEREXAMPLE_PROOF, [], "The counterexamples, as in A5.")]
+              proof("E17", COUNTEREXAMPLE_PROOF, [], "The counterexamples, as in A5."),
+              proof("E18", ADAM_PROOF, ["C14", "C15", "C16"], "The proof of the corollary for ADAM models.")]
     big |= {t["id"] for t in cas2["tables"] if [r["values"] for r in t.get("rows", [])] ==
             [r["values"] for r in next(x for x in cas["tables"] if x["id"] == "T1").get("rows", [])]}
     cas2["tables"] = [t for t in cas2["tables"] if t["id"] not in big]
@@ -674,6 +742,7 @@ def complete(d, out_dir):
     dropped = {k for k, v in p2.items() if v.split(".")[-1] in big}
     p2 = {k: v for k, v in p2.items() if k not in dropped}
     pointers.update({**p1, **p2, **p3, **p4})
+    adam["tables"] = adam_tables()
     d["evidence"] = [e1, cas, cas2, opt, adam, *proofs, rn6_evidence()]
     d["references"] = [{"id": b, "target": doi, "id_type": "doi"} for b, doi in REFERENCES]
     record = {x["id"]: x for x in d["definitions"] if x["id"] in RECORD_TERMS}
@@ -702,6 +771,8 @@ def complete(d, out_dir):
         for sup in c["support"]:
             if "results" in sup:
                 sup["results"] = [r for r in sup["results"] if not any(r.startswith(k) for k in dropped)]
+        if c["id"] in ADAM_ROWS:
+            c["support"] = [{"kind": "simulation", "evidence": "E11", "artefacts": ["A3"], "results": ADAM_ROWS[c["id"]]}]
         if c["id"] in RN1_ROWS:
             c["support"] = [{"kind": "simulation", "evidence": "E1", "artefacts": ["A3"], "results": RN1_ROWS[c["id"]]}]
         for q in c.get("test", {}).get("quantities", {}).values():
@@ -728,7 +799,7 @@ def complete(d, out_dir):
         else:
             c["assessments"] = [{"by": "author", "strength": strength, "rationale": rationale}]
         if c["id"] == "C6":
-            c["depends_on"] = ["C5"]
+            c["depends_on"] = ["C5", "C21"]
         if c["id"] == "C6":
             for sup in c["support"]:
                 if sup.get("evidence") == "E6":
@@ -736,6 +807,7 @@ def complete(d, out_dir):
         c["limitations"] = [lim[0] for lim in LIMITATIONS if c["id"] in lim[3]]
         claims.append(c)
     claims.append(REANALYSIS)
+    claims.append(ADAM_COROLLARY)
     claims += [{"id": i, "statement": s, "type": "formal", "role": "supporting", "support": [{"kind": "assumption"}],
                 "assumption_category": "theorem_condition", "check": "untestable", "provenance": "author_stated"}
                for i, s in CONDITIONS]
@@ -770,13 +842,14 @@ def complete(d, out_dir):
                               "H11": "The loss is the same under all five initialisations, gradient included"
                               }.get(entry["lab_event"], entry["statement"])
     d["paper"].update({
-        "licence": "CC-BY-4.0", "contributions": ["C5", "C6", "C1", "C2"], "autonomy": "human_supervised",
+        "licence": "CC-BY-4.0", "contributions": ["C5", "C21", "C6", "C1", "C2"], "autonomy": "human_supervised",
         "summary": SUMMARY,
         "title": "Does a shifted Box-Cox transform give the same state space model fits as the original? "
                  "A proof and a simulation study",
         "highlights": ["C5", "C6", "C1", "C2", "D9"],
         "sections": [
-            {"title": "State space models and a constant added to the data", "claims": ["C5", "C7", "C11", "C12", "C13"]},
+            {"title": "State space models and a constant added to the data",
+             "claims": ["C5", "C21", "C7", "C11", "C12", "C13"]},
             {"title": "TBATS with the shifted Box-Cox transform", "claims": ["C6", "C1", "C2", "C3", "C4"]},
             {"title": "Where the small differences come from", "claims": ["C8", "C9", "C10", "C20"]},
         ],
@@ -807,8 +880,23 @@ def add_checks(d):
     return d
 
 
+def section_order(d):
+    """Claims numbered in the order of the paper's sections, then the assumptions; every reference rewritten with
+    the claimset package's own rewrite (run with the interpreter that has the package)."""
+    from claimset.renumber import rewrite
+    listed = [c for sec in d["paper"]["sections"] for c in sec["claims"]]
+    rest = [c["id"] for c in d["claims"] if c["id"] not in listed]
+    mapping = {old: f"C{n}" for n, old in enumerate(listed + rest, 1)}
+    out = rewrite(d, mapping)
+    order = {new: i for i, new in enumerate(mapping.values())}
+    out["claims"] = sorted(out["claims"], key=lambda c: order[c["id"]])
+    out["paper"]["contributions"] = sorted(out["paper"]["contributions"], key=lambda x: order[x])
+    return out
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     data = json.loads(path.read_text())
-    data = add_checks(data) if len(sys.argv) > 2 and sys.argv[2] == "checks" else complete(data, path.parent)
+    mode = sys.argv[2] if len(sys.argv) > 2 else "complete"
+    data = {"checks": add_checks, "order": section_order}.get(mode, lambda x: complete(x, path.parent))(data)
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")

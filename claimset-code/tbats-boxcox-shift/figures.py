@@ -105,9 +105,40 @@ def figure_optimiser(study, out):
     fig.savefig(out / "fig2-optimiser.png")
 
 
+ADAM_MODELS = ["ETS(A,N,N)", "ETS(A,Ad,A)", "ARIMA(0,1,1)", "regression with an intercept",
+               "ARMA(1,1) with a constant", "ARMA(1,1) without a constant", "AR(1) without a constant",
+               "regression without an intercept"]
+ADAM_LABELS = ["ETS\n(A,N,N)", "ETS\n(A,Ad,A)", "ARIMA\n(0,1,1)", "regr.\nintercept", "ARMA(1,1)\nconstant",
+               "ARMA(1,1)\nno const.", "AR(1)\nno const.", "regr.\nno intercept"]
+
+
+def figure_adam(study, out):
+    """RN8, one panel per measure: the differences of ADAM's (and ALM's) fits to the BC and to the SBC of
+    the series, lambda above 0, by model and initialisation; the diamond is the largest; models left of the
+    grey line have a direction absorbing a constant."""
+    rows = [r for r in csv.DictReader(open(study / "lab/runs/RN8/pairs.csv")) if not r["failed"]
+            and r["lambda"] != "0.0"]
+    fig, axes = plt.subplots(2, 1, figsize=(7.4, 5.4), dpi=200, sharex=True)
+    panels = (("loglik", "$|\\ell_S - \\ell_B|$", "log-likelihood"),
+              ("scaled", "maximum scaled difference", "fitted values, errors and point forecasts"))
+    for ax, (column, label, title) in zip(axes, panels):
+        for k, (initial, (colour, _)) in enumerate(SERIES.items()):
+            groups = [np.array([float(r[column]) for r in rows if r["model"] == m and r["initial"] == initial])
+                      for m in ADAM_MODELS]
+            panel(ax, groups, [i + (k - 0.5) * 0.4 for i in range(len(ADAM_MODELS))], colour, label, title)
+        ax.set_ylim(-17, 3)
+        ax.set_yticks(range(-16, 3, 4), [f"$10^{{{k}}}$" for k in range(-16, 3, 4)])
+        ax.axvline(3.5, color=MUTED, linewidth=0.8, linestyle=":")
+    axes[1].set_xticks(range(len(ADAM_MODELS)), ADAM_LABELS, fontsize=7)
+    handles = [plt.scatter([], [], color=c, s=30) for c, _ in SERIES.values()]
+    fig.legend(handles, [LABELS[k] for k in SERIES], frameon=False, loc="upper center", ncol=2, fontsize=8)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(out / "fig3-adam.png")
+
+
 if __name__ == "__main__":
     study, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     figure_pairs(study, out)
-    if (study / "lab/runs/RN6/pairs-rn2.csv").exists():
-        figure_optimiser(study, out)
+    figure_optimiser(study, out)
+    figure_adam(study, out)

@@ -70,7 +70,12 @@ def evaluate(label, y, results, X=None, **kw):
         w = 0.0
         for v in vecs:
             try:
-                fa, fb = bA["loss_function"](v, loss), bB["loss_function"](v, loss)
+                use(False); fa = bA["loss_function"](v, loss)
+                use(True)  # the closure reads structure.box_cox when lambda is estimated
+                try:
+                    fb = bB["loss_function"](v, loss)
+                finally:
+                    use(False)
             except Exception as e:  # recorded, not hidden
                 fa, fb = np.nan, np.nan
                 results.append({"variable": "evaluation errors", "value": 1, "conditions": {"config": label, "loss_eval": loss, "msg": str(e)[:60]}})

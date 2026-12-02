@@ -1,0 +1,9 @@
+loss at identical theta, max relative difference: 8.11e-12
+log-density at identical theta, max absolute difference: 9.26e-11
+errors at the estimates, max absolute difference: 0.027
+fitted less shift, max absolute difference: 0.708
+initial level less shift, difference: 0.593
+loglik difference: 0.0483
+lambda difference: 0.0467
+estimated B difference (max abs): 0.0467
+scale relative difference: 0.456

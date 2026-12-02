@@ -1,0 +1,30 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/user/smooth/claimset-code/tbats-boxcox-shift/adam.py", line 74, in pair
+    d = cp.differences(cp.series(scenario, seed), base, other)
+  File "/home/user/smooth/claimset-code/tbats-boxcox-shift/compare.py", line 122, in differences
+    "d sigma": np.log(other["sigma"] / base["sigma"]),
+                      ~~~~~^^^^^^^^^
+KeyError: 'sigma'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/smooth/claimset-code/tbats-boxcox-shift/adam.py", line 139, in <module>
+    main(len(sys.argv) > 1 and sys.argv[1] == "explore")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/smooth/claimset-code/tbats-boxcox-shift/adam.py", line 114, in main
+    rows = pool.map(pair, tasks, chunksize=4)
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+KeyError: 'sigma'

@@ -127,7 +127,7 @@ DEFINITIONS = [
      "$(-\\delta, \\delta)$. Here it is applied to the 90 per-series means of each of the "
      "[[D14:paired differences]], at $\\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\\ell}$, "
      "0.001 for $d_{\\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an "
-     "intersection-union test, with no multiplicity correction."},
+     "[[D20:intersection-union test]], with no multiplicity correction."},
     {"id": "D17", "term": "Clopper-Pearson bounds", "kind": "method", "source": "B7",
      "definition": "Exact confidence bounds for a binomial share; here the one-sided 99% lower and "
      "upper bounds (the 98% interval) of a share among the 90 series."},
@@ -144,10 +144,9 @@ DEFINITIONS += [
     {"id": "D20", "term": "intersection-union test", "kind": "method", "source": "B6",
      "definition": "A test of a hypothesis that holds only if each of several component hypotheses "
      "holds, rejecting when every component test rejects at level $\\alpha$, with no multiplicity "
-     "correction; here the three equivalence tests of the [[D16:two one-sided tests]] for one "
-     "hypothesis."},
+     "correction."},
 ]
-ORDER = ["D8", "D9", "D18", "D10", "D19", "D11", "D12", "D13", "D14", "D16", "D20", "D17", "D15"]
+ORDER = ["D8", "D9", "D18", "D10", "D19", "D11", "D12", "D13", "D14", "D20", "D16", "D17", "D15"]
 DEFINITIONS.sort(key=lambda x: ORDER.index(x["id"]))
 
 

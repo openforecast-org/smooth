@@ -48,36 +48,33 @@ def violins(ax, groups, positions, colour):
 
 
 def figure_pairs(study, out):
-    """Top: violins and boxplots of the non-zero maximum relative differences of RN1's pairs, by lambda
-    and initialisation. Bottom: the share of pairs whose fits are identical to the last bit."""
+    """RN1: for each lambda, the maximum relative differences of all pairs (both initialisations and
+    structures), as a violin with a boxplot of the non-zero values and a mark at the largest value."""
     rows = list(csv.DictReader(open(study / "lab/runs/RN1/pairs.csv")))
-    fig, (ax, bottom) = plt.subplots(2, 1, figsize=(7.2, 4.6), dpi=200, sharex=True,
-                                     gridspec_kw={"height_ratios": [4, 1.2]})
-    for k, (initial, (colour, _)) in enumerate(SERIES.items()):
-        groups = [np.array([float(r["all"]) for r in rows if r["lambda"] == lam and r["initial"] == initial])
-                  for lam in LAMBDAS]
-        positions = [i + (k - 0.5) * 0.4 for i in range(len(LAMBDAS))]
-        violins(ax, groups, positions, colour)
-        shares = [np.mean(g == 0) for g in groups]
-        bottom.bar(positions, shares, width=0.34, color=colour, alpha=0.8, label=LABELS[initial])
-        ax.scatter([], [], color=colour, s=30, label=LABELS[initial])
+    colour = SERIES["backcasting"][0]
+    fig, ax = plt.subplots(figsize=(7.2, 3.6), dpi=200)
+    groups = [np.array([float(r["all"]) for r in rows if r["lambda"] == lam]) for lam in LAMBDAS]
+    violins(ax, groups, range(len(LAMBDAS)), colour)
+    for i, g in enumerate(groups):
+        if g.max() > 0:
+            ax.scatter([i], [np.log10(g.max())], marker="D", s=22, color=TEXT, zorder=4,
+                       label="largest difference" if i == 1 else None)
+        else:
+            ax.text(i, -15.3, "all exactly 0", ha="center", va="center", color=MUTED, fontsize=7)
     ax.axhline(-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
     ax.text(len(LAMBDAS) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
     ax.set_ylim(-16, -4)
     ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
     ax.set_ylabel("largest relative difference\nbetween the two fits")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
-    bottom.set_ylim(0, 1)
-    bottom.set_yticks([0, 0.5, 1], ["0", "50%", "100%"])
-    bottom.set_ylabel("identical\nto the last bit")
-    bottom.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "estimated"
-                                            for lam in LAMBDAS])
-    bottom.set_xlabel("$\\lambda$")
-    bottom.set_xlim(-0.6, len(LAMBDAS) - 0.4)
-    for a in (ax, bottom):
-        style(a)
+    ax.set_xticks(range(len(LAMBDAS)), [lam.rstrip("0").rstrip(".") if lam != "estimated" else "estimated"
+                                        for lam in LAMBDAS])
+    ax.set_xlabel("$\\lambda$")
+    ax.set_xlim(-0.6, len(LAMBDAS) - 0.4)
+    ax.legend(frameon=False, loc="upper left")
+    style(ax)
     fig.tight_layout()
     fig.savefig(out / "fig1-pairs.png")
+    return [float(np.mean(g == 0)) for g in groups]
 
 
 def figure_optimiser(study, out):

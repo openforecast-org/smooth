@@ -306,9 +306,9 @@ PROOF_STEPS = [
      "\\hat{\\boldsymbol{\\beta}} + c\\,\\mathbf{e}_1$.", [], "linearity of least squares"),
     ("S3", "Lemma 3. Backcasting runs the recursions of S1 with $\\mathbf{F}$ over the reversed data, with "
      "turns and a sign flip of the trend that keep $\\mathbf{u}$, so states moved by $c\\mathbf{u}$ stay "
-     "moved by $c\\mathbf{u}$; initial states built by S2 or by backcasting satisfy condition (C2).",
+     "moved by $c\\mathbf{u}$; initial states built by S2 or by backcasting satisfy condition (ii).",
      ["S1", "S2", "C15"], "induction"),
-    ("S4", "Theorem. Under (C1)-(C3) the errors are the same for every parameter value, so the loss is the "
+    ("S4", "Theorem. Under conditions (i) to (iii) the errors are the same for every parameter value, so the loss is the "
      "same function of the parameters, and its minimiser, the information criteria and the selected structure "
      "are the same; the fitted values and forecasts at the minimiser move by $c$.",
      ["S1", "S3", "C14", "C15", "C16"], "substitution"),
@@ -327,11 +327,11 @@ PROOF_STEPS = [
 ]
 CONDITIONS = [
     ("C14", "The state-space model has a state direction $\\mathbf{u}$ with $\\mathbf{w}'\\mathbf{u} = 1$ and "
-     "$\\mathbf{F}\\mathbf{u} = \\mathbf{u}$ for every parameter value (condition C1 of the proof)."),
+     "$\\mathbf{F}\\mathbf{u} = \\mathbf{u}$ for every parameter value (condition (i) of the theorem)."),
     ("C15", "When the data move by a constant $c$, the initial states the method gives move by $c\\mathbf{u}$ "
-     "(condition C2 of the proof)."),
+     "(condition (ii) of the theorem)."),
     ("C16", "The loss depends on the data only through the errors and terms that do not depend on $c$ "
-     "(condition C3 of the proof)."),
+     "(condition (iii) of the theorem)."),
 ]
 ASSUMPTIONS = [
     ("C17", "methodological", "Replacing the functions `box_cox` and `box_cox_inverse` of the module "
@@ -493,8 +493,8 @@ SUMMARY = (
     "state-space model with a state that absorbs a constant, such as a level or an intercept, and initial "
     "states that follow the data, adding a constant to the data leaves the errors, the likelihood, the "
     "estimates and the selected model unchanged; TBATS meets these conditions. On simulated positive series, "
-    "TBATS gave the same fits with both transforms, with relative differences below one in ten million, which "
-    "come from rounding, carried further by the optimiser. ADAM's ETS and ARIMA models with backcast initial "
+    "TBATS gave the same fits with both transforms, with scaled differences far below one in a million, the "
+    "planned tolerance, which come from rounding, carried further by the optimiser. ADAM's ETS and ARIMA models with backcast initial "
     "states, and a regression with an intercept, behaved the same; models without such a state, and models "
     "whose absorbing state the optimiser estimates, did not. The constant in the transform can therefore be "
     "chosen freely, for instance to make lambda = 1 leave the data untransformed."
@@ -516,7 +516,8 @@ def figures():
          "claimset-code/tbats-boxcox-shift/figures.py from the pairs of the optimiser test refitted measure by "
          "measure.", ["E15.T1.r3", "E15.T1.r4", "E15.T1.r5", "E15.T1.r6"]),
         ("A8", "fig3-adam.png", "ADAM and ALM fitted to the two transforms, $\\lambda > 0$, by model and "
-         f"initialisation: top, $|\\ell_S - \\ell_B|$; bottom, {scaled}; models left of the dotted line have a "
+         "initialisation: top, $|\\ell_S - \\ell_B|$; bottom, $\\max |a_S - a_B| / s$ over the fitted values, "
+         "errors and point forecasts, each with its scale; models left of the dotted line have a "
          "backcast state or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/"
          "figures.py from the run's pairs.", ["E11.T1"]),
     ]
@@ -580,6 +581,8 @@ def complete(d, out_dir):
                                                      "evaluated at the Box-Cox estimates"})
     adam, p4 = merge(ev, ids({"RN8"}), "E11", {"profile": "simulation", "parameters": "A3", "runs": 1,
                                               "model": "ADAM and ALM fitted to both transforms"})
+    big = {t["id"] for t in cas2["tables"] if len(t.get("columns", [])) > 20}
+    cas2["tables"] = [t for t in cas2["tables"] if t["id"] not in big]
     for e in (cas, cas2, opt, adam):
         e.pop("design", None)
         e["artefacts"] = ["A1", "A3"]
@@ -587,6 +590,8 @@ def complete(d, out_dir):
              "assumptions": ["C14", "C15", "C16"], "availability": {"level": "public"}, "artefacts": ["A5"],
              "description": "The proof of claimset-code/tbats-boxcox-shift/proof.md (A5), step by step.",
              "steps": [{"id": i, "statement": s, "by": by, "rule": rule} for i, s, by, rule in PROOF_STEPS]}
+    dropped = {k for k, v in p2.items() if v.split(".")[-1] in big}
+    p2 = {k: v for k, v in p2.items() if k not in dropped}
     pointers.update({**p1, **p2, **p3, **p4})
     d["evidence"] = [e1, cas, cas2, opt, adam, proof, rn6_evidence()]
     d["references"] = [{"id": b, "target": doi, "id_type": "doi"} for b, doi in REFERENCES]
@@ -599,6 +604,9 @@ def complete(d, out_dir):
         c.update({"statement": typeset(c["statement"]), "name": name, "summary": summary, "role": role,
                   "scope": scope, "assumptions": assumptions})
         repoint(c, pointers)
+        for sup in c["support"]:
+            if "results" in sup:
+                sup["results"] = [r for r in sup["results"] if not any(r.startswith(k) for k in dropped)]
         if c["id"] in RN1_ROWS:
             c["support"] = [{"kind": "simulation", "evidence": "E1", "artefacts": ["A3"], "results": RN1_ROWS[c["id"]]}]
         for q in c.get("test", {}).get("quantities", {}).values():

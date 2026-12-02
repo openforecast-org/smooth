@@ -1,0 +1,11 @@
+backcasting done 13
+optimal done 23
+two-stage done 37
+complete done 45
+gradient done 87
+n config 210 max loss diff 0.0005311057695675525 nfail 4
+same selected structure min 1.0
+max relative difference of errors max 0.7502613042619448
+max relative difference of fitted max 0.012879099503086622
+max relative difference of point max 0.013588207080701924
+max relative difference of B max 0.5558971231720619

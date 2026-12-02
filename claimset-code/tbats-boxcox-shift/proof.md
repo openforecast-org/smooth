@@ -72,6 +72,9 @@ distribution of $z$ move by $c$ as well, the error distribution being unchanged.
 An initialisation that estimates the initial states by minimising the loss over them (smooth's `gradient`, a profile
 of the loss over the initial cells) also satisfies the conclusion: the loss of $z_t + c$ at initial states
 $\mathbf{v}_0 + c\mathbf{u}$ is the loss of $z_t$ at $\mathbf{v}_0$ (Lemma 1), so its minimiser moves by $c\mathbf{u}$.
+In smooth, that minimisation is an iterative solve (iteratively reweighted least squares for the MAE and HAM losses and
+the Laplace and S likelihoods) whose result depends on the last bits of the data, so the loss it gives at fixed
+parameters agrees between $z_t$ and $z_t + c$ only up to that sensitivity; the Corollary below leaves `gradient` out.
 Initial states or parameters provided by the user, and losses written by the user that see the data level, are
 outside (C2) and (C3).
 
@@ -81,8 +84,8 @@ In smooth's TBATS, the level enters the measurement vector with weight 1 ($w_1 =
 $\mathbf{F}$ is $\mathbf{e}_1$: the trend (with damping $\phi$), the trigonometric states, the ARMA states and the
 regressors load on their own columns only. So (C1) holds with $\mathbf{u} = \mathbf{e}_1$. Its initial states are
 found by backcasting (`backcasting`, `complete`), are the coefficients of a global regression with an intercept on the
-transformed data (the intercept giving the level) plus estimated deviations (`optimal`, `two-stage`), or minimise a
-profile of the loss (`gradient`), so (C2) holds by Lemmas 2 and 3 and the remark above. Its loss is the negative
+transformed data (the intercept giving the level) plus estimated deviations (`optimal`, `two-stage`), so (C2)
+holds by Lemmas 2 and 3. The `gradient` initialisation is left out, by the remark above. Its loss is the negative
 log-likelihood of the errors, a location family with a scale, plus the Jacobian term
 $(\lambda - 1)\sum_t \log y_t$, which depends on the data $y_t$ only, or one of its built-in losses of the errors
 (MSE, MAE, HAM and the multistep losses), so (C3) holds; so do its selections of the harmonics, the ARMA orders and

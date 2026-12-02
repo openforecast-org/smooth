@@ -134,6 +134,8 @@ def units(fits):
         if failed == 0:
             row.update(compare(series(kind, seed), base, out))
             row["all"] = max(row[m] for m in MEASURES)
+            # Values missing in only one fit: a failure of that fit
+            row["failed"] = "one" if np.isinf(row["all"]) else "none"
             row["same model"] = out["name"] == base["name"]
             row["lambda difference"] = abs(out["lambda"] - base["lambda"])
             row["lambda BC"] = base["lambda"]

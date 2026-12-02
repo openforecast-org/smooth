@@ -55,7 +55,7 @@ def fit(scenario, seed, lam, initial, name, transform):
         else:
             model = smooth.ADAM(initial=initial, **kwargs).fit(z)
             mean = model.predict(h=cp.H).mean
-    return {"loglik": float(model.loglik),
+    return {"loglik": float(model.loglik), "sigma": float(model.sigma),
             "fitted": inverse(np.asarray(model.fitted, dtype=float).ravel(), lam),
             "errors": np.asarray(model.residuals, dtype=float).ravel(),
             "forecast": inverse(np.asarray(mean, dtype=float).ravel(), lam)}

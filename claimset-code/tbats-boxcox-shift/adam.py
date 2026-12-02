@@ -31,6 +31,7 @@ MODELS = {  # name: (ADAM arguments, or None for an ALM regression; regressor de
     "regression without an intercept": (None, "no intercept", False),
 }
 TRANSFORMS = {"BC": (cp.BC, cp.BC_INV), "SBC": (cp.sbc, cp.sbc_inv)}
+TOLERANCE = 1e-6
 
 
 def regressor(scenario, seed):
@@ -61,6 +62,8 @@ def fit(scenario, seed, lam, initial, name, transform):
 
 
 def pair(task):
+    """The absolute log-likelihood difference and the largest scaled difference of the fitted values,
+    errors and forecasts (scaled as in compare.py); a pair differs when either exceeds TOLERANCE."""
     scenario, seed, lam, initial, name = task
     row = {"scenario": scenario, "seed": seed, "lambda": str(lam), "initial": initial, "model": name,
            "direction": MODELS[name][2]}
@@ -69,8 +72,10 @@ def pair(task):
     except Exception as error:  # a failed fit is a result of the pair
         return {**row, "failed": repr(error)}
     d = cp.differences(cp.series(scenario, seed), base, other)
-    value = max(d[m] for m in cp.IDENTITY)
-    return {**row, "failed": "" if np.isfinite(value) else "values missing in one fit", "difference": value}
+    loglik, scaled = abs(other["loglik"] - base["loglik"]), max(d[m] for m in ("fitted", "errors", "forecast"))
+    failed = "" if np.isfinite(scaled) else "values missing in one fit"
+    return {**row, "failed": failed, "loglik": loglik, "scaled": scaled,
+            "differs": bool(loglik > TOLERANCE or scaled > TOLERANCE)}
 
 
 def results(rows):
@@ -81,17 +86,22 @@ def results(rows):
                   and (direction or r["lambda"] != "0.0")]
         ok = [r for r in chosen if not r["failed"]]
         cond = {"models": label, "initial": initial}
-        out += [{"variable": "maximum relative difference", "value": max(r["difference"] for r in ok),
+        out += [{"variable": "maximum absolute log-likelihood difference", "value": max(r["loglik"] for r in ok),
+                 "conditions": cond},
+                {"variable": "maximum scaled difference", "value": max(r["scaled"] for r in ok),
                  "conditions": cond},
                 {"variable": "share of pairs differing by more than 1e-6",
-                 "value": float(np.mean([r["difference"] > 1e-6 for r in ok])), "conditions": cond},
+                 "value": float(np.mean([r["differs"] for r in ok])), "conditions": cond},
                 {"variable": "units where only one transform failed", "value": len(chosen) - len(ok),
                  "conditions": cond},
                 {"variable": "pairs compared", "value": len(ok), "conditions": cond}]
     for name, initial in itertools.product(MODELS, cp.INITIALS):
         ok = [r for r in rows if r["model"] == name and r["initial"] == initial and not r["failed"]]
-        out.append({"variable": "maximum relative difference by model", "value": max(r["difference"] for r in ok),
-                    "conditions": {"model": name, "initial": initial}})
+        cond = {"model": name, "initial": initial}
+        out += [{"variable": "maximum absolute log-likelihood difference by model",
+                 "value": max(r["loglik"] for r in ok), "conditions": cond},
+                {"variable": "maximum scaled difference by model", "value": max(r["scaled"] for r in ok),
+                 "conditions": cond}]
     return out
 
 
@@ -104,7 +114,7 @@ def main(explore):
         rows = pool.map(pair, tasks, chunksize=4)
     with open(os.path.join(os.environ.get("CLAIMSET_RUN_DIR", "."), "pairs.csv"), "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["scenario", "seed", "lambda", "initial", "model", "direction",
-                                               "failed", "difference"])
+                                               "failed", "loglik", "scaled", "differs"])
         writer.writeheader()
         writer.writerows(rows)
     out = rows_to_results(rows, explore)
@@ -118,8 +128,10 @@ def main(explore):
 
 def rows_to_results(rows, explore):
     if explore:
-        return [{"variable": "maximum relative difference by model", "value": r["difference"],
-                 "conditions": {"model": r["model"], "initial": r["initial"]}} for r in rows if not r["failed"]]
+        return [{"variable": f"{label} by model", "value": r[key],
+                 "conditions": {"model": r["model"], "initial": r["initial"]}}
+                for r in rows if not r["failed"]
+                for key, label in (("loglik", "absolute log-likelihood difference"), ("scaled", "scaled difference"))]
     return results(rows)
 
 

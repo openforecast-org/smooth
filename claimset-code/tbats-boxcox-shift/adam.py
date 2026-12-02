@@ -1,4 +1,4 @@
-"""ADAM on transformed data: each model fitted to the Box-Cox (BC) and to the shifted Box-Cox (SBC)
+"""ADAM (and greybox's ALM for the regressions) on transformed data: each model fitted to the Box-Cox (BC) and to the shifted Box-Cox (SBC)
 transform of a positive series, its fitted values and forecasts transformed back. With `explore`, the toy
 check on one series (seed 99, lambda 0.5); otherwise the planned run on seeds 31 to 45.
 Results go to $CLAIMSET_RESULTS, the pairs to $CLAIMSET_RUN_DIR/pairs.csv."""
@@ -11,6 +11,7 @@ import sys
 import warnings
 from multiprocessing import Pool
 
+import greybox
 import numpy as np
 import smooth
 
@@ -18,15 +19,16 @@ sys.path.insert(0, os.path.dirname(__file__))
 import compare as cp  # noqa: E402
 
 ARMA = {"ar": 1, "i": 0, "ma": 1}
-MODELS = {  # name: (ADAM arguments, uses the regressor, whether H5's direction u exists)
-    "ETS(A,N,N)": ({"model": "ANN"}, False, True),
-    "ETS(A,Ad,A)": ({"model": "AAdA", "lags": [1, 12]}, False, True),
-    "ARIMA(0,1,1)": ({"model": "NNN", "orders": {"ar": 0, "i": 1, "ma": 1}}, False, True),
-    "ARMA(1,1) with a constant": ({"model": "NNN", "orders": ARMA, "constant": True}, False, True),
-    "regression with an intercept": ({"model": "NNN", "constant": True}, True, True),
-    "ARMA(1,1) without a constant": ({"model": "NNN", "orders": ARMA, "constant": False}, False, False),
+MODELS = {  # name: (ADAM arguments, or None for an ALM regression; regressor design; H5's direction u)
+    "ETS(A,N,N)": ({"model": "ANN"}, None, True),
+    "ETS(A,Ad,A)": ({"model": "AAdA", "lags": [1, 12]}, None, True),
+    "ARIMA(0,1,1)": ({"model": "NNN", "orders": {"ar": 0, "i": 1, "ma": 1}}, None, True),
+    "ARMA(1,1) with a constant": ({"model": "NNN", "orders": ARMA, "constant": True}, None, True),
+    "regression with an intercept": (None, "intercept", True),
+    "ARMA(1,1) without a constant": ({"model": "NNN", "orders": ARMA, "constant": False}, None, False),
     "AR(1) without a constant": ({"model": "NNN", "orders": {"ar": 1, "i": 0, "ma": 0}, "constant": False},
-                                 False, False),
+                                 None, False),
+    "regression without an intercept": (None, "no intercept", False),
 }
 TRANSFORMS = {"BC": (cp.BC, cp.BC_INV), "SBC": (cp.sbc, cp.sbc_inv)}
 
@@ -37,19 +39,25 @@ def regressor(scenario, seed):
 
 
 def fit(scenario, seed, lam, initial, name, transform):
-    kwargs, uses_x, _ = MODELS[name]
+    """One fit; the regressions are ALM fits (by likelihood, normal errors), with or without a column of
+    ones, the same for both initialisations, which they do not have."""
+    kwargs, design, _ = MODELS[name]
     forward, inverse = TRANSFORMS[transform]
     z = forward(cp.series(scenario, seed), lam)
-    x = regressor(scenario, seed)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        model = smooth.ADAM(initial=initial, **kwargs)
-        model.fit(z, x[:cp.N]) if uses_x else model.fit(z)
-        mean = model.predict(h=cp.H, X=x[cp.N:]) if uses_x else model.predict(h=cp.H)
+        if kwargs is None:
+            x = regressor(scenario, seed)
+            X = np.column_stack([np.ones(len(x)), x]) if design == "intercept" else x
+            model = greybox.ALM(distribution="dnorm").fit(X[:cp.N], z)
+            mean = model.predict(X[cp.N:]).mean
+        else:
+            model = smooth.ADAM(initial=initial, **kwargs).fit(z)
+            mean = model.predict(h=cp.H).mean
     return {"loglik": float(model.loglik),
             "fitted": inverse(np.asarray(model.fitted, dtype=float).ravel(), lam),
             "errors": np.asarray(model.residuals, dtype=float).ravel(),
-            "forecast": inverse(np.asarray(mean.mean, dtype=float).ravel(), lam)}
+            "forecast": inverse(np.asarray(mean, dtype=float).ravel(), lam)}
 
 
 def pair(task):

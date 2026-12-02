@@ -351,14 +351,14 @@
    "short": "BC",
    "kind": "method",
    "source": "B1",
-   "definition": "The transform of the data that TBATS is fitted to, as smooth implements it (python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and the Box-Cox parameter $\\lambda \\in [0, 1]$,\n\n$$z_t = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad y_t = \\begin{cases} \\max(\\lambda z_t + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda \\le 1, \\\\ \\exp(z_t), & \\lambda = 0, \\end{cases}$$\n\nthe second being the inverse applied to fitted values, forecasts and their bounds. The floor at zero is smooth's rule where the inverse is undefined. The Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."
+   "definition": "The transform of the data that TBATS is fitted to, as smooth implements it (python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and the Box-Cox parameter $\\lambda \\in [0, 1]$,\n\n$$z_t = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] \\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\nand its inverse, applied to fitted values, forecasts and their bounds,\n\n$$y_t = \\left\\{ \\begin{array}{ll} \\max(\\lambda z_t + 1, 0)^{1/\\lambda}, & 0 < \\lambda \\le 1, \\\\[6pt] \\exp(z_t), & \\lambda = 0. \\end{array} \\right.$$\n\nThe floor at zero is smooth's rule where the inverse is undefined. The Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."
   },
   {
    "id": "D2",
    "term": "shifted Box-Cox transform",
    "short": "SBC",
    "kind": "method",
-   "definition": "The [[D1:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n$$\\tilde{z}_t = z_t + \\lambda = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, & 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad y_t = \\begin{cases} \\max(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda < 1, \\\\ \\tilde{z}_t, & \\lambda = 1, \\\\ \\exp(\\tilde{z}_t), & \\lambda = 0, \\end{cases}$$\n\nso that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."
+   "definition": "The [[D1:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n$$\\tilde{z}_t = z_t + \\lambda = \\left\\{ \\begin{array}{ll} \\dfrac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, & 0 < \\lambda \\le 1, \\\\[6pt] \\log y_t, & \\lambda = 0, \\end{array} \\right.$$\n\nwith the inverse\n\n$$y_t = \\left\\{ \\begin{array}{ll} \\max\\big(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0\\big)^{1/\\lambda}, & 0 < \\lambda < 1, \\\\[6pt] \\tilde{z}_t, & \\lambda = 1, \\\\[6pt] \\exp(\\tilde{z}_t), & \\lambda = 0, \\end{array} \\right.$$\n\nso that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."
   },
   {
    "id": "D3",
@@ -369,106 +369,114 @@
   },
   {
    "id": "D4",
+   "term": "linear single-source-of-error state space model",
+   "short": "SSOE model",
+   "kind": "method",
+   "source": "B3",
+   "definition": "A model of data $z_t$, $t = 1, \\dots, T$,\n\n$$\\begin{aligned} z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ \\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\nwith $\\mathbf{v}_t$ the state vector, $\\mathbf{w}$ the measurement vector, $\\mathbf{F}$ the transition matrix and $\\mathbf{g}$ the persistence vector, set by the parameters $\\boldsymbol{\\theta}$ together with the scale of the errors $\\epsilon_t$, and initial states $\\mathbf{v}_0$. Given them, the filter computes the fitted values $\\hat{z}_t = \\mathbf{w}'\\mathbf{v}_{t-1}$, the errors $e_t = z_t - \\hat{z}_t$ and the states $\\mathbf{v}_t = \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}e_t$. ETS, ARIMA, regression and TBATS in smooth are of this form, with states of several lags stacked into one vector."
+  },
+  {
+   "id": "D5",
    "term": "TBATS",
    "kind": "method",
    "source": "B2",
    "definition": "smooth's Python TBATS (version 1.3.0 at the code commit of the runs), built on the [[D3:ADAM framework]]: ETS level and trend, trigonometric seasonality and ARMA errors fitted to the transformed data, by likelihood unless another loss is chosen. Its initial states are found by backcasting (`initial=\"backcasting\"`, the default, and `\"complete\"`), are the coefficients of a global regression with an intercept on the transformed data plus estimated deviations (`\"optimal\"`, `\"two-stage\"`), or minimise a profile of the loss (`\"gradient\"`)."
   },
   {
-   "id": "D5",
+   "id": "D6",
    "term": "multiplicative ETS",
    "kind": "method",
    "source": "B3",
    "definition": "Exponential smoothing state-space models with multiplicative errors, used here only as data-generating processes."
   },
   {
-   "id": "D6",
+   "id": "D7",
    "term": "simulated positive series",
    "kind": "data",
-   "definition": "Positive monthly series of 120 observations, 15 from each of six data-generating processes for each set of seeds, simulated by claimset-code/tbats-boxcox-shift/compare.py with smooth's `sim_es()` and `sim_ssarima()` (seed $1000k + s$ for the $k$-th process): ETS(M,N,N) with $\\alpha = 0.1$ and level 100; ETS(M,Md,N) with $\\alpha = 0.1$, $\\beta = 0.01$, $\\phi = 0.95$, level 100 and trend 1.005; ETS(M,N,M) with $\\alpha = 0.1$, $\\gamma = 0.05$ and seasonal indices $1 + 0.2 \\sin\\frac{2 \\pi j}{12}$; ETS(M,Md,M) combining the two; all [[D5:multiplicative ETS]] with log-normal errors of standard deviation 0.02 on the log scale; ARMA(1,1) with AR 0.7 and MA 0.3, and ARMA(2,1) with AR 0.5 and 0.2 and MA 0.3, both with constant 23.08 (mean 100) and normal errors of standard deviation 3, keeping the last 120 of 180 observations. Seeds 1 to 15 give the series of the first test, 16 to 30 those of the test of the optimiser, 31 to 45 those of the test of ADAM."
-  },
-  {
-   "id": "D7",
-   "term": "paired transform comparison",
-   "kind": "design",
-   "definition": "Each pair (a series of the [[D6:simulated positive series]], a value of $\\lambda$, an initialisation and a structure) is fitted once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]], all other settings equal: $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1 or estimated; initialisation backcasting or optimal; structure selected (trend, harmonics and ARMA orders chosen by AICc, the defaults) or fixed at the generating process's own (trend none or damped, one harmonic of period 12 for the seasonal processes, the ARMA orders of the ARMA processes); point forecasts 12 steps ahead from the end of each series."
+   "definition": "Positive monthly series of 120 observations, 15 from each of six data-generating processes for each set of seeds, simulated by claimset-code/tbats-boxcox-shift/compare.py with smooth's `sim_es()` and `sim_ssarima()` (seed $1000k + s$ for the $k$-th process): ETS(M,N,N) with $\\alpha = 0.1$ and level 100; ETS(M,Md,N) with $\\alpha = 0.1$, $\\beta = 0.01$, $\\phi = 0.95$, level 100 and trend 1.005; ETS(M,N,M) with $\\alpha = 0.1$, $\\gamma = 0.05$ and seasonal indices $1 + 0.2 \\sin\\frac{2 \\pi j}{12}$; ETS(M,Md,M) combining the two; all [[D6:multiplicative ETS]] with log-normal errors of standard deviation 0.02 on the log scale; ARMA(1,1) with AR 0.7 and MA 0.3, and ARMA(2,1) with AR 0.5 and 0.2 and MA 0.3, both with constant 23.08 (mean 100) and normal errors of standard deviation 3, keeping the last 120 of 180 observations. Seeds 1 to 15 give the series of the first test, 16 to 30 those of the test of the optimiser, 31 to 45 those of the test of ADAM."
   },
   {
    "id": "D8",
+   "term": "paired transform comparison",
+   "kind": "design",
+   "definition": "Each pair (a series of the [[D7:simulated positive series]], a value of $\\lambda$, an initialisation and a structure) is fitted once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]], all other settings equal: $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1 or estimated; initialisation backcasting or optimal; structure selected (trend, harmonics and ARMA orders chosen by AICc, the defaults) or fixed at the generating process's own (trend none or damped, one harmonic of period 12 for the seasonal processes, the ARMA orders of the ARMA processes); point forecasts 12 steps ahead from the end of each series."
+  },
+  {
+   "id": "D9",
    "term": "evaluation at identical parameters",
    "kind": "design",
    "definition": "For a pair of the paired transform comparison, TBATS with the SBC is evaluated once at the parameter vector estimated with the BC (nlopt_kwargs B set to that vector, maxeval 1), so the two fits share every parameter and differ only in the computation of the transform and the recursions."
   },
   {
-   "id": "D9",
+   "id": "D10",
    "term": "ADAM on transformed data",
    "kind": "design",
    "definition": "Each of 90 new series (seeds 31 to 45 of the six processes of the simulated positive series) is transformed by the BC and by the SBC at $\\lambda$ 0, 0.1, 0.25, 0.5, 0.75, 0.9 and 1, and each transform is fitted by: ADAM ETS(A,N,N), ETS(A,Ad,A) (lags 1 and 12), ARIMA(0,1,1), ARMA(1,1) with a constant, ARMA(1,1) and AR(1) without a constant, each with initial states by backcasting and by the optimiser; and greybox's ALM (normal errors, likelihood) regression of the transformed data on one standard normal regressor with and without an intercept. Fitted values and 12-step point forecasts are transformed back by the inverse of their transform (claimset-code/tbats-boxcox-shift/adam.py)."
   },
   {
-   "id": "D10",
+   "id": "D11",
    "term": "absolute log-likelihood difference",
    "short": "abs log-lik diff",
    "kind": "variable",
    "definition": "For a pair, $|\\ell_S - \\ell_B|$, the absolute difference of the log-likelihoods of the fit with the [[D2:shifted Box-Cox transform]] ($S$) and with the [[D1:Box-Cox transform]] ($B$), with no scaling: a difference of log-likelihoods is the log of a likelihood ratio."
   },
   {
-   "id": "D11",
+   "id": "D12",
    "term": "maximum scaled difference (four measures)",
    "short": "max scaled diff (4)",
    "kind": "variable",
    "definition": "For a pair, the largest of four differences between its fit with the [[D2:shifted Box-Cox transform]] ($S$) and with the [[D1:Box-Cox transform]] ($B$), each divided by a scale:\n\n$$\\max\\left( \\frac{|\\ell_S - \\ell_B|}{\\max(1, |\\ell_B|)}, \\frac{\\max_t |\\hat{y}_{S,t} - \\hat{y}_{B,t}|}{\\sigma_y}, \\frac{\\max_t |e_{S,t} - e_{B,t}|}{\\mathrm{sd}(e_B)}, \\frac{\\max_{h \\le 12} |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}|}{\\sigma_y} \\right),$$\n\nwith $\\ell$ the log-likelihood, $\\hat{y}_t$ the fitted values and $\\hat{y}_{T+h}$ the point forecasts in the space of the data, $e_t$ the errors in the transformed space, $T = 120$, $\\sigma_y = \\sqrt{\\frac{1}{T} \\sum_t (y_t - \\hat{y}_{B,t})^2}$ and $\\mathrm{sd}(e_B)$ the standard deviation of the errors of $B$ (divisor $T$); then the maximum over the pairs of a group. A pair where only one fit fails, or where values are missing in only one fit, is counted apart, among the units where only one transform failed."
   },
   {
-   "id": "D12",
+   "id": "D13",
    "term": "maximum scaled difference (three measures)",
    "short": "max scaled diff (3)",
    "kind": "variable",
-   "definition": "For a pair,\n\n$$\\max\\left( \\frac{\\max_t |\\hat{y}_{S,t} - \\hat{y}_{B,t}|}{\\sigma_y}, \\frac{\\max_t |e_{S,t} - e_{B,t}|}{\\mathrm{sd}(e_B)}, \\frac{\\max_{h \\le 12} |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}|}{\\sigma_y} \\right),$$\n\nthe largest difference of the fitted values, the errors and the point forecasts between the fit with the [[D2:shifted Box-Cox transform]] ($S$) and with the [[D1:Box-Cox transform]] ($B$), with the symbols of [[D11:maximum scaled difference (four measures)]]."
+   "definition": "For a pair,\n\n$$\\max\\left( \\frac{\\max_t |\\hat{y}_{S,t} - \\hat{y}_{B,t}|}{\\sigma_y}, \\frac{\\max_t |e_{S,t} - e_{B,t}|}{\\mathrm{sd}(e_B)}, \\frac{\\max_{h \\le 12} |\\hat{y}_{S,T+h} - \\hat{y}_{B,T+h}|}{\\sigma_y} \\right),$$\n\nthe largest difference of the fitted values, the errors and the point forecasts between the fit with the [[D2:shifted Box-Cox transform]] ($S$) and with the [[D1:Box-Cox transform]] ($B$), with the symbols of [[D12:maximum scaled difference (four measures)]]."
   },
   {
-   "id": "D13",
+   "id": "D14",
    "term": "paired differences",
    "kind": "variable",
    "definition": "For a pair, the differences of the fit with the [[D2:shifted Box-Cox transform]] from that with the [[D1:Box-Cox transform]]: of the log-likelihood, $d_{\\ell} = \\ell_S - \\ell_B$; of the scale, $d_{\\sigma} = \\log \\frac{\\sigma_S}{\\sigma_B}$, $\\sigma$ being TBATS's standard deviation of the transformed-space residuals; and of the one-step-ahead point forecast, $d_f = \\frac{\\hat{y}_{S,T+1} - \\hat{y}_{B,T+1}}{\\sigma_y}$. Each series contributes the mean of each over its pairs."
   },
   {
-   "id": "D14",
+   "id": "D15",
    "term": "intersection-union test",
    "kind": "method",
    "source": "B6",
    "definition": "A test of a hypothesis that holds only if each of several component hypotheses holds, rejecting when every component test rejects at level $\\alpha$, with no multiplicity correction."
   },
   {
-   "id": "D15",
+   "id": "D16",
    "term": "two one-sided tests",
    "short": "TOST",
    "kind": "method",
    "source": "B5",
-   "definition": "The test of equivalence of a mean to zero within margins $\\pm \\delta$: two one-sided t-tests of the null hypotheses $\\mu \\le -\\delta$ and $\\mu \\ge \\delta$, each at level $\\alpha$, the p-value being the larger of the two; equivalence is shown when it is below $\\alpha$, that is, when the $1 - 2\\alpha$ confidence interval of the mean lies inside $(-\\delta, \\delta)$. Here it is applied to the 90 per-series means of each of the [[D13:paired differences]], at $\\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\\ell}$, 0.001 for $d_{\\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an [[D14:intersection-union test]]."
+   "definition": "The test of equivalence of a mean to zero within margins $\\pm \\delta$: two one-sided t-tests of the null hypotheses $\\mu \\le -\\delta$ and $\\mu \\ge \\delta$, each at level $\\alpha$, the p-value being the larger of the two; equivalence is shown when it is below $\\alpha$, that is, when the $1 - 2\\alpha$ confidence interval of the mean lies inside $(-\\delta, \\delta)$. Here it is applied to the 90 per-series means of each of the [[D14:paired differences]], at $\\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\\ell}$, 0.001 for $d_{\\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an [[D15:intersection-union test]]."
   },
   {
-   "id": "D16",
+   "id": "D17",
    "term": "Clopper-Pearson bounds",
    "kind": "method",
    "source": "B7",
    "definition": "Exact confidence bounds for a binomial share; here the one-sided 99% lower and upper bounds (the 98% interval) of a share among the 90 series."
   },
   {
-   "id": "D17",
+   "id": "D18",
    "term": "share of divergent series",
    "kind": "variable",
-   "definition": "The share of the series with at least one pair where $|d_{\\ell}| > 0.01$, $|d_{\\sigma}| > 0.001$ or $|d_f| > 0.01$ ([[D13:paired differences]]), or where only one transform failed, with its [[D16:Clopper-Pearson bounds]]."
+   "definition": "The share of the series with at least one pair where $|d_{\\ell}| > 0.01$, $|d_{\\sigma}| > 0.001$ or $|d_f| > 0.01$ ([[D14:paired differences]]), or where only one transform failed, with its [[D17:Clopper-Pearson bounds]]."
   }
  ],
  "claims": [
   {
    "id": "C1",
-   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D4:TBATS]] fitted with [[D2:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D1:Box-Cox transform]] on the [[D6:simulated positive series]]: the [[D11:maximum scaled difference (four measures)]] is at most $10^{-6}$ and no pair fails with only one of them.",
+   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D5:TBATS]] fitted with [[D2:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D1:Box-Cox transform]] on the [[D7:simulated positive series]]: the [[D12:maximum scaled difference (four measures)]] is at most $10^{-6}$ and no pair fails with only one of them.",
    "about": {
     "subject": "D2",
     "relation": "gives identical fits to",
-    "object": "D11",
+    "object": "D12",
     "comparator": "D1",
     "conditions": [
      "lambda fixed"
@@ -510,7 +518,7 @@
     },
     "quantities": {
      "m1": {
-      "variable": "D11",
+      "variable": "D12",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -587,11 +595,11 @@
   },
   {
    "id": "C2",
-   "statement": "With $\\lambda$ estimated, [[D4:TBATS]] fitted with [[D2:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D1:Box-Cox transform]] on the [[D6:simulated positive series]]: the [[D11:maximum scaled difference (four measures)]] is at most $10^{-6}$ and no pair fails with only one of them.",
+   "statement": "With $\\lambda$ estimated, [[D5:TBATS]] fitted with [[D2:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D1:Box-Cox transform]] on the [[D7:simulated positive series]]: the [[D12:maximum scaled difference (four measures)]] is at most $10^{-6}$ and no pair fails with only one of them.",
    "about": {
     "subject": "D2",
     "relation": "gives identical fits to",
-    "object": "D11",
+    "object": "D12",
     "comparator": "D1",
     "conditions": [
      "lambda estimated"
@@ -633,7 +641,7 @@
     },
     "quantities": {
      "m2": {
-      "variable": "D11",
+      "variable": "D12",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -710,9 +718,9 @@
   },
   {
    "id": "C3",
-   "statement": "For a linear single-source-of-error state-space model of data $z_t$, $z_t = \\mathbf{w}' \\mathbf{v}_{t-1} + \\epsilon_t$ and $\\mathbf{v}_t = \\mathbf{F} \\mathbf{v}_{t-1} + \\mathbf{g} \\epsilon_t$, with a state direction $\\mathbf{u}$ such that $\\mathbf{w}' \\mathbf{u} = 1$ and $\\mathbf{F} \\mathbf{u} = \\mathbf{u}$, whose initial states move by $c \\mathbf{u}$ when the data move by a constant $c$, and whose loss depends on the data only through the errors and terms that do not depend on $c$, fitting the model to $z_t + c$ gives the same errors, scale, loss, parameter estimates and selected structure as fitting it to $z_t$, and fitted values and point forecasts moved by exactly $c$.",
+   "statement": "For a [[D4:linear single-source-of-error state space model]] of data $z_t$,\n\n$$\\begin{aligned} z_t &= \\mathbf{w}'\\mathbf{v}_{t-1} + \\epsilon_t, \\\\ \\mathbf{v}_t &= \\mathbf{F}\\mathbf{v}_{t-1} + \\mathbf{g}\\epsilon_t, \\end{aligned}$$\n\nwith a state direction $\\mathbf{u}$ such that $\\mathbf{w}' \\mathbf{u} = 1$ and $\\mathbf{F} \\mathbf{u} = \\mathbf{u}$, whose initial states move by $c \\mathbf{u}$ when the data move by a constant $c$, and whose loss depends on the data only through the errors and terms that do not depend on $c$, fitting the model to $z_t + c$ gives the same errors, scale, loss, parameter estimates and selected structure as fitting it to $z_t$, and fitted values and point forecasts moved by exactly $c$.",
    "about": {
-    "subject": "linear single-source-of-error state-space model",
+    "subject": "D4",
     "relation": "is equivariant to a constant shift of its data under",
     "object": "the constant c",
     "comparator": null,
@@ -765,7 +773,7 @@
     "L9",
     "L10"
    ],
-   "name": "A constant added to the data leaves a state-space fit unchanged",
+   "name": "Theorem: a constant added to the data leaves a state space fit unchanged",
    "summary": "If a model has a state that absorbs a constant, and its initial states follow the data, adding a constant to the data changes no estimate and moves fitted values and forecasts by that constant.",
    "scope": {
     "population": "linear single-source-of-error state-space models",
@@ -798,7 +806,7 @@
   },
   {
    "id": "C4",
-   "statement": "For every $\\lambda \\in [0, 1]$, fixed or estimated, the loss of [[D4:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of the parameters as with the [[D1:Box-Cox transform]], under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, so its minimiser, and the errors, fitted values and point forecasts at the minimum, are the same, the fitted values and forecasts in the space of the data except at $\\lambda = 1$ where the inverse of the [[D1:Box-Cox transform]] floors at zero; what the optimiser returns can still differ through its sensitivity to rounding.",
+   "statement": "For every $\\lambda \\in [0, 1]$, fixed or estimated, the loss of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of the parameters as with the [[D1:Box-Cox transform]], under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, so its minimiser, and the errors, fitted values and point forecasts at the minimum, are the same, the fitted values and forecasts in the space of the data except at $\\lambda = 1$ where the inverse of the [[D1:Box-Cox transform]] floors at zero; what the optimiser returns can still differ through its sensitivity to rounding.",
    "about": {
     "subject": "D2",
     "relation": "gives the same loss and minimiser as",
@@ -814,7 +822,7 @@
    "support": [
     {
      "kind": "formal_proof",
-     "evidence": "E14"
+     "evidence": "E16"
     },
     {
      "kind": "simulation",
@@ -847,7 +855,7 @@
     "runs": 1,
     "lab_plan": "PL6"
    },
-   "name": "The shifted Box-Cox transform gives TBATS the same loss",
+   "name": "Corollary: the shifted Box-Cox transform gives TBATS the same loss",
    "summary": "For TBATS, adding the Box-Cox parameter to the transformed data leaves the loss, its minimum and the fit at the minimum unchanged, under four of its five initialisations.",
    "scope": {
     "population": "smooth's Python TBATS (version 1.3.0)",
@@ -883,11 +891,11 @@
   },
   {
    "id": "C5",
-   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D4:TBATS]] fitted with [[D2:shifted Box-Cox transform]] is statistically indistinguishable from [[D1:Box-Cox transform]] on the [[D6:simulated positive series]]: the mean [[D13:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D17:share of divergent series]] is below 5%.",
+   "statement": "With $\\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D5:TBATS]] fitted with [[D2:shifted Box-Cox transform]] is statistically indistinguishable from [[D1:Box-Cox transform]] on the [[D7:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D18:share of divergent series]] is below 5%.",
    "about": {
     "subject": "D2",
     "relation": "is statistically indistinguishable from",
-    "object": "D13",
+    "object": "D14",
     "comparator": "D1",
     "conditions": [
      "lambda fixed"
@@ -945,7 +953,7 @@
       }
      },
      "lo_ll3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -957,7 +965,7 @@
       "field": "interval.lower"
      },
      "up_ll3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -980,7 +988,7 @@
       }
      },
      "lo_s3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -992,7 +1000,7 @@
       "field": "interval.lower"
      },
      "up_s3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -1015,7 +1023,7 @@
       }
      },
      "lo_f3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -1027,7 +1035,7 @@
       "field": "interval.lower"
      },
      "up_f3": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -1039,7 +1047,7 @@
       "field": "interval.upper"
      },
      "u3": {
-      "variable": "D17",
+      "variable": "D18",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -1051,7 +1059,7 @@
       "field": "interval.upper"
      },
      "l3": {
-      "variable": "D17",
+      "variable": "D18",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "fixed",
@@ -1120,11 +1128,11 @@
   },
   {
    "id": "C6",
-   "statement": "With $\\lambda$ estimated, [[D4:TBATS]] fitted with [[D2:shifted Box-Cox transform]] is statistically indistinguishable from [[D1:Box-Cox transform]] on the [[D6:simulated positive series]]: the mean [[D13:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D17:share of divergent series]] is below 5%.",
+   "statement": "With $\\lambda$ estimated, [[D5:TBATS]] fitted with [[D2:shifted Box-Cox transform]] is statistically indistinguishable from [[D1:Box-Cox transform]] on the [[D7:simulated positive series]]: the mean [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast are each equivalent to zero within their margins, and the [[D18:share of divergent series]] is below 5%.",
    "about": {
     "subject": "D2",
     "relation": "is statistically indistinguishable from",
-    "object": "D13",
+    "object": "D14",
     "comparator": "D1",
     "conditions": [
      "lambda estimated"
@@ -1182,7 +1190,7 @@
       }
      },
      "lo_ll4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1194,7 +1202,7 @@
       "field": "interval.lower"
      },
      "up_ll4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1217,7 +1225,7 @@
       }
      },
      "lo_s4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1229,7 +1237,7 @@
       "field": "interval.lower"
      },
      "up_s4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1252,7 +1260,7 @@
       }
      },
      "lo_f4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1264,7 +1272,7 @@
       "field": "interval.lower"
      },
      "up_f4": {
-      "variable": "D13",
+      "variable": "D14",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1276,7 +1284,7 @@
       "field": "interval.upper"
      },
      "u4": {
-      "variable": "D17",
+      "variable": "D18",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1288,7 +1296,7 @@
       "field": "interval.upper"
      },
      "l4": {
-      "variable": "D17",
+      "variable": "D18",
       "conditions": {
        "comparison": "SBC vs BC",
        "lambda": "estimated",
@@ -1371,7 +1379,7 @@
    "support": [
     {
      "kind": "formal_proof",
-     "evidence": "E14"
+     "evidence": "E17"
     },
     {
      "kind": "simulation",
@@ -1409,7 +1417,7 @@
    "limitations": [
     "L10"
    ],
-   "name": "Without an absorbing state, a constant changes the fit",
+   "name": "Counterexamples: without an absorbing state, a constant changes the fit",
    "summary": "A regression without an intercept or an ARMA without a constant fits a shifted series differently.",
    "scope": {
     "population": "linear single-source-of-error state-space models",
@@ -1438,14 +1446,14 @@
   },
   {
    "id": "C8",
-   "statement": "At [[D8:evaluation at identical parameters]], [[D4:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] give the same log-likelihood, fitted values, errors and point forecasts up to rounding: the [[D11:maximum scaled difference (four measures)]] over the pairs is at most $10^{-11}$.",
+   "statement": "At [[D9:evaluation at identical parameters]], [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] give the same log-likelihood, fitted values, errors and point forecasts up to rounding: the [[D12:maximum scaled difference (four measures)]] over the pairs is at most $10^{-11}$.",
    "about": {
     "subject": "D2",
     "relation": "gives the same fit at identical parameters as",
-    "object": "D11",
+    "object": "D12",
     "comparator": "D1",
     "conditions": [
-     "D8"
+     "D9"
     ]
    },
    "type": "descriptive",
@@ -1484,7 +1492,7 @@
     },
     "quantities": {
      "m8": {
-      "variable": "D11",
+      "variable": "D12",
       "conditions": {
        "comparison": "SBC at BC parameters vs BC"
       }
@@ -1543,12 +1551,12 @@
   },
   {
    "id": "C9",
-   "statement": "The differences between the fits of [[D4:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] are larger after estimation than at [[D8:evaluation at identical parameters]]: the per-series median of the log ratio of the two [[D11:maximum scaled difference (four measures)]]s is positive in more series than chance would give.",
+   "statement": "The differences between the fits of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] are larger after estimation than at [[D9:evaluation at identical parameters]]: the per-series median of the log ratio of the two [[D12:maximum scaled difference (four measures)]]s is positive in more series than chance would give.",
    "about": {
     "subject": "estimation by the optimiser",
     "relation": "enlarges",
-    "object": "D11",
-    "comparator": "D8",
+    "object": "D12",
+    "comparator": "D9",
     "conditions": []
    },
    "type": "descriptive",
@@ -1652,11 +1660,11 @@
   },
   {
    "id": "C10",
-   "statement": "The [[D11:maximum scaled difference (four measures)]] between the fits of [[D4:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] is larger with initial states estimated by the optimiser than with backcasting, in more series than chance would give.",
+   "statement": "The [[D12:maximum scaled difference (four measures)]] between the fits of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] is larger with initial states estimated by the optimiser than with backcasting, in more series than chance would give.",
    "about": {
     "subject": "optimised initial states",
     "relation": "give a larger difference than",
-    "object": "D11",
+    "object": "D12",
     "comparator": "backcasting",
     "conditions": []
    },
@@ -1762,14 +1770,14 @@
   },
   {
    "id": "C11",
-   "statement": "In [[D9:ADAM on transformed data]], models whose direction absorbing a constant is a backcast state or a least-squares intercept (ADAM ETS(A,N,N), ETS(A,Ad,A) and ARIMA(0,1,1) with initial states by backcasting, and a regression with an intercept fitted by ALM) give the same fit to the [[D2:shifted Box-Cox transform]] as to the [[D1:Box-Cox transform]]: the [[D10:absolute log-likelihood difference]] and the [[D12:maximum scaled difference (three measures)]] are at most $10^{-6}$, and no pair fails with only one transform.",
+   "statement": "In [[D10:ADAM on transformed data]], models whose direction absorbing a constant is a backcast state or a least-squares intercept (ADAM ETS(A,N,N), ETS(A,Ad,A) and ARIMA(0,1,1) with initial states by backcasting, and a regression with an intercept fitted by ALM) give the same fit to the [[D2:shifted Box-Cox transform]] as to the [[D1:Box-Cox transform]]: the [[D11:absolute log-likelihood difference]] and the [[D13:maximum scaled difference (three measures)]] are at most $10^{-6}$, and no pair fails with only one transform.",
    "about": {
     "subject": "models whose absorbing direction is a backcast state or an intercept",
     "relation": "give the same fit on",
-    "object": "D12",
+    "object": "D13",
     "comparator": "D1",
     "conditions": [
-     "D9"
+     "D10"
     ]
    },
    "type": "descriptive",
@@ -1815,7 +1823,7 @@
       }
      },
      "s12": {
-      "variable": "D12",
+      "variable": "D13",
       "conditions": {
        "hypothesis": "H12"
       }
@@ -1869,14 +1877,14 @@
   },
   {
    "id": "C12",
-   "statement": "In [[D9:ADAM on transformed data]], models whose direction absorbing a constant is estimated by the optimiser (ADAM ETS(A,N,N), ETS(A,Ad,A) and ARIMA(0,1,1) with initial states estimated by the optimiser, and ARMA(1,1) with a constant) often give different fits to the [[D2:shifted Box-Cox transform]] and to the [[D1:Box-Cox transform]]: the [[D10:absolute log-likelihood difference]] or the [[D12:maximum scaled difference (three measures)]] exceeds $10^{-6}$ in at least 10% of the pairs.",
+   "statement": "In [[D10:ADAM on transformed data]], models whose direction absorbing a constant is estimated by the optimiser (ADAM ETS(A,N,N), ETS(A,Ad,A) and ARIMA(0,1,1) with initial states estimated by the optimiser, and ARMA(1,1) with a constant) often give different fits to the [[D2:shifted Box-Cox transform]] and to the [[D1:Box-Cox transform]]: the [[D11:absolute log-likelihood difference]] or the [[D13:maximum scaled difference (three measures)]] exceeds $10^{-6}$ in at least 10% of the pairs.",
    "about": {
     "subject": "models whose absorbing direction the optimiser estimates",
     "relation": "often give different fits on",
-    "object": "D12",
+    "object": "D13",
     "comparator": "D1",
     "conditions": [
-     "D9"
+     "D10"
     ]
    },
    "type": "descriptive",
@@ -1962,14 +1970,14 @@
   },
   {
    "id": "C13",
-   "statement": "In [[D9:ADAM on transformed data]] with $\\lambda > 0$, models with no direction absorbing a constant (ADAM ARMA(1,1) and AR(1) without a constant, and a regression without an intercept fitted by ALM) give different fits to the [[D2:shifted Box-Cox transform]] and to the [[D1:Box-Cox transform]]: the [[D10:absolute log-likelihood difference]] or the [[D12:maximum scaled difference (three measures)]] exceeds $10^{-6}$ in at least 90% of the pairs.",
+   "statement": "In [[D10:ADAM on transformed data]] with $\\lambda > 0$, models with no direction absorbing a constant (ADAM ARMA(1,1) and AR(1) without a constant, and a regression without an intercept fitted by ALM) give different fits to the [[D2:shifted Box-Cox transform]] and to the [[D1:Box-Cox transform]]: the [[D11:absolute log-likelihood difference]] or the [[D13:maximum scaled difference (three measures)]] exceeds $10^{-6}$ in at least 90% of the pairs.",
    "about": {
     "subject": "models without an absorbing direction",
     "relation": "give different fits on",
-    "object": "D12",
+    "object": "D13",
     "comparator": "D1",
     "conditions": [
-     "D9"
+     "D10"
     ]
    },
    "type": "descriptive",
@@ -2060,16 +2068,16 @@
    "role": "secondary",
    "planning": "exploratory",
    "novelty": "not_applicable",
-   "statement": "With each measure kept apart, every difference between the [[D4:TBATS]] fits with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] on the [[D6:simulated positive series]] of the first test and of the test of the optimiser, the [[D10:absolute log-likelihood difference]] included, stays below $10^{-6}$, the largest coming from the fitted values and point forecasts.",
+   "statement": "With each measure kept apart, every difference between the [[D5:TBATS]] fits with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] on the [[D7:simulated positive series]] of the first test and of the test of the optimiser, the [[D11:absolute log-likelihood difference]] included, stays below $10^{-6}$, the largest coming from the fitted values and point forecasts.",
    "name": "Absolute differences stay below the tolerance",
    "summary": "Measured without dividing by the likelihood, the differences between the two transforms remain far below one in a million.",
    "about": {
     "subject": "D2",
     "relation": "differs by less than the tolerance from",
-    "object": "D10",
+    "object": "D11",
     "comparator": "D1",
     "conditions": [
-     "D6"
+     "D7"
     ]
    },
    "support": [
@@ -2169,7 +2177,7 @@
   },
   {
    "id": "C18",
-   "statement": "Replacing the functions `box_cox` and `box_cox_inverse` of the module structure.py of smooth's Python TBATS replaces the transform everywhere [[D4:TBATS]] uses it.",
+   "statement": "Replacing the functions `box_cox` and `box_cox_inverse` of the module structure.py of smooth's Python TBATS replaces the transform everywhere [[D5:TBATS]] uses it.",
    "type": "descriptive",
    "role": "supporting",
    "support": [
@@ -2197,7 +2205,7 @@
   },
   {
    "id": "C20",
-   "statement": "The per-series means of the [[D13:paired differences]] are close enough to normally distributed for the one-sample t-tests of the [[D15:two one-sided tests]].",
+   "statement": "The per-series means of the [[D14:paired differences]] are close enough to normally distributed for the one-sample t-tests of the [[D16:two one-sided tests]].",
    "type": "descriptive",
    "role": "secondary",
    "support": [
@@ -2220,25 +2228,25 @@
    "lab_runs": [
     "RN1"
    ],
-   "description": "Each of 90 [[D6:simulated positive series]] (seeds 1 to 15) was fitted with smooth's [[D4:TBATS]] twice in every setting of the [[D7:paired transform comparison]], once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]] (5760 fits, one run). The per-pair values are in A4.",
+   "description": "Each of 90 [[D7:simulated positive series]] (seeds 1 to 15) was fitted with smooth's [[D5:TBATS]] twice in every setting of the [[D8:paired transform comparison]], once with the [[D1:Box-Cox transform]] and once with the [[D2:shifted Box-Cox transform]] (5760 fits, one run). The per-pair values are in A4.",
    "setup": {
     "studied": [
      "D1",
      "D2"
     ],
     "cases": [
-     "D6"
+     "D7"
     ],
     "procedure": [
-     "D7",
-     "D4"
+     "D8",
+     "D5"
     ],
     "lens": [
-     "D11",
-     "D13",
-     "D17",
-     "D15",
-     "D16"
+     "D12",
+     "D14",
+     "D18",
+     "D16",
+     "D17"
     ]
    },
    "model": "TBATS fitted to each series with the Box-Cox and with the shifted Box-Cox transform",
@@ -2291,35 +2299,35 @@
        }
       },
       {
-       "variable": "D11",
+       "variable": "D12",
        "conditions": {
         "measure": "loglik"
        },
        "statistic": "max"
       },
       {
-       "variable": "D11",
+       "variable": "D12",
        "conditions": {
         "measure": "fitted"
        },
        "statistic": "max"
       },
       {
-       "variable": "D11",
+       "variable": "D12",
        "conditions": {
         "measure": "errors"
        },
        "statistic": "max"
       },
       {
-       "variable": "D11",
+       "variable": "D12",
        "conditions": {
         "measure": "forecast"
        },
        "statistic": "max"
       },
       {
-       "variable": "D11",
+       "variable": "D12",
        "conditions": {
         "measure": "all"
        },
@@ -2390,7 +2398,7 @@
      "row_labels": [
       "lambda"
      ],
-     "description": "The p-values of the [[D15:two one-sided tests]] of the 90 per-series means of the [[D13:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast, for $\\lambda$ fixed and estimated.",
+     "description": "The p-values of the [[D16:two one-sided tests]] of the 90 per-series means of the [[D14:paired differences]] of the log-likelihood, sigma and the one-step-ahead point forecast, for $\\lambda$ fixed and estimated.",
      "columns": [
       {
        "variable": "TOST p-value",
@@ -2444,7 +2452,7 @@
     {
      "id": "R1",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": 5.289e-12,
      "statistic": "mean",
      "n": 90,
@@ -2466,7 +2474,7 @@
     {
      "id": "R2",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": -4.407e-14,
      "statistic": "mean",
      "n": 90,
@@ -2488,7 +2496,7 @@
     {
      "id": "R3",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": -5.5e-12,
      "statistic": "mean",
      "n": 90,
@@ -2510,7 +2518,7 @@
     {
      "id": "R4",
      "artefact": "A1",
-     "variable": "D17",
+     "variable": "D18",
      "value": 0.0,
      "n": 90,
      "conditions": {
@@ -2531,7 +2539,7 @@
     {
      "id": "R5",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": 5.489e-13,
      "statistic": "mean",
      "n": 90,
@@ -2553,7 +2561,7 @@
     {
      "id": "R6",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": -4.105e-15,
      "statistic": "mean",
      "n": 90,
@@ -2575,7 +2583,7 @@
     {
      "id": "R7",
      "artefact": "A1",
-     "variable": "D13",
+     "variable": "D14",
      "value": -3.301e-14,
      "statistic": "mean",
      "n": 90,
@@ -2597,7 +2605,7 @@
     {
      "id": "R8",
      "artefact": "A1",
-     "variable": "D17",
+     "variable": "D18",
      "value": 0.0,
      "n": 90,
      "conditions": {
@@ -2842,14 +2850,15 @@
    ],
    "setup": {
     "studied": [
+     "D4",
      "D1",
      "D2"
     ],
     "procedure": [
-     "D4"
+     "D5"
     ],
     "lens": [
-     "D11"
+     "D12"
     ]
    },
    "execution": {
@@ -3134,10 +3143,10 @@
      "D2"
     ],
     "procedure": [
-     "D4"
+     "D5"
     ],
     "lens": [
-     "D11"
+     "D12"
     ]
    },
    "execution": {
@@ -3169,7 +3178,7 @@
      },
      "row_labels": [],
      "columns": [
-      "D11",
+      "D12",
       "units where only one transform failed"
      ],
      "rows": [
@@ -3299,15 +3308,15 @@
      "D2"
     ],
     "cases": [
-     "D6"
+     "D7"
     ],
     "procedure": [
-     "D7",
      "D8",
-     "D4"
+     "D9",
+     "D5"
     ],
     "lens": [
-     "D11"
+     "D12"
     ]
    },
    "execution": {
@@ -3341,7 +3350,7 @@
      ],
      "columns": [
       "maximum absolute log-likelihood difference",
-      "D12",
+      "D13",
       "units where only one transform failed",
       "share of pairs differing by more than 1e-6"
      ],
@@ -3396,14 +3405,14 @@
      "D2"
     ],
     "cases": [
-     "D6"
+     "D7"
     ],
     "procedure": [
-     "D9"
+     "D10"
     ],
     "lens": [
-     "D10",
-     "D12"
+     "D11",
+     "D13"
     ]
    },
    "execution": {
@@ -3433,59 +3442,168 @@
    "artefacts": [
     "A5"
    ],
-   "description": "The proof of claimset-code/tbats-boxcox-shift/proof.md (A5), step by step.",
+   "description": "The proof of the theorem, as in A5.",
    "steps": [
     {
      "id": "S1",
-     "statement": "Lemma 1. If the data move to $z_t + c$ and the initial states to $\\mathbf{v}_0 + c\\mathbf{u}$, with $\\mathbf{w}'\\mathbf{u} = 1$ and $\\mathbf{F}\\mathbf{u} = \\mathbf{u}$, then for every $t$ the fitted value is $\\hat{z}_t + c$, the error is $e_t$ and the states are $\\mathbf{v}_t + c\\mathbf{u}$; the $h$-step forecasts move by $c$, as $\\mathbf{F}^{h-1}\\mathbf{u} = \\mathbf{u}$.",
+     "statement": "The initial states of the model fitted to $z_t + c$ are $\\mathbf{v}_0 + c\\mathbf{u}$.",
      "by": [
-      "C15"
+      "C16"
      ],
-     "rule": "induction"
+     "rule": "assumption"
     },
     {
      "id": "S2",
-     "statement": "Lemma 2. Least squares on an intercept and regressors moves the intercept by $c$ and leaves the other coefficients: $(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\boldsymbol{\\beta}} + c\\,\\mathbf{e}_1$.",
-     "by": [],
-     "rule": "linearity of least squares"
-    },
-    {
-     "id": "S3",
-     "statement": "Lemma 3. Backcasting runs the recursions of S1 with $\\mathbf{F}$ over the reversed data, with turns and a sign flip of the trend that keep $\\mathbf{u}$, so states moved by $c\\mathbf{u}$ stay moved by $c\\mathbf{u}$; initial states built by S2 or by backcasting satisfy condition (ii).",
+     "statement": "If its states at $t - 1$ are $\\mathbf{v}_{t-1} + c\\mathbf{u}$, its fitted value and error at $t$ are\n\n$$\\hat{z}'_t = \\mathbf{w}'(\\mathbf{v}_{t-1} + c\\mathbf{u}) = \\hat{z}_t + c, \\qquad e'_t = (z_t + c) - (\\hat{z}_t + c) = e_t.$$",
      "by": [
-      "S1",
-      "S2",
-      "C16"
-     ],
-     "rule": "induction"
-    },
-    {
-     "id": "S4",
-     "statement": "Theorem. Under conditions (i) to (iii) the errors are the same for every parameter value, so the loss is the same function of the parameters, and its minimiser, the information criteria and the selected structure are the same; the fitted values and forecasts at the minimiser move by $c$.",
-     "by": [
-      "S1",
-      "S3",
       "C15",
-      "C16",
-      "C17"
-     ],
-     "rule": "substitution"
-    },
-    {
-     "id": "S5",
-     "statement": "Corollary. smooth's TBATS has $w_1 = 1$ and the level's column of $\\mathbf{F}$ equal to $\\mathbf{e}_1$, initial states by backcasting or by a global regression with an intercept plus deviations, and losses of the errors plus the Jacobian $(\\lambda - 1)\\sum_t \\log y_t$; so S4 applies with $\\mathbf{u} = \\mathbf{e}_1$ and $c = \\lambda$ pointwise in $\\lambda$, and the inverse of the [[D2:shifted Box-Cox transform]] maps $\\hat{z} + \\lambda$ to the inverse of the [[D1:Box-Cox transform]] at $\\hat{z}$, except where the latter floors at zero at $\\lambda = 1$. The gradient initialisation, an iterative solve sensitive to rounding, is left out.",
-     "by": [
-      "S4",
-      "D1",
-      "D2",
       "D4"
      ],
      "rule": "substitution"
     },
     {
+     "id": "S3",
+     "statement": "Its states at $t$ are then\n\n$$\\mathbf{v}'_t = \\mathbf{F}(\\mathbf{v}_{t-1} + c\\mathbf{u}) + \\mathbf{g}e_t = \\mathbf{v}_t + c\\mathbf{u},$$\n\nso, by induction on $t$ from S1, its errors are $e_t$ and its states $\\mathbf{v}_t + c\\mathbf{u}$ for every $t$.",
+     "by": [
+      "S1",
+      "S2",
+      "C15"
+     ],
+     "rule": "induction"
+    },
+    {
+     "id": "S4",
+     "statement": "Its point forecasts are\n\n$$\\hat{z}'_{T+h} = \\mathbf{w}'\\mathbf{F}^{h-1}(\\mathbf{v}_T + c\\mathbf{u}) = \\hat{z}_{T+h} + c,$$\n\nsince $\\mathbf{F}^{h-1}\\mathbf{u} = \\mathbf{u}$ and $\\mathbf{w}'\\mathbf{u} = 1$.",
+     "by": [
+      "S3",
+      "C15"
+     ],
+     "rule": "substitution"
+    },
+    {
+     "id": "S5",
+     "statement": "S1 to S3 hold for every parameter vector $\\boldsymbol{\\theta}$; the scale is a function of the errors, and the loss depends on the data only through the errors and terms free of $c$, so\n\n$$L'(\\boldsymbol{\\theta}) = L(\\boldsymbol{\\theta}) \\quad \\text{for every } \\boldsymbol{\\theta}.$$",
+     "by": [
+      "S3",
+      "C17"
+     ],
+     "rule": "substitution"
+    },
+    {
      "id": "S6",
-     "statement": "Counterexamples. Regression without an intercept: the errors move by $c\\left(1 - x_t \\frac{\\sum x_t}{\\sum x_t^2}\\right)$. ARMA(1,1) without a constant: the first error moves by $c(1 - \\phi)$, and the minimised conditional sum of squares differs between $z_t$ and $z_t + c$.",
-     "by": [],
+     "statement": "Hence the minimiser, the minimum and every information criterion are the same, and so is any structure they select; at the minimiser the fitted values and forecasts move by $c$.",
+     "by": [
+      "S5",
+      "S2",
+      "S4"
+     ],
+     "rule": "substitution"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "profile": "formal",
+   "foundation": "linear algebra and least squares over the reals",
+   "assumptions": [
+    "C15",
+    "C16",
+    "C17"
+   ],
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A5"
+   ],
+   "description": "The proof of the corollary for TBATS, as in A5: TBATS meets the three conditions, and the inverses map the shifted fit back.",
+   "steps": [
+    {
+     "id": "T1",
+     "statement": "In smooth's TBATS $w_1 = 1$, and the level's column of $\\mathbf{F}$ is $\\mathbf{e}_1$: the trend (damped by $\\phi$), trigonometric, ARMA and regressor states load on their own columns only. So condition (i) holds with $\\mathbf{u} = \\mathbf{e}_1$.",
+     "by": [
+      "D5"
+     ],
+     "rule": "inspection of structure.py and fitter.py"
+    },
+    {
+     "id": "T2",
+     "statement": "For a design matrix $\\mathbf{X}$ whose first column is $\\mathbf{1}$,\n\n$$(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\boldsymbol{\\beta}} + c\\,\\mathbf{e}_1,$$\n\nso the initial states of the optimal and two-stage initialisations, the global regression's coefficients with the intercept on the level plus estimated deviations, move by $c\\mathbf{e}_1$.",
+     "by": [
+      "D5"
+     ],
+     "rule": "linearity of least squares"
+    },
+    {
+     "id": "T3",
+     "statement": "Backcasting (initialisations backcasting and complete) runs the filter with $\\mathbf{F}$ over the reversed data from the states of a forward pass, with turns and a diagonal sign flip $\\mathbf{S}$ of the trend between passes, $\\mathbf{S}\\mathbf{e}_1 = \\mathbf{e}_1$; by the filter argument of C3 each pass maps states moved by $c\\mathbf{e}_1$ to states moved by $c\\mathbf{e}_1$, so condition (ii) holds.",
+     "by": [
+      "T1",
+      "T2",
+      "C3"
+     ],
+     "rule": "induction"
+    },
+    {
+     "id": "T4",
+     "statement": "The loss is the negative log-likelihood of the errors, of a location family with a scale, plus the Jacobian term\n\n$$(\\lambda - 1)\\sum_{t=1}^{T} \\log y_t,$$\n\nwhich depends on the data $y_t$ and not on the transformed data, or one of the built-in losses of the errors; the selections of harmonics, ARMA orders and outliers use the errors or the global regression. So condition (iii) holds.",
+     "by": [
+      "D5",
+      "D1"
+     ],
+     "rule": "inspection of fitter.py and tbats_model.py"
+    },
+    {
+     "id": "T5",
+     "statement": "Since $\\tilde{z}_t = z_t + \\lambda$, for each $\\lambda$ C3 applies with $c = \\lambda$: the loss is the same function of the other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ included, and the joint minimiser is the same.",
+     "by": [
+      "T1",
+      "T3",
+      "T4",
+      "C3",
+      "D2"
+     ],
+     "rule": "substitution"
+    },
+    {
+     "id": "T6",
+     "statement": "At the minimiser the transformed fitted values and forecasts are $\\hat{z} + \\lambda$, and\n\n$$\\lambda\\big((\\hat{z} + \\lambda) - \\lambda\\big) + 1 = \\lambda\\hat{z} + 1,$$\n\nso for $0 < \\lambda < 1$ the two inverses agree, floor included; at $\\lambda = 0$ both are $\\exp(\\hat{z})$; at $\\lambda = 1$ the shifted inverse is $\\hat{z} + 1$ and the Box-Cox inverse $\\max(\\hat{z} + 1, 0)$, equal where $\\hat{z} \\ge -1$.",
+     "by": [
+      "T5",
+      "D1",
+      "D2"
+     ],
+     "rule": "substitution"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "profile": "formal",
+   "foundation": "linear algebra and least squares over the reals",
+   "assumptions": [],
+   "availability": {
+    "level": "public"
+   },
+   "artefacts": [
+    "A5"
+   ],
+   "description": "The counterexamples, as in A5.",
+   "steps": [
+    {
+     "id": "U1",
+     "statement": "For the regression $z_t = \\beta x_t + \\epsilon_t$ without an intercept, $w_t = x_t$ and no direction satisfies $w_t u = 1$ for every $t$ unless every $x_t$ is equal; least squares gives\n\n$$\\hat{\\beta}(\\mathbf{z} + c\\mathbf{1}) = \\hat{\\beta}(\\mathbf{z}) + c\\,\\frac{\\sum_t x_t}{\\sum_t x_t^2},$$\n\nso the errors move by\n\n$$c\\left(1 - x_t\\,\\frac{\\sum_s x_s}{\\sum_s x_s^2}\\right),$$\n\nwhich is not zero unless every $x_t$ is equal.",
+     "by": [
+      "D4"
+     ],
+     "rule": "computation"
+    },
+    {
+     "id": "U2",
+     "statement": "For the ARMA(1,1) $z_t = \\phi z_{t-1} + \\epsilon_t + \\theta\\epsilon_{t-1}$ without a constant, stationary with $|\\phi| < 1$, the transition matrix has no eigenvalue 1, so no direction $\\mathbf{u}$ has $\\mathbf{F}\\mathbf{u} = \\mathbf{u}$; with $z_0$ given and $\\epsilon_0 = 0$,\n\n$$e_1(\\mathbf{z} + c) - e_1(\\mathbf{z}) = c(1 - \\phi) \\neq 0,$$\n\nand in the form with free initial states the change of the errors tends to $\\frac{c(1 - \\phi)}{1 + \\theta}$, which no move of the initial states removes.",
+     "by": [
+      "D4"
+     ],
      "rule": "computation"
     }
    ]
@@ -3501,16 +3619,16 @@
      "D2"
     ],
     "cases": [
-     "D6"
+     "D7"
     ],
     "procedure": [
-     "D7",
      "D8",
-     "D4"
+     "D9",
+     "D5"
     ],
     "lens": [
-     "D10",
-     "D12"
+     "D11",
+     "D13"
     ]
    },
    "model": "TBATS fitted to each series with the Box-Cox and with the shifted Box-Cox transform",
@@ -3536,32 +3654,32 @@
      ],
      "columns": [
       {
-       "variable": "D10",
+       "variable": "D11",
        "statistic": "max"
       },
       {
-       "variable": "D12",
+       "variable": "D13",
        "conditions": {
         "measure": "fitted"
        },
        "statistic": "max"
       },
       {
-       "variable": "D12",
+       "variable": "D13",
        "conditions": {
         "measure": "errors"
        },
        "statistic": "max"
       },
       {
-       "variable": "D12",
+       "variable": "D13",
        "conditions": {
         "measure": "forecast"
        },
        "statistic": "max"
       }
      ],
-     "description": "The largest [[D10:absolute log-likelihood difference]] and the largest scaled difference of the fitted values, errors and point forecasts, by run and group.",
+     "description": "The largest [[D11:absolute log-likelihood difference]] and the largest scaled difference of the fitted values, errors and point forecasts, by run and group.",
      "rows": [
       {
        "id": "r1",
@@ -3822,7 +3940,7 @@
   {
    "id": "A2",
    "kind": "lab_record",
-   "uri": "https://github.com/openforecast-org/smooth/blob/f89788360420e21fde52ca426d92a65fb72d10f7/lab/lab.jsonl",
+   "uri": "https://github.com/openforecast-org/smooth/blob/f5e88ad825af59db3331402d30a3f1bf32a2de46/lab/lab.jsonl",
    "version": "sha256:b5244971fa9b7124415a3a2054a6b1e18170a1ac467d023e5981d3ae0dc0eb1d",
    "availability": {
     "level": "public"
@@ -3837,8 +3955,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/tree/7bac837c6857b2bc701e9bbbb046f4035e8f5f8d/claimset-code/tbats-boxcox-shift",
-   "version": "7bac837c6857b2bc701e9bbbb046f4035e8f5f8d",
+   "uri": "https://github.com/openforecast-org/smooth/tree/dac658ea4848f74cbfcc0991bec1efa5a1c084d8/claimset-code/tbats-boxcox-shift",
+   "version": "dac658ea4848f74cbfcc0991bec1efa5a1c084d8",
    "description": "The study's scripts: compare.py (first test), optimiser.py, reanalysis.py, adam.py, proof_check.py, figures.py and the independent checkers' scripts under check/, with smooth's Python package in the same repository."
   },
   {
@@ -3848,8 +3966,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/blob/f89788360420e21fde52ca426d92a65fb72d10f7/lab/runs/RN1/pairs.csv",
-   "version": "f89788360420e21fde52ca426d92a65fb72d10f7",
+   "uri": "https://github.com/openforecast-org/smooth/blob/f5e88ad825af59db3331402d30a3f1bf32a2de46/lab/runs/RN1/pairs.csv",
+   "version": "f5e88ad825af59db3331402d30a3f1bf32a2de46",
    "description": "One row per pair of the first test (2880 rows): the process, seed, lambda, initialisation and structure, the four scaled differences and their maximum, the three paired differences, whether the pair diverges, and the lambda of each fit."
   },
   {
@@ -3859,8 +3977,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/blob/7bac837c6857b2bc701e9bbbb046f4035e8f5f8d/claimset-code/tbats-boxcox-shift/proof.md",
-   "version": "7bac837c6857b2bc701e9bbbb046f4035e8f5f8d",
+   "uri": "https://github.com/openforecast-org/smooth/blob/dac658ea4848f74cbfcc0991bec1efa5a1c084d8/claimset-code/tbats-boxcox-shift/proof.md",
+   "version": "dac658ea4848f74cbfcc0991bec1efa5a1c084d8",
    "description": "The written proof of the shift equivariance of linear state-space models, its corollary for TBATS and the counterexamples."
   },
   {
@@ -3873,7 +3991,7 @@
    "availability": {
     "level": "public"
    },
-   "description": "One panel per measure, for each $\\lambda$: the [[D10:absolute log-likelihood difference]] and, measure by measure, the [[D12:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms over all pairs of the first test; violins and boxplots of the non-zero values on a log scale, the diamond the largest, the dashed line the tolerance $10^{-6}$. At $\\lambda = 0$ every pair is exactly 0. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs.",
+   "description": "One panel per measure, for each $\\lambda$: the [[D11:absolute log-likelihood difference]] and, measure by measure, the [[D13:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms over all pairs of the first test; violins and boxplots of the non-zero values on a log scale, the diamond the largest, the dashed line the tolerance $10^{-6}$. At $\\lambda = 0$ every pair is exactly 0. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs.",
    "shows": [
     "E1.T1.r1",
     "E1.T1.r2"
@@ -3889,7 +4007,7 @@
    "availability": {
     "level": "public"
    },
-   "description": "One panel per measure: the [[D10:absolute log-likelihood difference]] and, measure by measure, the [[D12:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms at identical parameters and after estimation, by initialisation; drawn by claimset-code/tbats-boxcox-shift/figures.py from the pairs of the optimiser test refitted measure by measure.",
+   "description": "One panel per measure: the [[D11:absolute log-likelihood difference]] and, measure by measure, the [[D13:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms at identical parameters and after estimation, by initialisation; drawn by claimset-code/tbats-boxcox-shift/figures.py from the pairs of the optimiser test refitted measure by measure.",
    "shows": [
     "E15.T1.r3",
     "E15.T1.r4",
@@ -3907,7 +4025,7 @@
    "availability": {
     "level": "public"
    },
-   "description": "ADAM and ALM fitted to the two transforms, $\\lambda > 0$, by model and initialisation: top, the [[D10:absolute log-likelihood difference]]; bottom, the [[D12:maximum scaled difference (three measures)]]; models left of the dotted line have a backcast state or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs.",
+   "description": "ADAM and ALM fitted to the two transforms, $\\lambda > 0$, by model and initialisation: top, the [[D11:absolute log-likelihood difference]]; bottom, the [[D13:maximum scaled difference (three measures)]]; models left of the dotted line have a backcast state or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs.",
    "shows": [
     "E11.T1"
    ]

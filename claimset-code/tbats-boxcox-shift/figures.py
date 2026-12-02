@@ -87,32 +87,21 @@ def figure_pairs(study, out):
 
 
 def figure_optimiser(study, out):
-    """RN2: violins and boxplots of the non-zero maximum relative differences at identical parameters and
-    after estimation, by initialisation; below, the share of pairs identical to the last bit."""
-    rows = [r for r in csv.DictReader(open(study / "lab/runs/RN2/pairs.csv")) if not r["failed"]]
+    """RN6 (RN2's pairs refitted measure by measure), one panel per measure: the differences at identical
+    parameters and after estimation, by initialisation; the diamond is the largest."""
+    rows = [r for r in csv.DictReader(open(study / "lab/runs/RN6/pairs-rn2.csv")) if not r["failed"]]
     fits = ("identical parameters", "after estimation")
-    fig, (ax, bottom) = plt.subplots(2, 1, figsize=(7.2, 4.4), dpi=200, sharex=True,
-                                     gridspec_kw={"height_ratios": [4, 1.2]})
-    for k, (initial, (colour, _)) in enumerate(SERIES.items()):
-        groups = [np.array([float(r[f]) for r in rows if r["initial"] == initial]) for f in fits]
-        positions = [i + (k - 0.5) * 0.4 for i in range(len(fits))]
-        violins(ax, groups, positions, colour)
-        bottom.bar(positions, [np.mean(g == 0) for g in groups], width=0.34, color=colour, alpha=0.8)
-        ax.scatter([], [], color=colour, s=30, label=LABELS[initial])
-    ax.axhline(-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
-    ax.text(len(fits) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
-    ax.set_ylim(-16, -4)
-    ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
-    ax.set_ylabel("largest scaled difference\nbetween the two fits")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
-    bottom.set_ylim(0, 1)
-    bottom.set_yticks([0, 0.5, 1], ["0", "50%", "100%"])
-    bottom.set_ylabel("identical\nto the last bit")
-    bottom.set_xticks(range(len(fits)), ["at identical parameters", "after estimation"])
-    bottom.set_xlim(-0.6, len(fits) - 0.4)
-    for a in (ax, bottom):
-        style(a)
-    fig.tight_layout()
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.2), dpi=200, sharex=True)
+    for ax, (m, (_, label, title)) in zip(axes.ravel(), MEASURES.items()):
+        for k, (initial, (colour, _)) in enumerate(SERIES.items()):
+            groups = [np.abs(np.array([float(r[f"{f}: {m}"]) for r in rows if r["initial"] == initial]))
+                      for f in fits]
+            panel(ax, groups, [i + (k - 0.5) * 0.4 for i in range(len(fits))], colour, label, title)
+    for ax in axes[1]:
+        ax.set_xticks(range(len(fits)), ["at identical\nparameters", "after\nestimation"], fontsize=7)
+    handles = [plt.scatter([], [], color=c, s=30) for c, _ in SERIES.values()]
+    fig.legend(handles, [LABELS[k] for k in SERIES], frameon=False, loc="upper center", ncol=2, fontsize=8)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(out / "fig2-optimiser.png")
 
 

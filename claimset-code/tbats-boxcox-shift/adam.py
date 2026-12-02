@@ -78,14 +78,25 @@ def pair(task):
             "differs": bool(loglik > TOLERANCE or scaled > TOLERANCE)}
 
 
+STATE_MODELS = ("ETS(A,N,N)", "ETS(A,Ad,A)", "ARIMA(0,1,1)")
+
+
+def group(r):
+    """H11: the direction is a backcast state or a least-squares intercept; H12: the optimiser estimates
+    it (optimised initial states, or the constant of ARMA); H13: no direction (lambda > 0 only)."""
+    if not r["direction"]:
+        return "H13" if r["lambda"] != "0.0" else None
+    if r["model"] == "regression with an intercept" or (r["model"] in STATE_MODELS and r["initial"] == "backcasting"):
+        return "H11"
+    return "H12"
+
+
 def results(rows):
     out = []
-    groups = {"with the direction u": True, "without the direction u": False}
-    for (label, direction), initial in itertools.product(groups.items(), cp.INITIALS):
-        chosen = [r for r in rows if r["direction"] == direction and r["initial"] == initial
-                  and (direction or r["lambda"] != "0.0")]
+    for hypothesis in ("H11", "H12", "H13"):
+        chosen = [r for r in rows if group(r) == hypothesis]
         ok = [r for r in chosen if not r["failed"]]
-        cond = {"models": label, "initial": initial}
+        cond = {"hypothesis": hypothesis}
         out += [{"variable": "maximum absolute log-likelihood difference", "value": max(r["loglik"] for r in ok),
                  "conditions": cond},
                 {"variable": "maximum scaled difference", "value": max(r["scaled"] for r in ok),

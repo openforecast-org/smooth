@@ -305,3 +305,57 @@ RN1.303,RN1,maximum relative difference,"{""comparison"": ""SBC vs BC"", ""initi
 RN1.304,RN1,maximum relative difference,"{""comparison"": ""SBC vs BC"", ""initial"": ""all"", ""lambda"": ""estimated"", ""measure"": ""all"", ""scenario"": ""ARMA(2,1)"", ""structure"": ""all""}",2.665677265919786e-10
 RN1.305,RN1,pairs with a different model,"{""comparison"": ""SBC vs BC"", ""initial"": ""all"", ""lambda"": ""estimated"", ""measure"": ""all"", ""scenario"": ""ARMA(2,1)"", ""structure"": ""all""}",0
 RN1.306,RN1,maximum absolute difference in lambda,"{""comparison"": ""SBC vs BC"", ""initial"": ""all"", ""lambda"": ""estimated"", ""measure"": ""all"", ""scenario"": ""ARMA(2,1)"", ""structure"": ""all""}",0.0
+AC3.RN1.1,AC3.RN1,pairs,"{""lambda_kind"": ""fixed""}",2520.0
+AC3.RN1.2,AC3.RN1,pairs failed,"{""lambda_kind"": ""fixed""}",0.0
+AC3.RN1.3,AC3.RN1,max relative difference,"{""lambda_kind"": ""fixed"", ""measure"": ""loglik""}",4.9145040394607435e-11
+AC3.RN1.4,AC3.RN1,max relative difference,"{""lambda_kind"": ""fixed"", ""measure"": ""fitted""}",1.0388427193100613e-08
+AC3.RN1.5,AC3.RN1,max relative difference,"{""lambda_kind"": ""fixed"", ""measure"": ""errors""}",1.0377661449144006e-08
+AC3.RN1.6,AC3.RN1,max relative difference,"{""lambda_kind"": ""fixed"", ""measure"": ""forecast""}",1.3348563821768043e-08
+AC3.RN1.7,AC3.RN1,max relative difference,"{""lambda_kind"": ""fixed"", ""measure"": ""all""}",1.3348563821768043e-08
+AC3.RN1.8,AC3.RN1,pairs with different model,"{""lambda_kind"": ""fixed""}",0.0
+AC3.RN1.9,AC3.RN1,max abs lambda diff,"{""lambda_kind"": ""fixed""}",0.0
+AC3.RN1.10,AC3.RN1,max relative difference all by initial,"{""initial"": ""backcasting"", ""lambda_kind"": ""fixed"", ""n"": 1260}",1.3734596316215537e-10
+AC3.RN1.11,AC3.RN1,max relative difference all by initial,"{""initial"": ""optimal"", ""lambda_kind"": ""fixed"", ""n"": 1260}",1.3348563821768043e-08
+AC3.RN1.12,AC3.RN1,divergent pairs recomputed,"{""lambda_kind"": ""fixed""}",0.0
+AC3.RN1.13,AC3.RN1,divergent flag in csv,"{""lambda_kind"": ""fixed""}",0.0
+AC3.RN1.14,AC3.RN1,share divergent,"{""lambda_kind"": ""fixed"", ""lower"": 0.0, ""n"": 90, ""upper"": 0.04988149268185628}",0.0
+AC3.RN1.15,AC3.RN1,mean paired difference,"{""lambda_kind"": ""fixed"", ""lower"": -8.645876029184823e-12, ""measure"": ""d loglik"", ""n"": 90, ""upper"": 1.922373701490156e-11}",5.288930492858369e-12
+AC3.RN1.16,AC3.RN1,TOST p,"{""lambda_kind"": ""fixed"", ""measure"": ""d loglik""}",0.0
+AC3.RN1.17,AC3.RN1,mean paired difference,"{""lambda_kind"": ""fixed"", ""lower"": -1.601879152250676e-13, ""measure"": ""d sigma"", ""n"": 90, ""upper"": 7.205779473386062e-14}",-4.406506024560349e-14
+AC3.RN1.18,AC3.RN1,TOST p,"{""lambda_kind"": ""fixed"", ""measure"": ""d sigma""}",0.0
+AC3.RN1.19,AC3.RN1,mean paired difference,"{""lambda_kind"": ""fixed"", ""lower"": -1.6679418159074203e-11, ""measure"": ""d forecast 1"", ""n"": 90, ""upper"": 5.6789258732816716e-12}",-5.500246142896266e-12
+AC3.RN1.20,AC3.RN1,TOST p,"{""lambda_kind"": ""fixed"", ""measure"": ""d forecast 1""}",0.0
+AC3.RN1.21,AC3.RN1,rule identity (C1/C2) supported,"{""lambda_kind"": ""fixed""}",1.0
+AC3.RN1.22,AC3.RN1,rule equivalence (C3/C4) supported,"{""lambda_kind"": ""fixed""}",1.0
+AC3.RN1.23,AC3.RN1,pairs,"{""lambda_kind"": ""estimated""}",360.0
+AC3.RN1.24,AC3.RN1,pairs failed,"{""lambda_kind"": ""estimated""}",0.0
+AC3.RN1.25,AC3.RN1,max relative difference,"{""lambda_kind"": ""estimated"", ""measure"": ""loglik""}",6.217998371825173e-13
+AC3.RN1.26,AC3.RN1,max relative difference,"{""lambda_kind"": ""estimated"", ""measure"": ""fitted""}",3.6581181155812957e-10
+AC3.RN1.27,AC3.RN1,max relative difference,"{""lambda_kind"": ""estimated"", ""measure"": ""errors""}",1.512957552050849e-10
+AC3.RN1.28,AC3.RN1,max relative difference,"{""lambda_kind"": ""estimated"", ""measure"": ""forecast""}",2.665677265919786e-10
+AC3.RN1.29,AC3.RN1,max relative difference,"{""lambda_kind"": ""estimated"", ""measure"": ""all""}",3.6581181155812957e-10
+AC3.RN1.30,AC3.RN1,pairs with different model,"{""lambda_kind"": ""estimated""}",0.0
+AC3.RN1.31,AC3.RN1,max abs lambda diff,"{""lambda_kind"": ""estimated""}",0.0
+AC3.RN1.32,AC3.RN1,max relative difference all by initial,"{""initial"": ""backcasting"", ""lambda_kind"": ""estimated"", ""n"": 180}",8.44681033095756e-11
+AC3.RN1.33,AC3.RN1,max relative difference all by initial,"{""initial"": ""optimal"", ""lambda_kind"": ""estimated"", ""n"": 180}",3.6581181155812957e-10
+AC3.RN1.34,AC3.RN1,divergent pairs recomputed,"{""lambda_kind"": ""estimated""}",0.0
+AC3.RN1.35,AC3.RN1,divergent flag in csv,"{""lambda_kind"": ""estimated""}",0.0
+AC3.RN1.36,AC3.RN1,share divergent,"{""lambda_kind"": ""estimated"", ""lower"": 0.0, ""n"": 90, ""upper"": 0.04988149268185628}",0.0
+AC3.RN1.37,AC3.RN1,mean paired difference,"{""lambda_kind"": ""estimated"", ""lower"": -1.3503573821720354e-12, ""measure"": ""d loglik"", ""n"": 90, ""upper"": 2.4480669597285277e-12}",5.488547887782462e-13
+AC3.RN1.38,AC3.RN1,TOST p,"{""lambda_kind"": ""estimated"", ""measure"": ""d loglik""}",0.0
+AC3.RN1.39,AC3.RN1,mean paired difference,"{""lambda_kind"": ""estimated"", ""lower"": -1.9902854548790504e-14, ""measure"": ""d sigma"", ""n"": 90, ""upper"": 1.1692755281671556e-14}",-4.105049633559473e-15
+AC3.RN1.40,AC3.RN1,TOST p,"{""lambda_kind"": ""estimated"", ""measure"": ""d sigma""}",0.0
+AC3.RN1.41,AC3.RN1,mean paired difference,"{""lambda_kind"": ""estimated"", ""lower"": -5.285933308549747e-13, ""measure"": ""d forecast 1"", ""n"": 90, ""upper"": 4.625735594640899e-13}",-3.300988569544244e-14
+AC3.RN1.42,AC3.RN1,TOST p,"{""lambda_kind"": ""estimated"", ""measure"": ""d forecast 1""}",0.0
+AC3.RN1.43,AC3.RN1,rule identity (C1/C2) supported,"{""lambda_kind"": ""estimated""}",1.0
+AC3.RN1.44,AC3.RN1,rule equivalence (C3/C4) supported,"{""lambda_kind"": ""estimated""}",1.0
+AC3.RN2.1,AC3.RN2,pairs refitted,{},48
+AC3.RN2.2,AC3.RN2,"maximum relative difference, refit","{""lambda"": ""all""}",1.2087863124123122e-10
+AC3.RN2.3,AC3.RN2,"maximum relative difference, pairs.csv same pairs",{},5.3200092427990515e-11
+AC3.RN2.4,AC3.RN2,"largest absolute gap, refit vs pairs.csv (all, d loglik, d sigma, d forecast 1)",{},1.8565060599939898e-10
+AC3.RN2.5,AC3.RN2,"pairs with a different model, refit",{},0
+AC3.RN2.6,AC3.RN2,"largest lambda difference, refit",{},0.0
+AC3.RN2.7,AC3.RN2,"pairs with relative difference above 1e-6, refit",{},0
+AC3.RN2.8,AC3.RN2,"pairs with relative difference above 1e-6, pairs.csv",{},0
+AC3.RN2.9,AC3.RN2,lambda fixed pairs,{},24
+AC3.RN2.10,AC3.RN2,lambda estimated pairs,{},24

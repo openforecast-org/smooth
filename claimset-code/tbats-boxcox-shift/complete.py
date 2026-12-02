@@ -58,22 +58,23 @@ DEFINITIONS = [
      "\\log y_t, & \\lambda = 0, \\end{cases} \\qquad "
      "y_t = \\begin{cases} \\max(\\lambda z_t + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda \\le 1, \\\\ "
      "\\exp(z_t), & \\lambda = 0, \\end{cases}$$\n\n"
-     "the second being the inverse applied to fitted values, forecasts and their bounds. The Jacobian "
-     "$\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
+     "the second being the inverse applied to fitted values, forecasts and their bounds. The floor at "
+     "zero is smooth's rule where the inverse is undefined, not part of [[B1:Box and Cox (1964)]]. The "
+     "Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
     {"id": "D9", "term": "shifted Box-Cox transform", "short": "SBC", "kind": "method",
-     "definition": "The [[D8:Box-Cox transform]] moved by the constant $\\lambda$, so that it is the "
-     "identity at $\\lambda = 1$ and the logarithm at $\\lambda = 0$:\n\n"
-     "$$z_t = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, & 0 < \\lambda < 1, \\\\ "
-     "y_t, & \\lambda = 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad "
-     "y_t = \\begin{cases} \\max(\\lambda (z_t - \\lambda) + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda < 1, \\\\ "
-     "z_t, & \\lambda = 1, \\\\ \\exp(z_t), & \\lambda = 0. \\end{cases}$$\n\n"
-     "It is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that of the Box-Cox transform, "
-     "$y_t^{\\lambda - 1}$. In the study it replaces the two functions `box_cox` and `box_cox_inverse` "
-     "of smooth's TBATS (claimset-code/tbats-boxcox-shift/compare.py), with nothing else changed."},
+     "definition": "The [[D8:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n"
+     "$$\\tilde{z}_t = z_t + \\lambda = \\begin{cases} \\frac{y_t^{\\lambda} - 1}{\\lambda} + \\lambda, "
+     "& 0 < \\lambda \\le 1, \\\\ \\log y_t, & \\lambda = 0, \\end{cases} \\qquad "
+     "y_t = \\begin{cases} \\max(\\lambda (\\tilde{z}_t - \\lambda) + 1, 0)^{\\frac{1}{\\lambda}}, "
+     "& 0 < \\lambda < 1, \\\\ \\tilde{z}_t, & \\lambda = 1, \\\\ \\exp(\\tilde{z}_t), & \\lambda = 0, "
+     "\\end{cases}$$\n\n"
+     "so that it is the identity at $\\lambda = 1$, where $\\frac{y_t - 1}{1} + 1 = y_t$, and the "
+     "logarithm at $\\lambda = 0$; it is continuous in $\\lambda$ on $[0, 1]$, and its Jacobian is that "
+     "of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."},
     {"id": "D10", "term": "TBATS", "kind": "method", "source": "B2",
      "definition": "smooth's Python TBATS (version 1.3.0 at the code commit of the run), built on the "
      "[[D18:ADAM framework]]: ETS level and trend, trigonometric seasonality "
-     "and ARMA errors fitted to the transformed data by likelihood with NLopt. Its initial states are "
+     "and ARMA errors fitted to the transformed data by likelihood. Its initial states are "
      "the coefficients of a global regression with an intercept on the transformed data plus estimated "
      "deviations (`initial=\"optimal\"`), or are found by backcasting (`initial=\"backcasting\"`, the "
      "default)."},
@@ -129,7 +130,7 @@ DEFINITIONS = [
      "$(-\\delta, \\delta)$. Here it is applied to the 90 per-series means of each of the "
      "[[D14:paired differences]], at $\\alpha = 0.01$ (98% intervals), with margins 0.01 for $d_{\\ell}$, "
      "0.001 for $d_{\\sigma}$ and 0.01 for $d_f$; equivalence on all three is required, as an "
-     "[[D20:intersection-union test]], with no multiplicity correction."},
+     "[[D20:intersection-union test]]."},
     {"id": "D17", "term": "Clopper-Pearson bounds", "kind": "method", "source": "B7",
      "definition": "Exact confidence bounds for a binomial share; here the one-sided 99% lower and "
      "upper bounds (the 98% interval) of a share among the 90 series."},
@@ -168,13 +169,9 @@ def table_identity():
         rows.append({"id": f"r{i}", "label": [lam], "values": [sig(float(v)) if isinstance(v, float) else v
                                                                 for v in values]})
     return {"id": "T1", "artefact": "A1", "conditions": dict(ALL), "row_labels": ["lambda"],
-            "description": "The identity check of the [[D12:paired transform comparison]] of the "
-            "[[D9:shifted Box-Cox transform]] against the [[D8:Box-Cox transform]] on the 90 "
-            "[[D11:simulated positive series]], over all initialisations, structures and processes: for "
-            "$\\lambda$ fixed (2520 pairs) and estimated (360 pairs), the pairs compared, the pairs where "
-            "only one or both transforms failed, the [[D13:maximum relative difference]] of each measure "
-            "and of all four, the pairs whose selected model differs and the largest difference in the "
-            "estimated $\\lambda$.",
+            "description": "The identity check of the [[D9:shifted Box-Cox transform]] against the "
+            "[[D8:Box-Cox transform]], for $\\lambda$ fixed and estimated, over all initialisations, "
+            "structures and processes.",
             "columns": columns, "rows": rows}
 
 
@@ -203,8 +200,8 @@ def table_initial():
     cond = {k: v for k, v in ALL.items() if k != "initial"}
     return {"id": "T3", "artefact": "A1", "conditions": cond, "row_labels": ["initial"],
             "description": "The [[D13:maximum relative difference]] over all four measures by "
-            "initialisation of [[D10:TBATS]], for $\\lambda$ fixed (1260 pairs each) and estimated "
-            "(180 pairs each), over all structures and processes.",
+            "initialisation of [[D10:TBATS]], for $\\lambda$ fixed and estimated, over all structures and "
+            "processes.",
             "columns": columns, "rows": rows}
 
 
@@ -234,10 +231,7 @@ def evidence(lab_runs, execution):
         "description": "Each of the 90 [[D11:simulated positive series]] was fitted with smooth's "
         "[[D10:TBATS]] twice in every setting of the [[D12:paired transform comparison]], once with the "
         "[[D8:Box-Cox transform]] and once with the [[D9:shifted Box-Cox transform]] (5760 fits, one "
-        "run, 4 worker processes). Every pair gives its [[D13:maximum relative difference]] and "
-        "[[D14:paired differences]]; the per-series means of the paired differences are tested by the "
-        "[[D16:two one-sided tests]], and the [[D15:share of divergent series]] is bounded by the "
-        "[[D17:Clopper-Pearson bounds]]. The per-pair values are in A4.",
+        "run). The per-pair values are in A4.",
         "setup": {"studied": ["D8", "D9"], "cases": ["D11"], "procedure": ["D12", "D10"],
                   "lens": ["D13", "D14", "D15", "D16", "D17"]},
         "model": "TBATS fitted to each simulated series with the Box-Cox and with the shifted Box-Cox "
@@ -283,7 +277,7 @@ CLAIMS = {
            "summary": "With the Box-Cox parameter fixed at any of seven values, shifting the transform by "
                       "that parameter leaves TBATS's likelihood, fitted values, errors and forecasts "
                       "unchanged up to rounding.",
-           "results": ["E1.T1.r1"], "assumptions": ["C6", "C9"],
+           "results": ["E1.T1.r1"], "assumptions": ["C6"],
            "strength": "moderate",
            "rationale": "The planned test was met with the largest difference two orders of magnitude "
                         "below its tolerance, in one run on simulated positive series of smooth's Python "
@@ -292,7 +286,7 @@ CLAIMS = {
            "name": "Identical fits with lambda estimated",
            "summary": "When TBATS estimates the Box-Cox parameter, the shifted transform gives the same "
                       "likelihood, fitted values, errors and forecasts as the original, up to rounding.",
-           "results": ["E1.T1.r2"], "assumptions": ["C6", "C9"],
+           "results": ["E1.T1.r2"], "assumptions": ["C6"],
            "strength": "moderate",
            "rationale": "The planned test was met with the largest difference four orders of magnitude "
                         "below its tolerance and identical estimates of lambda, in one run on simulated "
@@ -302,7 +296,7 @@ CLAIMS = {
            "summary": "With the Box-Cox parameter fixed, the log-likelihood, sigma and one-step forecast "
                       "of the two transforms are statistically equivalent, and no series diverges.",
            "results": ["E1.T2.r1"],
-           "assumptions": ["C6", "C7", "C8", "C9"], "strength": "moderate",
+           "assumptions": ["C6", "C7", "C8"], "strength": "moderate",
            "rationale": "All three equivalence tests and the bound on divergent series met the planned "
                         "rule, the bound only just, with 90 simulated series (L5, L2)."},
     "C4": {"statement": statement_equivalence("estimated"), "role": "secondary",
@@ -311,7 +305,7 @@ CLAIMS = {
                       "forecast of the two transforms are statistically equivalent, and no series "
                       "diverges.",
            "results": ["E1.T2.r2"],
-           "assumptions": ["C6", "C7", "C8", "C9"], "strength": "moderate",
+           "assumptions": ["C6", "C7", "C8"], "strength": "moderate",
            "rationale": "All three equivalence tests and the bound on divergent series met the planned "
                         "rule, the bound only just, with 90 simulated series (L5, L2)."},
 }
@@ -350,9 +344,6 @@ ASSUMPTIONS = [
     ("C8", "statistical",
      "The per-series means of the [[D14:paired differences]] are close enough to normally distributed "
      "for the one-sample t-tests of the [[D16:two one-sided tests]]."),
-    ("C9", "data",
-     "Positive series from multiplicative ETS and ARMA processes with a mean near 100 represent the series "
-     "to which [[D10:TBATS]] applies the [[D8:Box-Cox transform]]."),
 ]
 
 LIMITATIONS = [

@@ -61,7 +61,7 @@ DEFINITIONS = [
      "y_t = \\begin{cases} \\max(\\lambda z_t + 1, 0)^{\\frac{1}{\\lambda}}, & 0 < \\lambda \\le 1, \\\\ "
      "\\exp(z_t), & \\lambda = 0, \\end{cases}$$\n\n"
      "the second being the inverse applied to fitted values, forecasts and their bounds. The floor at "
-     "zero is smooth's rule where the inverse is undefined, not part of the transform of Box and Cox. "
+     "zero is smooth's rule where the inverse is undefined. "
      "The Jacobian $\\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$ enters the likelihood."},
     {"id": "D9", "term": "shifted Box-Cox transform", "short": "SBC", "kind": "method",
      "definition": "The [[D8:Box-Cox transform]] $z_t$ moved by the constant $\\lambda$,\n\n"
@@ -75,7 +75,7 @@ DEFINITIONS = [
      "of the Box-Cox transform. Its inverse at $\\lambda = 1$ has no floor at zero."},
     {"id": "D22", "term": "ADAM framework", "kind": "theory", "source": "B4",
      "definition": "The single-source-of-error state-space framework of smooth, in which TBATS and ADAM are "
-     "implemented and from which `sim_es()` and `sim_ssarima()` simulate ETS and ARIMA data."},
+     "implemented."},
     {"id": "D10", "term": "TBATS", "kind": "method", "source": "B2",
      "definition": "smooth's Python TBATS (version 1.3.0 at the code commit of the runs), built on the "
      "[[D22:ADAM framework]]: ETS level and trend, trigonometric seasonality and ARMA errors fitted to "
@@ -117,9 +117,7 @@ DEFINITIONS = [
      "$\\sigma_y = \\sqrt{\\frac{1}{T} \\sum_t (y_t - \\hat{y}_{B,t})^2}$ and $\\mathrm{sd}(e_B)$ the "
      "standard deviation of the errors of $B$ (divisor $T$); then the maximum over the pairs of a group. "
      "A pair where only one fit fails, or where values are missing in only one fit, is counted apart, "
-     "among the units where only one transform failed. The log-likelihood term is divided by "
-     "$|\\ell_B|$, which carries no meaning as a scale; the [[D17:absolute log-likelihood difference]] "
-     "is the measure of the later tests."},
+     "among the units where only one transform failed."},
     {"id": "D17", "term": "absolute log-likelihood difference", "short": "abs log-lik diff", "kind": "variable",
      "definition": "For a pair, $|\\ell_S - \\ell_B|$, the absolute difference of the log-likelihoods of "
      "the fit with the [[D9:shifted Box-Cox transform]] ($S$) and with the [[D8:Box-Cox transform]] "
@@ -439,9 +437,8 @@ LIMITATIONS = [
      "when no series diverges, so a single divergent series would have left the equivalence rule unmet.",
      ["C3", "C4"], "reduces_precision", "none"),
     ("L6", "measurement", "The planned measure of the first test and of the test at identical parameters divides "
-     "the log-likelihood difference by $|\\ell_B|$, which carries no meaning as a scale; an exploratory "
-     "reanalysis gives the absolute differences, at most $5.6 \\times 10^{-8}$, and shows the maxima come from "
-     "the fitted values and forecasts.", ["C1", "C2", "C8", "C10"], "could_bias_magnitude", "addressed", "E15"),
+     "the log-likelihood difference by $|\\ell_B|$, which carries no meaning as a scale; the exploratory "
+     "reanalysis of C20 gives the absolute differences.", ["C1", "C2", "C8", "C10"], "could_bias_magnitude", "addressed", "E15"),
     ("L7", "model_specification", "The regressions are greybox's ALM, which has no initialisation, with one "
      "standard normal regressor; ADAM's own regression always includes an intercept "
      "(openforecast-org/smooth#448).", ["C11", "C13"], "reduces_transferability", "none"),
@@ -462,7 +459,7 @@ LIMITATIONS = [
 ]
 REANALYSIS = {
     "id": "C20", "type": "descriptive", "role": "secondary", "planning": "exploratory", "novelty": "not_applicable",
-    "statement": "With the log-likelihood difference taken absolute and each measure kept apart, every difference "
+    "statement": "With each measure kept apart, every difference "
                  "between the [[D10:TBATS]] fits with the [[D9:shifted Box-Cox transform]] and with the "
                  "[[D8:Box-Cox transform]] on the [[D11:simulated positive series]] of the first test and of the "
                  "test of the optimiser, the [[D17:absolute log-likelihood difference]] included, stays below "
@@ -503,23 +500,23 @@ SUMMARY = (
 
 def figures():
     """The figures, packaged with the claimset: (artefact, file, description, rows shown)."""
-    scaled = ("$\\max |a_S - a_B| / s$, with $a$ the fitted values, errors or point forecasts and $s$ their scale "
-              "($\\sigma_y$, or $\\mathrm{sd}(e_B)$ for the errors), and $|\\ell_S - \\ell_B|$ for the log-likelihood")
+    measures = ("the [[D17:absolute log-likelihood difference]] and, measure by measure, the "
+                "[[D18:maximum scaled difference (three measures)]]")
     return [
-        ("A6", "fig1-pairs.png", "One panel per measure, for each $\\lambda$: the differences between the TBATS "
-         f"fits with the two transforms over all pairs of the first test, {scaled}; violins and boxplots of the "
-         "non-zero values on a log scale, the diamond the largest, the dashed line the tolerance $10^{-6}$. At "
-         "$\\lambda = 0$ every pair is exactly 0. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the "
-         "run's pairs.", ["E1.T1.r1", "E1.T1.r2"]),
-        ("A7", "fig2-optimiser.png", "One panel per measure: the differences between the TBATS fits with the two "
-         f"transforms at identical parameters and after estimation, by initialisation, {scaled}; drawn by "
+        ("A6", "fig1-pairs.png", f"One panel per measure, for each $\\lambda$: {measures} between the TBATS fits "
+         "with the two transforms over all pairs of the first test; violins and boxplots of the non-zero values on "
+         "a log scale, the diamond the largest, the dashed line the tolerance $10^{-6}$. At $\\lambda = 0$ every "
+         "pair is exactly 0. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs.",
+         ["E1.T1.r1", "E1.T1.r2"]),
+        ("A7", "fig2-optimiser.png", f"One panel per measure: {measures} between the TBATS fits with the two "
+         "transforms at identical parameters and after estimation, by initialisation; drawn by "
          "claimset-code/tbats-boxcox-shift/figures.py from the pairs of the optimiser test refitted measure by "
          "measure.", ["E15.T1.r3", "E15.T1.r4", "E15.T1.r5", "E15.T1.r6"]),
         ("A8", "fig3-adam.png", "ADAM and ALM fitted to the two transforms, $\\lambda > 0$, by model and "
-         "initialisation: top, $|\\ell_S - \\ell_B|$; bottom, $\\max |a_S - a_B| / s$ over the fitted values, "
-         "errors and point forecasts, each with its scale; models left of the dotted line have a "
-         "backcast state or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/"
-         "figures.py from the run's pairs.", ["E11.T1"]),
+         "initialisation: top, the [[D17:absolute log-likelihood difference]]; bottom, the "
+         "[[D18:maximum scaled difference (three measures)]]; models left of the dotted line have a backcast state "
+         "or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the "
+         "run's pairs.", ["E11.T1"]),
     ]
 
 
@@ -590,12 +587,35 @@ def complete(d, out_dir):
              "assumptions": ["C14", "C15", "C16"], "availability": {"level": "public"}, "artefacts": ["A5"],
              "description": "The proof of claimset-code/tbats-boxcox-shift/proof.md (A5), step by step.",
              "steps": [{"id": i, "statement": s, "by": by, "rule": rule} for i, s, by, rule in PROOF_STEPS]}
+    big |= {t["id"] for t in cas2["tables"] if [r["values"] for r in t.get("rows", [])] ==
+            [r["values"] for r in next(x for x in cas["tables"] if x["id"] == "T1").get("rows", [])]}
+    cas2["tables"] = [t for t in cas2["tables"] if t["id"] not in big]
+    for t in cas2["tables"]:
+        keep = [i for i, col in enumerate(t["columns"]) if not any(w in json.dumps(col) for w in
+                ("information criteria of the candidates", "maximum relative difference of the forecasts, selection"))]
+        if len(keep) < len(t["columns"]) and any("cases compared" in json.dumps(col) for col in t["columns"]):
+            t["columns"] = [t["columns"][i] for i in keep]
+            t["rows"] = [{**r, "values": [r["values"][i] for i in keep]} for r in t["rows"]]
+    cas["description"] = ("Lab runs RN3 and AC4.RN1 under plan PL2: the computer-algebra check of each step of "
+                          "the proof of E14 (claimset-code/tbats-boxcox-shift/proof_check.py), symbolically for "
+                          "generic $\\mathbf{w}$, $\\mathbf{F}$, $\\mathbf{g}$ with $\\mathbf{w}'\\mathbf{u} = 1$ "
+                          "and $\\mathbf{F}\\mathbf{u} = \\mathbf{u}$ in the basis $\\mathbf{u} = \\mathbf{e}_1$ and "
+                          "numerically for random systems, and the independent agent's re-derivation (AC4.RN1).")
+    cas2["description"] = ("Lab runs RN9 and AC6.RN2, AC6.RN4, AC6.RN6 under plan PL6: the computer-algebra check "
+                           "of the proof of E14 run again, and the independent agent's checks of the corollary: the "
+                           "loss at identical parameters across initialisations and losses, the outputs at "
+                           "identical parameters, and full estimations.")
+    for e in (opt, adam):
+        e["description"] = (e["description"].replace("python/.venv/bin/python claimset-code/tbats-boxcox-shift/", "")
+                            .replace(", 4 worker processes", "").replace(" Maxima by model are reported as description.", ""))
     dropped = {k for k, v in p2.items() if v.split(".")[-1] in big}
     p2 = {k: v for k, v in p2.items() if k not in dropped}
     pointers.update({**p1, **p2, **p3, **p4})
     d["evidence"] = [e1, cas, cas2, opt, adam, proof, rn6_evidence()]
     d["references"] = [{"id": b, "target": doi, "id_type": "doi"} for b, doi in REFERENCES]
     record = {x["id"]: x for x in d["definitions"] if x["id"] in RECORD_TERMS}
+    record["D16"]["definition"] = record["D16"]["definition"].replace(
+        "; its differences from the BC fit are measured as the maximum relative difference", "")
     d["definitions"] = sorted(DEFINITIONS + [{**record[i], "definition": typeset(record[i]["definition"])}
                                              for i in RECORD_TERMS], key=lambda x: ORDER.index(x["id"]))
     claims = []
@@ -613,7 +633,7 @@ def complete(d, out_dir):
             q["variable"] = {"mean paired difference": "D14", "share of divergent series": "D15",
                              "maximum relative difference": "D13"}.get(q["variable"], q["variable"])
         c["relations"] = [{"type": t, "target": target, "id_type": "local"} for t, target in relations]
-        if c["id"] in ("C1", "C2", "C5"):
+        if c["id"] == "C5":
             c["relations"].append({"type": "addresses", "reference": "B1", "note": "The Box-Cox family is "
                                    "defined up to a constant for each lambda; this claim shows what a constant "
                                    "does to a fitted state-space model."})
@@ -633,6 +653,10 @@ def complete(d, out_dir):
             c["assessments"] = [{"by": "author", "strength": strength, "rationale": rationale}]
         if c["id"] == "C6":
             c["depends_on"] = ["C5"]
+        if c["id"] == "C6":
+            for sup in c["support"]:
+                if sup.get("evidence") == "E6":
+                    sup["results"] = sorted(set(sup.get("results", [])) | {"E6.R1"})
         c["limitations"] = [lim[0] for lim in LIMITATIONS if c["id"] in lim[3]]
         claims.append(c)
     claims.append(REANALYSIS)
@@ -672,6 +696,14 @@ def complete(d, out_dir):
     d["paper"].update({
         "licence": "CC-BY-4.0", "contributions": ["C5", "C6", "C1", "C2"], "autonomy": "human_supervised",
         "summary": SUMMARY,
+        "title": "Does a shifted Box-Cox transform give the same state space model fits as the original? "
+                 "A proof and a simulation study",
+        "highlights": ["C5", "C6", "C1", "C2", "D9"],
+        "sections": [
+            {"title": "State space models and a constant added to the data", "claims": ["C5", "C7", "C11", "C12", "C13"]},
+            {"title": "TBATS with the shifted Box-Cox transform", "claims": ["C6", "C1", "C2", "C3", "C4"]},
+            {"title": "Where the small differences come from", "claims": ["C8", "C9", "C10", "C20"]},
+        ],
         "classification": {"subfield": "openalex:subfields/2613",
                            "keywords": ["Box-Cox transformation", "TBATS", "state space models",
                                         "exponential smoothing", "equivalence testing", "time series forecasting"]},

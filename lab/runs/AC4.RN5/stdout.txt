@@ -1,0 +1,66 @@
+{'variant': 'likelihood, dlaplace', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'likelihood, dlaplace', 'transform': 'BC'} same parameter names 1
+{'variant': 'likelihood, dlaplace', 'transform': 'SBC'} loss at identical theta, max relative difference 1.39e-15
+{'variant': 'likelihood, dlaplace', 'transform': 'SBC'} same parameter names 1
+{'variant': 'likelihood, dlaplace', 'transform': '+1000'} loss at identical theta, max relative difference 1.02e-13
+{'variant': 'likelihood, dlaplace', 'transform': '+1000'} same parameter names 1
+{'variant': 'likelihood, ds', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'likelihood, ds', 'transform': 'BC'} same parameter names 1
+{'variant': 'likelihood, ds', 'transform': 'SBC'} loss at identical theta, max relative difference 3.62e-15
+{'variant': 'likelihood, ds', 'transform': 'SBC'} same parameter names 1
+{'variant': 'likelihood, ds', 'transform': '+1000'} loss at identical theta, max relative difference 2.04e-13
+{'variant': 'likelihood, ds', 'transform': '+1000'} same parameter names 1
+{'variant': 'likelihood, dgnorm', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'likelihood, dgnorm', 'transform': 'BC'} same parameter names 1
+{'variant': 'likelihood, dgnorm', 'transform': 'SBC'} loss at identical theta, max relative difference 2.14e-15
+{'variant': 'likelihood, dgnorm', 'transform': 'SBC'} same parameter names 1
+{'variant': 'likelihood, dgnorm', 'transform': '+1000'} loss at identical theta, max relative difference 3.68e-13
+{'variant': 'likelihood, dgnorm', 'transform': '+1000'} same parameter names 1
+{'variant': 'MSE', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'MSE', 'transform': 'BC'} same parameter names 1
+{'variant': 'MSE', 'transform': 'SBC'} loss at identical theta, max relative difference 9.27e-15
+{'variant': 'MSE', 'transform': 'SBC'} same parameter names 1
+{'variant': 'MSE', 'transform': '+1000'} loss at identical theta, max relative difference 2.9e-12
+{'variant': 'MSE', 'transform': '+1000'} same parameter names 1
+{'variant': 'MAE', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'MAE', 'transform': 'BC'} same parameter names 1
+{'variant': 'MAE', 'transform': 'SBC'} loss at identical theta, max relative difference 3.05e-15
+{'variant': 'MAE', 'transform': 'SBC'} same parameter names 1
+{'variant': 'MAE', 'transform': '+1000'} loss at identical theta, max relative difference 2.01e-13
+{'variant': 'MAE', 'transform': '+1000'} same parameter names 1
+{'variant': 'HAM', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'HAM', 'transform': 'BC'} same parameter names 1
+{'variant': 'HAM', 'transform': 'SBC'} loss at identical theta, max relative difference 3.72e-15
+{'variant': 'HAM', 'transform': 'SBC'} same parameter names 1
+{'variant': 'HAM', 'transform': '+1000'} loss at identical theta, max relative difference 2.13e-13
+{'variant': 'HAM', 'transform': '+1000'} same parameter names 1
+{'variant': 'TMSE', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'TMSE', 'transform': 'BC'} same parameter names 1
+{'variant': 'TMSE', 'transform': 'SBC'} loss at identical theta, max relative difference 4.68e-15
+{'variant': 'TMSE', 'transform': 'SBC'} same parameter names 1
+{'variant': 'TMSE', 'transform': '+1000'} loss at identical theta, max relative difference 9.21e-14
+{'variant': 'TMSE', 'transform': '+1000'} same parameter names 1
+{'variant': 'GTMSE', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'GTMSE', 'transform': 'BC'} same parameter names 1
+{'variant': 'GTMSE', 'transform': 'SBC'} loss at identical theta, max relative difference 2.7e-15
+{'variant': 'GTMSE', 'transform': 'SBC'} same parameter names 1
+{'variant': 'GTMSE', 'transform': '+1000'} loss at identical theta, max relative difference 1.51e-13
+{'variant': 'GTMSE', 'transform': '+1000'} same parameter names 1
+{'variant': 'MSEh', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'MSEh', 'transform': 'BC'} same parameter names 1
+{'variant': 'MSEh', 'transform': 'SBC'} loss at identical theta, max relative difference 1.44e-14
+{'variant': 'MSEh', 'transform': 'SBC'} same parameter names 1
+{'variant': 'MSEh', 'transform': '+1000'} loss at identical theta, max relative difference 1.4e-12
+{'variant': 'MSEh', 'transform': '+1000'} same parameter names 1
+{'variant': 'outliers used', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'outliers used', 'transform': 'BC'} same parameter names 1
+{'variant': 'outliers used', 'transform': 'SBC'} loss at identical theta, max relative difference 1.58e-15
+{'variant': 'outliers used', 'transform': 'SBC'} same parameter names 1
+{'variant': 'outliers used', 'transform': '+1000'} loss at identical theta, max relative difference 1.34e-13
+{'variant': 'outliers used', 'transform': '+1000'} same parameter names 1
+{'variant': 'missing values', 'transform': 'BC'} loss at identical theta, max relative difference 0
+{'variant': 'missing values', 'transform': 'BC'} same parameter names 1
+{'variant': 'missing values', 'transform': 'SBC'} loss at identical theta, max relative difference 1.86e-15
+{'variant': 'missing values', 'transform': 'SBC'} same parameter names 1
+{'variant': 'missing values', 'transform': '+1000'} loss at identical theta, max relative difference 3.96e-13
+{'variant': 'missing values', 'transform': '+1000'} same parameter names 1

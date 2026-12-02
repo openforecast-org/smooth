@@ -2026,7 +2026,7 @@
     {
       "id": "A2",
       "kind": "lab_record",
-      "uri": "https://github.com/openforecast-org/smooth/blob/152ae2b4b9f2e32d6c8db5e4c3a5cb3a04e16505/lab/lab.jsonl",
+      "uri": "https://github.com/openforecast-org/smooth/blob/88a5c0780aec954c6d79acdf06f19d228798d6d1/lab/lab.jsonl",
       "version": "sha256:e56d6ac6426dee77979c43c05709ce4d55ac7ebbddf3bef97155907e23605349",
       "availability": {
         "level": "public"

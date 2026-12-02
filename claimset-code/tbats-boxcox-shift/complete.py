@@ -5,6 +5,7 @@ limitations, contributors and paper metadata. Run from the code checkout after
 
 import json
 import math
+import sys
 from pathlib import Path
 
 STUDY = Path("claimset/tbats-boxcox-shift")
@@ -480,6 +481,22 @@ def complete(d):
     return d
 
 
-if __name__ == "__main__":
+def add_checks(d):
+    """The checks of the independent checker (not an author) on the claims of the hypotheses
+    they target, written after renumbering, as their notes use the final IDs."""
+    checker = next(p["id"] for p in d["contributors"] if "independent check" == p.get("label"))
+    claims = {c.get("hypothesis", {}).get("lab_event"): c for c in d["claims"]}
+    for line in (STUDY / "lab/lab.jsonl").read_text().splitlines():
+        e = json.loads(line)
+        if e["type"] == "check" and e["body"]["target"] in claims:
+            b = e["body"]
+            claims[b["target"]].setdefault("checks", []).append(
+                {"by": checker, "outcome": b["outcome"], "extent": b["extent"], "notes": b["notes"]})
+    return d
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "checks":
+    FILE.write_text(json.dumps(add_checks(json.loads(FILE.read_text())), indent=1, ensure_ascii=False) + "\n")
+elif __name__ == "__main__":
     data = complete(json.loads(FILE.read_text()))
     FILE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")

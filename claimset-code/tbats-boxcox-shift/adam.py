@@ -82,18 +82,18 @@ STATE_MODELS = ("ETS(A,N,N)", "ETS(A,Ad,A)", "ARIMA(0,1,1)")
 
 
 def group(r):
-    """H11: the direction is a backcast state or a least-squares intercept; H12: the optimiser estimates
-    it (optimised initial states, or the constant of ARMA); H13: no direction (lambda > 0 only)."""
+    """H12: the direction is a backcast state or a least-squares intercept; H13: the optimiser estimates
+    it (optimised initial states, or the constant of ARMA); H14: no direction (lambda > 0 only)."""
     if not r["direction"]:
-        return "H13" if r["lambda"] != "0.0" else None
+        return "H14" if r["lambda"] != "0.0" else None
     if r["model"] == "regression with an intercept" or (r["model"] in STATE_MODELS and r["initial"] == "backcasting"):
-        return "H11"
-    return "H12"
+        return "H12"
+    return "H13"
 
 
 def results(rows):
     out = []
-    for hypothesis in ("H11", "H12", "H13"):
+    for hypothesis in ("H12", "H13", "H14"):
         chosen = [r for r in rows if group(r) == hypothesis]
         ok = [r for r in chosen if not r["failed"]]
         cond = {"hypothesis": hypothesis}

@@ -80,7 +80,38 @@ def figure_pairs(study, out):
     fig.savefig(out / "fig1-pairs.png")
 
 
+def figure_optimiser(study, out):
+    """RN2: violins and boxplots of the non-zero maximum relative differences at identical parameters and
+    after estimation, by initialisation; below, the share of pairs identical to the last bit."""
+    rows = [r for r in csv.DictReader(open(study / "lab/runs/RN2/pairs.csv")) if not r["failed"]]
+    fits = ("identical parameters", "after estimation")
+    fig, (ax, bottom) = plt.subplots(2, 1, figsize=(7.2, 4.4), dpi=200, sharex=True,
+                                     gridspec_kw={"height_ratios": [4, 1.2]})
+    for k, (initial, (colour, _)) in enumerate(SERIES.items()):
+        groups = [np.array([float(r[f]) for r in rows if r["initial"] == initial]) for f in fits]
+        positions = [i + (k - 0.5) * 0.4 for i in range(len(fits))]
+        violins(ax, groups, positions, colour)
+        bottom.bar(positions, [np.mean(g == 0) for g in groups], width=0.34, color=colour, alpha=0.8)
+        ax.scatter([], [], color=colour, s=30, label=LABELS[initial])
+    ax.axhline(-6, color=TEXT, linewidth=1, linestyle=(0, (4, 3)))
+    ax.text(len(fits) - 0.5, -5.8, "tolerance $10^{-6}$", ha="right", va="bottom", color=TEXT)
+    ax.set_ylim(-16, -4)
+    ax.set_yticks(range(-16, -3, 2), [f"$10^{{{k}}}$" for k in range(-16, -3, 2)])
+    ax.set_ylabel("largest relative difference\nbetween the two fits")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+    bottom.set_ylim(0, 1)
+    bottom.set_yticks([0, 0.5, 1], ["0", "50%", "100%"])
+    bottom.set_ylabel("identical\nto the last bit")
+    bottom.set_xticks(range(len(fits)), ["at identical parameters", "after estimation"])
+    bottom.set_xlim(-0.6, len(fits) - 0.4)
+    for a in (ax, bottom):
+        style(a)
+    fig.tight_layout()
+    fig.savefig(out / "fig2-optimiser.png")
+
+
 if __name__ == "__main__":
     study, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     figure_pairs(study, out)
+    figure_optimiser(study, out)

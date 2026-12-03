@@ -20,18 +20,16 @@ FetchContent_MakeAvailable(pybind11)
 # Armadillo source pre-declaration (overrides carma's default).
 #
 # carma/cmake/GetArmadillo.cmake clones the ``15.2.x`` branch of
-# gitlab.com/conradsnicta/armadillo-code, which no longer exists (the
-# repository keeps only ``main`` and no tags). FetchContent honours
-# first-declared-wins, so this declaration is what carma consumes: the
-# released archive of Armadillo 15.8.0 from SourceForge, the release site of
-# arma.sourceforge.net, checked by its hash. It is the Armadillo of R's
-# RcppArmadillo 15.8.0.1, so both languages compile the shared headers
+# gitlab.com/conradsnicta/armadillo-code, which no longer exists: the
+# repository moved to gitlab.com/armadillo-lib/armadillo-code. FetchContent
+# honours first-declared-wins, so this declaration is what carma consumes: the
+# archive of the 15.8.0 tag there, checked by its hash. It is the Armadillo of
+# R's RcppArmadillo 15.8.0.1, so both languages compile the shared headers
 # against the same version.
 FetchContent_Declare(
   CarmaArmadillo
-  URL https://sourceforge.net/projects/arma/files/armadillo-15.8.0.tar.xz/download
-  URL_HASH SHA256=84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880
-  DOWNLOAD_NAME armadillo-15.8.0.tar.xz
+  URL https://gitlab.com/armadillo-lib/armadillo-code/-/archive/15.8.0/armadillo-code-15.8.0.tar.gz
+  URL_HASH SHA256=84e8da6e38a8e8a9f2fa28b7ea3d6adb3ba7c3dfcbf03fe5e123a12e923a0ef7
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../src/libs/carma/extern/armadillo-code
 )

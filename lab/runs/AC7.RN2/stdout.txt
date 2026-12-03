@@ -1,0 +1,140 @@
+meets {'model': 'AAN', 'initial': 'backcasting'} 0.3 tight {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting'} 0.3 default {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting'} 1.0 default {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'backcasting'} 0.3 tight {'loss': '2.8e-14', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '2.8e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'backcasting'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '2.1e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'backcasting'} 0.3 default {'loss': '5.7e-14', 'errors': '5.0e-14', 'fitted': '4.3e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'backcasting'} 1.0 default {'loss': '2.8e-14', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 tight {'loss': '0.0e+00', 'errors': '5.7e-14', 'fitted': '5.7e-14', 'forecasts': '4.3e-14', 'parameters': '4.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 tight {'loss': '3.3e-12', 'errors': '7.1e-06', 'fitted': '7.1e-06', 'forecasts': '6.6e-06', 'parameters': '4.4e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 default {'loss': '0.0e+00', 'errors': '5.0e-14', 'fitted': '5.0e-14', 'forecasts': '5.7e-14', 'parameters': '4.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 default {'loss': '0.0e+00', 'errors': '6.4e-14', 'fitted': '6.4e-14', 'forecasts': '5.7e-14', 'parameters': '4.4e-15'}
+meets {'model': 'AAN', 'initial': 'complete'} 0.3 tight {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'complete'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'complete'} 0.3 default {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'complete'} 1.0 default {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'complete'} 0.3 tight {'loss': '2.8e-14', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '2.8e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'complete'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '2.1e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'complete'} 0.3 default {'loss': '5.7e-14', 'errors': '5.0e-14', 'fitted': '4.3e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'complete'} 1.0 default {'loss': '2.8e-14', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} 0.3 tight {'loss': '0.0e+00', 'errors': '5.7e-14', 'fitted': '5.7e-14', 'forecasts': '4.3e-14', 'parameters': '4.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} 1.0 tight {'loss': '3.3e-12', 'errors': '7.1e-06', 'fitted': '7.1e-06', 'forecasts': '6.6e-06', 'parameters': '4.4e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} 0.3 default {'loss': '0.0e+00', 'errors': '5.0e-14', 'fitted': '5.0e-14', 'forecasts': '5.7e-14', 'parameters': '4.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} 1.0 default {'loss': '0.0e+00', 'errors': '6.4e-14', 'fitted': '6.4e-14', 'forecasts': '5.7e-14', 'parameters': '4.4e-15'}
+meets {'model': 'AAN', 'initial': 'optimal'} 0.3 tight {'loss': '4.9e-11', 'errors': '1.9e-05', 'fitted': '1.9e-05', 'forecasts': '3.1e-05', 'parameters': '1.7e-12'}
+meets {'model': 'AAN', 'initial': 'optimal'} 1.0 tight {'loss': '5.7e-11', 'errors': '8.1e-06', 'fitted': '8.1e-06', 'forecasts': '9.4e-06', 'parameters': '1.7e-12'}
+meets {'model': 'AAN', 'initial': 'optimal'} 0.3 default {'loss': '3.2e-05', 'errors': '7.2e-03', 'fitted': '7.2e-03', 'forecasts': '2.9e-02', 'parameters': '6.5e-07'}
+meets {'model': 'AAN', 'initial': 'optimal'} 1.0 default {'loss': '6.6e-06', 'errors': '1.2e-02', 'fitted': '1.2e-02', 'forecasts': '1.7e-02', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'optimal'} 0.3 tight {'loss': '2.7e-01', 'errors': '3.8e-01', 'fitted': '3.8e-01', 'forecasts': '3.9e-01', 'parameters': '1.3e-04'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'optimal'} 1.0 tight {'loss': '3.7e-02', 'errors': '5.0e-01', 'fitted': '5.0e-01', 'forecasts': '4.3e-01', 'parameters': '4.1e-05'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'optimal'} 0.3 default {'loss': '1.0e+00', 'errors': '4.7e-01', 'fitted': '4.7e-01', 'forecasts': '5.3e-01', 'parameters': '6.2e-03'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'optimal'} 1.0 default {'loss': '4.7e-01', 'errors': '3.9e-01', 'fitted': '3.9e-01', 'forecasts': '3.8e-01', 'parameters': '6.3e-03'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 tight {'loss': '8.2e-13', 'errors': '8.0e-06', 'fitted': '8.0e-06', 'forecasts': '2.2e-06', 'parameters': '3.8e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 tight {'loss': '1.9e-11', 'errors': '1.3e-05', 'fitted': '1.3e-05', 'forecasts': '2.0e-06', 'parameters': '6.8e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 default {'loss': '1.1e-01', 'errors': '8.6e-01', 'fitted': '8.6e-01', 'forecasts': '1.3e-01', 'parameters': '9.9e-03'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 default {'loss': '3.0e-02', 'errors': '9.6e-02', 'fitted': '9.6e-02', 'forecasts': '7.0e-02', 'parameters': '8.1e-03'}
+meets {'model': 'AAN', 'initial': 'two-stage'} 0.3 tight {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'two-stage'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'two-stage'} 0.3 default {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'two-stage'} 1.0 default {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'two-stage'} 0.3 tight {'loss': '4.3e-01', 'errors': '3.2e-01', 'fitted': '3.2e-01', 'forecasts': '2.6e-01', 'parameters': '9.1e-04'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'two-stage'} 1.0 tight {'loss': '1.8e-02', 'errors': '1.4e-01', 'fitted': '1.4e-01', 'forecasts': '1.2e-01', 'parameters': '9.1e-04'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'two-stage'} 0.3 default {'loss': '6.1e-02', 'errors': '3.7e-01', 'fitted': '3.7e-01', 'forecasts': '2.6e-01', 'parameters': '1.1e-03'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'two-stage'} 1.0 default {'loss': '8.9e-02', 'errors': '3.6e-01', 'fitted': '3.6e-01', 'forecasts': '3.2e-01', 'parameters': '1.2e-03'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 tight {'loss': '5.9e-12', 'errors': '1.2e-05', 'fitted': '1.2e-05', 'forecasts': '3.9e-06', 'parameters': '8.8e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 tight {'loss': '4.2e-12', 'errors': '2.1e-05', 'fitted': '2.1e-05', 'forecasts': '1.6e-06', 'parameters': '4.4e-07'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 default {'loss': '2.2e-08', 'errors': '4.2e-03', 'fitted': '4.2e-03', 'forecasts': '4.1e-04', 'parameters': '1.4e-04'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 default {'loss': '1.6e-07', 'errors': '2.3e-03', 'fitted': '2.3e-03', 'forecasts': '1.2e-03', 'parameters': '2.3e-04'}
+meets {'model': 'AAN', 'initial': 'gradient'} 0.3 tight {'loss': '0.0e+00', 'errors': '7.1e-15', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'gradient'} 1.0 tight {'loss': '0.0e+00', 'errors': '7.1e-15', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'gradient'} 0.3 default {'loss': '0.0e+00', 'errors': '7.1e-15', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'initial': 'gradient'} 1.0 default {'loss': '0.0e+00', 'errors': '7.1e-15', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'gradient'} 0.3 tight {'loss': '2.8e-14', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'gradient'} 1.0 tight {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'gradient'} 0.3 default {'loss': '2.8e-14', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'gradient'} 1.0 default {'loss': '0.0e+00', 'errors': '1.4e-14', 'fitted': '1.4e-14', 'forecasts': '1.4e-14', 'parameters': '0.0e+00'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'gradient'} 0.3 tight {'loss': '2.8e-14', 'errors': '5.0e-14', 'fitted': '5.0e-14', 'forecasts': '5.7e-14', 'parameters': '3.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'gradient'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '2.8e-14', 'parameters': '2.2e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'gradient'} 0.3 default {'loss': '2.8e-14', 'errors': '5.0e-14', 'fitted': '5.0e-14', 'forecasts': '4.3e-14', 'parameters': '3.4e-15'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'gradient'} 1.0 default {'loss': '2.8e-14', 'errors': '2.8e-14', 'fitted': '2.8e-14', 'forecasts': '2.8e-14', 'parameters': '2.6e-15'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 tight {'loss': '0.0e+00', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '1.1e-13', 'parameters': '5.8e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 tight {'loss': '2.8e-14', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '1.7e-13', 'parameters': '6.1e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 default {'loss': '1.1e-13', 'errors': '5.7e-14', 'fitted': '5.7e-14', 'forecasts': '1.6e-13', 'parameters': '5.8e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 default {'loss': '2.8e-14', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '1.4e-13', 'parameters': '6.1e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 0.3 tight {'loss': '1.1e-13', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '4.3e-14', 'parameters': '7.2e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 1.0 tight {'loss': '5.7e-14', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '9.9e-14', 'parameters': '4.4e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 0.3 default {'loss': '2.8e-14', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '1.6e-13', 'parameters': '7.4e-16'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 1.0 default {'loss': '2.8e-14', 'errors': '4.3e-14', 'fitted': '4.3e-14', 'forecasts': '8.5e-14', 'parameters': '4.6e-16'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'backcasting'} 0.3 tight {'loss': '0.0e+00', 'errors': '2.1e-14', 'fitted': '1.4e-14', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'backcasting'} 1.0 tight {'loss': '0.0e+00', 'errors': '7.8e-14', 'fitted': '7.1e-14', 'forecasts': '5.7e-14', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'backcasting'} 0.3 default {'loss': '5.7e-14', 'errors': '7.1e-15', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'backcasting'} 1.0 default {'loss': '0.0e+00', 'errors': '3.6e-14', 'fitted': '4.3e-14', 'forecasts': '2.8e-14', 'parameters': '0.0e+00'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 tight {'loss': '3.9e-12', 'errors': '1.3e-05', 'fitted': '1.3e-05', 'forecasts': '6.2e-06', 'parameters': '1.9e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 tight {'loss': '2.8e-12', 'errors': '3.2e-05', 'fitted': '3.2e-05', 'forecasts': '3.4e-06', 'parameters': '7.6e-07'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 default {'loss': '5.4e-07', 'errors': '3.1e-03', 'fitted': '3.1e-03', 'forecasts': '7.9e-04', 'parameters': '1.9e-04'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 default {'loss': '3.2e-07', 'errors': '3.0e-03', 'fitted': '3.0e-03', 'forecasts': '9.4e-04', 'parameters': '1.5e-04'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 0.3 tight {'loss': '1.8e-11', 'errors': '9.1e-06', 'fitted': '9.1e-06', 'forecasts': '2.5e-05', 'parameters': '1.4e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 1.0 tight {'loss': '2.5e-11', 'errors': '1.9e-05', 'fitted': '1.9e-05', 'forecasts': '1.1e-05', 'parameters': '1.1e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 0.3 default {'loss': '2.1e-05', 'errors': '5.5e-03', 'fitted': '5.5e-03', 'forecasts': '1.5e-02', 'parameters': '1.4e-03'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 1.0 default {'loss': '2.2e-05', 'errors': '5.0e-03', 'fitted': '5.0e-03', 'forecasts': '6.3e-03', 'parameters': '1.4e-03'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'optimal'} 0.3 tight {'loss': '4.9e-10', 'errors': '3.1e-05', 'fitted': '3.1e-05', 'forecasts': '1.1e-05', 'parameters': '4.2e-02'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'optimal'} 1.0 tight {'loss': '5.9e-11', 'errors': '8.5e-06', 'fitted': '8.5e-06', 'forecasts': '1.3e-05', 'parameters': '4.2e-02'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'optimal'} 0.3 default {'loss': '1.1e-03', 'errors': '5.0e-02', 'fitted': '5.0e-02', 'forecasts': '1.5e-01', 'parameters': '8.2e-03'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'optimal'} 1.0 default {'loss': '1.1e-03', 'errors': '7.7e-02', 'fitted': '7.7e-02', 'forecasts': '1.2e-01', 'parameters': '8.2e-03'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 tight {'loss': '1.8e-12', 'errors': '1.7e-05', 'fitted': '1.7e-05', 'forecasts': '1.1e-06', 'parameters': '1.0e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 tight {'loss': '0.0e+00', 'errors': '2.5e-05', 'fitted': '2.5e-05', 'forecasts': '1.2e-06', 'parameters': '7.7e-07'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 default {'loss': '2.1e-06', 'errors': '7.7e-03', 'fitted': '7.7e-03', 'forecasts': '5.8e-04', 'parameters': '5.0e-04'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 default {'loss': '7.1e-06', 'errors': '1.1e-02', 'fitted': '1.1e-02', 'forecasts': '2.0e-03', 'parameters': '4.6e-04'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 0.3 tight {'loss': '2.2e-11', 'errors': '1.3e-05', 'fitted': '1.3e-05', 'forecasts': '3.8e-05', 'parameters': '2.2e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 1.0 tight {'loss': '8.6e-12', 'errors': '1.4e-05', 'fitted': '1.4e-05', 'forecasts': '3.4e-05', 'parameters': '1.8e-06'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 0.3 default {'loss': '4.2e-06', 'errors': '8.3e-03', 'fitted': '8.3e-03', 'forecasts': '2.4e-02', 'parameters': '1.3e-03'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 1.0 default {'loss': '2.0e-07', 'errors': '4.0e-03', 'fitted': '4.0e-03', 'forecasts': '1.5e-02', 'parameters': '8.1e-04'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 0.3 tight {'loss': '2.5e-05', 'errors': '1.3e-04', 'fitted': '1.3e-04', 'forecasts': '8.6e-05', 'parameters': '8.5e-03'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 1.0 tight {'loss': '7.3e-05', 'errors': '1.7e-04', 'fitted': '1.7e-04', 'forecasts': '9.8e-05', 'parameters': '8.4e-01'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 0.3 default {'loss': '1.1e-05', 'errors': '3.0e-03', 'fitted': '3.0e-03', 'forecasts': '3.2e-03', 'parameters': '8.4e-03'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 1.0 default {'loss': '1.0e-06', 'errors': '2.2e-03', 'fitted': '2.2e-03', 'forecasts': '2.5e-03', 'parameters': '7.3e-03'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 0.3 tight {'loss': '1.2e-11', 'errors': '1.6e-06', 'fitted': '1.6e-06', 'forecasts': '1.6e-06', 'parameters': '8.0e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 1.0 tight {'loss': '4.3e-14', 'errors': '9.1e-07', 'fitted': '9.1e-07', 'forecasts': '9.8e-07', 'parameters': '2.3e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 0.3 default {'loss': '3.9e-01', 'errors': '2.2e-01', 'fitted': '2.2e-01', 'forecasts': '2.0e-01', 'parameters': '1.6e-01'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} 1.0 default {'loss': '1.3e+00', 'errors': '4.2e-01', 'fitted': '4.2e-01', 'forecasts': '2.6e-01', 'parameters': '3.0e-01'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 tight {'loss': '4.4e-04', 'errors': '3.4e-04', 'fitted': '3.4e-04', 'forecasts': '1.0e-03', 'parameters': '3.0e-05'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 tight {'loss': '1.4e-03', 'errors': '1.1e-03', 'fitted': '1.1e-03', 'forecasts': '3.3e-03', 'parameters': '9.5e-05'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 0.3 default {'loss': '4.5e-04', 'errors': '1.1e-03', 'fitted': '1.1e-03', 'forecasts': '8.2e-04', 'parameters': '3.3e-04'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} 1.0 default {'loss': '1.5e-03', 'errors': '4.7e-03', 'fitted': '4.7e-03', 'forecasts': '3.6e-03', 'parameters': '1.1e-03'}
+multiplicative error {'model': 'MNN', 'initial': 'backcasting'} 0.3 tight {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'backcasting'} 1.0 tight {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'backcasting'} 0.3 default {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'backcasting'} 1.0 default {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 0.3 tight {'loss': '2.4e-12', 'errors': '5.8e-07', 'fitted': '5.8e-07', 'forecasts': '6.4e-07', 'parameters': '1.8e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 1.0 tight {'loss': '4.5e-12', 'errors': '2.4e-06', 'fitted': '2.4e-06', 'forecasts': '9.4e-07', 'parameters': '6.2e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 0.3 default {'loss': '8.2e-03', 'errors': '2.0e-02', 'fitted': '2.0e-02', 'forecasts': '8.3e-03', 'parameters': '2.9e-03'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} 1.0 default {'loss': '1.2e-02', 'errors': '3.9e-02', 'fitted': '3.9e-02', 'forecasts': '1.0e-02', 'parameters': '5.2e-03'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 tight {'loss': '4.9e-04', 'errors': '2.5e-04', 'fitted': '2.5e-04', 'forecasts': '1.1e-03', 'parameters': '3.1e-05'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 tight {'loss': '1.6e-03', 'errors': '8.1e-04', 'fitted': '8.1e-04', 'forecasts': '3.6e-03', 'parameters': '1.0e-04'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 0.3 default {'loss': '1.8e-02', 'errors': '1.4e-01', 'fitted': '1.4e-01', 'forecasts': '6.5e-02', 'parameters': '3.7e-02'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} 1.0 default {'loss': '3.5e-02', 'errors': '1.3e-01', 'fitted': '1.3e-01', 'forecasts': '6.8e-02', 'parameters': '3.4e-02'}
+multiplicative error {'model': 'MNN', 'initial': 'optimal'} 0.3 tight {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '9.7e-07', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'optimal'} 1.0 tight {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '3.2e-06', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'optimal'} 0.3 default {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '2.7e-03', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'optimal'} 1.0 default {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '1.4e-03', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 0.3 tight {'loss': '8.8e-13', 'errors': '4.7e-07', 'fitted': '4.7e-07', 'forecasts': '2.3e-07', 'parameters': '2.3e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 1.0 tight {'loss': '3.3e-12', 'errors': '1.3e-06', 'fitted': '1.3e-06', 'forecasts': '1.4e-06', 'parameters': '6.7e-07'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 0.3 default {'loss': '5.8e-06', 'errors': '2.3e-03', 'fitted': '2.3e-03', 'forecasts': '7.2e-04', 'parameters': '2.9e-04'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'two-stage'} 1.0 default {'loss': '1.6e-03', 'errors': '2.1e-02', 'fitted': '2.1e-02', 'forecasts': '9.1e-03', 'parameters': '5.7e-03'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 tight {'loss': '4.9e-04', 'errors': '2.5e-04', 'fitted': '2.5e-04', 'forecasts': '1.1e-03', 'parameters': '3.0e-05'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 tight {'loss': '1.6e-03', 'errors': '8.1e-04', 'fitted': '8.1e-04', 'forecasts': '3.6e-03', 'parameters': '9.9e-05'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 0.3 default {'loss': '4.9e-04', 'errors': '1.2e-03', 'fitted': '1.2e-03', 'forecasts': '1.6e-03', 'parameters': '2.2e-04'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'two-stage'} 1.0 default {'loss': '1.6e-03', 'errors': '1.3e-03', 'fitted': '1.3e-03', 'forecasts': '3.9e-03', 'parameters': '2.8e-04'}
+multiplicative error {'model': 'MNN', 'initial': 'two-stage'} 0.3 tight {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'two-stage'} 1.0 tight {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'two-stage'} 0.3 default {'loss': '1.7e-02', 'errors': '7.9e-04', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+multiplicative error {'model': 'MNN', 'initial': 'two-stage'} 1.0 default {'loss': '5.5e-02', 'errors': '2.6e-03', 'fitted': '0.0e+00', 'forecasts': '0.0e+00', 'parameters': '0.0e+00'}
+meets, loss MAE {'model': 'AAN', 'initial': 'optimal', 'loss': 'MAE'} 0.3 tight {'loss': '3.7e-11', 'errors': '1.1e-09', 'fitted': '1.1e-09', 'forecasts': '1.1e-08', 'parameters': '2.7e-11'}
+meets, loss MAE {'model': 'AAN', 'initial': 'optimal', 'loss': 'MAE'} 1.0 tight {'loss': '1.3e-11', 'errors': '6.0e-10', 'fitted': '6.0e-10', 'forecasts': '5.4e-09', 'parameters': '1.4e-11'}
+meets, loss MAE {'model': 'AAN', 'initial': 'optimal', 'loss': 'MAE'} 0.3 default {'loss': '1.6e-05', 'errors': '1.7e-03', 'fitted': '1.7e-03', 'forecasts': '1.5e-02', 'parameters': '2.4e-05'}
+meets, loss MAE {'model': 'AAN', 'initial': 'optimal', 'loss': 'MAE'} 1.0 default {'loss': '1.2e-05', 'errors': '1.7e-03', 'fitted': '1.7e-03', 'forecasts': '1.7e-02', 'parameters': '2.0e-05'}
+meets, dlaplace {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlaplace'} 0.3 tight {'loss': '1.2e-09', 'errors': '1.1e-09', 'fitted': '1.1e-09', 'forecasts': '1.1e-08', 'parameters': '2.7e-11'}
+meets, dlaplace {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlaplace'} 1.0 tight {'loss': '4.4e-10', 'errors': '6.0e-10', 'fitted': '6.0e-10', 'forecasts': '5.4e-09', 'parameters': '1.4e-11'}
+meets, dlaplace {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlaplace'} 0.3 default {'loss': '5.1e-04', 'errors': '1.7e-03', 'fitted': '1.7e-03', 'forecasts': '1.5e-02', 'parameters': '2.4e-05'}
+meets, dlaplace {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlaplace'} 1.0 default {'loss': '3.8e-04', 'errors': '1.7e-03', 'fitted': '1.7e-03', 'forecasts': '1.7e-02', 'parameters': '2.0e-05'}

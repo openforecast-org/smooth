@@ -24,20 +24,24 @@ from smooth.adam_general.core.utils.utils import (
 )
 
 
-# The Box-Cox transform and its inverse
+# The Box-Cox transform shifted by lambda, the identity at lambda=1, and its inverse
 # Through libm, as R's log(), exp() and ^: NumPy's kernels round differently
 def box_cox(y: NDArray, lam: float) -> NDArray:
     y = np.asarray(y, dtype=float)
     if lam == 0:
         return _log_r(y)
-    return (_pow_r(y, lam) - 1) / lam
+    if lam == 1:
+        return y
+    return (_pow_r(y, lam) - 1) / lam + lam
 
 
 def box_cox_inverse(z: NDArray, lam: float) -> NDArray:
     z = np.asarray(z, dtype=float)
     if lam == 0:
         return _exp_r(z)
-    return _pow_r(np.maximum(lam * z + 1, 0), 1 / lam)
+    if lam == 1:
+        return z
+    return _pow_r(np.maximum(lam * (z - lam) + 1, 0), 1 / lam)
 
 
 def box_cox_sizes(y: NDArray, lam: float, ot_logical: NDArray) -> NDArray:

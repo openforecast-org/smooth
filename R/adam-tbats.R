@@ -6,7 +6,12 @@
 #' an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.
 #'
 #' The model is estimated on \eqn{y^{(\lambda)}_t}, the Box-Cox transform of the
-#' data:
+#' data shifted by \eqn{\lambda},
+#' \eqn{y^{(\lambda)}_t = (y_t^\lambda - 1)/\lambda + \lambda} for
+#' \eqn{0 < \lambda \le 1} and \eqn{\log y_t} for \eqn{\lambda = 0}, which is the
+#' identity at \eqn{\lambda = 1}, so that data with zeros or negative values are
+#' modelled as they are. The level absorbs the shift: the fit is that of the Box-Cox
+#' transform, with the level moved by \eqn{\lambda}. The model is
 #'
 #' \deqn{y^{(\lambda)}_t = w' v_{t-l} + \epsilon_t}
 #'
@@ -582,12 +587,15 @@ tbats_matWt <- function(w, struct, rows, xregData=NULL){
 }
 
 #### Box-Cox ####
-# The Box-Cox transform and its inverse
+# The Box-Cox transform shifted by lambda, the identity at lambda=1, and its inverse
 tbats_boxCox <- function(y, lambda){
     if(lambda==0){
         return(log(y));
     }
-    return((y^lambda-1)/lambda);
+    if(lambda==1){
+        return(y);
+    }
+    return((y^lambda-1)/lambda+lambda);
 }
 
 tbats_boxCoxInverse <- function(z, lambda){
@@ -595,7 +603,10 @@ tbats_boxCoxInverse <- function(z, lambda){
     if(lambda==0){
         return(exp(z));
     }
-    return(pmax(lambda*z+1, 0)^(1/lambda));
+    if(lambda==1){
+        return(z);
+    }
+    return(pmax(lambda*(z-lambda)+1, 0)^(1/lambda));
 }
 
 # The occurrence of an intermittent demand: a provided om() / omg() / oes() model, the
@@ -2350,7 +2361,8 @@ pointLik.adamTBATS <- function(object, log=TRUE, ...){
     # The missing values are not in the likelihood: their values stay zero
     observed <- !is.na(y);
     if(is.null(object$occurrence)){
-        likValues <- pointLik(tbats_boxCoxObject(object), log=TRUE) + (object$lambda-1)*log(y);
+        likValues <- pointLik(tbats_boxCoxObject(object), log=TRUE) +
+            if(object$lambda==1) 0 else (object$lambda-1)*log(y);
     }
     # The occurrence, and the sizes with the Jacobian where there is a demand
     else{
@@ -2363,7 +2375,7 @@ pointLik.adamTBATS <- function(object, log=TRUE, ...){
         likValues[otLogical] <- log(pFitted[otLogical]) +
             tbats_logDensities(as.numeric(residuals(object))[otLogical]/sqrt(gapVariance), object$distribution,
                                object$other$shape, object$scale) - log(gapVariance)/2 +
-            (object$lambda-1)*log(y[otLogical]);
+            if(object$lambda==1) 0 else (object$lambda-1)*log(y[otLogical]);
     }
     likValues[!observed] <- 0;
     if(!log){

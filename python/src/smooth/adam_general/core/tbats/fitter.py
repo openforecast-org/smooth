@@ -746,7 +746,11 @@ def fit(
         sizes = (
             np.ravel(values)
             - _log_r(gap) / 2
-            + (elements["lambda"] - 1) * _log_r(y[ot_logical])
+            + (
+                0.0
+                if elements["lambda"] == 1
+                else (elements["lambda"] - 1) * _log_r(y[ot_logical])
+            )
         )
         # The occurrence, and the sizes where there is a demand; the missing values
         # are not in the likelihood, so theirs stay zero

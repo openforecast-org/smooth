@@ -81,8 +81,8 @@ def test_errors_are_those_of_the_rotation_form():
         B["theta1[1]"],
         initial["arma"][0],
     )
-    # lambda=1 transforms y into y-1
-    assert np.max(np.abs(rotation - (y - 1))) < 1e-8
+    # lambda=1 is the identity
+    assert np.max(np.abs(rotation - y)) < 1e-8
 
 
 def test_backcasting_reproduces_a_noise_free_fractional_period():

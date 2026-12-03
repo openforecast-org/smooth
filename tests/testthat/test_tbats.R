@@ -38,8 +38,8 @@ test_that("the errors are those of De Livera's rotation form at the same paramet
     yRotation <- rotationForm(e, frequency, gammas, fit$initial$level, fit$initial$trend, 1,
                               B[["alpha"]], B[["beta"]], s1, sStar1,
                               B[["phi1[1]"]], B[["theta1[1]"]], fit$initial$arma);
-    # lambda=1 transforms y into y-1
-    expect_lt(max(abs(yRotation - (as.numeric(y)-1))), 1e-8);
+    # lambda=1 is the identity
+    expect_lt(max(abs(yRotation - as.numeric(y))), 1e-8);
 });
 
 test_that("backcasting reproduces a noise-free series with a fractional period", {
@@ -253,9 +253,9 @@ test_that("with regressors, TBATS is ADAM's ETSX at the same parameters", {
     xreg <- xregTest[1:120,];
     fitADAM <- adam(cbind(y=y, xreg), "ANN", formula=y~x1+x2, initial="optimal");
     # TBATS keeps the deviations of the level and coefficients from the global model,
-    # and lambda=1 transforms y into y-1
-    beta <- qr.coef(qr(tbats_design(120, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y-1);
-    B <- c(alpha=coef(fitADAM)[["alpha"]], level=coef(fitADAM)[["level"]]-1-beta[[1]],
+    # and lambda=1 is the identity
+    beta <- qr.coef(qr(tbats_design(120, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y);
+    B <- c(alpha=coef(fitADAM)[["alpha"]], level=coef(fitADAM)[["level"]]-beta[[1]],
            x1=coef(fitADAM)[["x1"]]-beta[[2]], x2=coef(fitADAM)[["x2"]]-beta[[3]]);
     fit <- tbats(y, lags=1, xreg=xreg, trend="none", lambda=1, orders=orders0, initial="optimal",
                  distribution="dnorm", B=B, maxeval=1);
@@ -303,9 +303,9 @@ test_that("adaptive regressors are ADAM's ETSX{D} and stay within the bounds", {
     xreg <- cbind(x1=rnorm(150, 10, 2), x2=rnorm(150));
     y <- 200 + (5+cumsum(rnorm(150, 0, 0.05)))*xreg[,"x1"] - 2*xreg[,"x2"] + cumsum(rnorm(150)) + rnorm(150);
     fitADAM <- adam(cbind(y=y, xreg), "ANN", formula=y~x1+x2, initial="optimal", regressors="adapt");
-    beta <- qr.coef(qr(tbats_design(150, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y-1);
+    beta <- qr.coef(qr(tbats_design(150, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y);
     parameters <- coef(fitADAM);
-    B <- c(parameters[c("alpha","delta1","delta2")], level=parameters[["level"]]-1-beta[[1]],
+    B <- c(parameters[c("alpha","delta1","delta2")], level=parameters[["level"]]-beta[[1]],
            x1=parameters[["x1"]]-beta[[2]], x2=parameters[["x2"]]-beta[[3]]);
     fit <- tbats(y, lags=1, xreg=xreg, regressors="adapt", trend="none", lambda=1, orders=orders0,
                  initial="optimal", distribution="dnorm", B=B, maxeval=1);

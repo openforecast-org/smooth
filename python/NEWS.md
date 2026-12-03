@@ -14,6 +14,7 @@ Changes:
 * `OM` and `OMG` no longer take `formula` / `formula_a` / `formula_b`, which were ignored; the regressors come from `X`, as in the other models.
 * `AutoADAM` selects the ARIMA orders by default, as R's `auto.adam()`: without `orders` (and `ar_order` / `i_order` / `ma_order`) they are R's `{"ar": [3, 3], "i": [2, 1], "ma": [3, 3], "select": True}`; it fitted no ARIMA (on UKgas it selected ETS(MNM), log-likelihood -495.41, against R's ETS(MNM) with drift, -490.89). Pass `orders={"ar": 0, "i": 0, "ma": 0}` for no ARIMA.
 * `AutoOM` takes `n_iterations` and `smoother`, and `OMG` takes `n_iterations`, as `OM`: they reach every candidate of `AutoOM` and both sub-models of `OMG`, as R's `auto.om()` and `omg()` pass their ellipsis on. `OM(occurrence="auto" | "general")` passes them through instead of raising a `TypeError`.
+* `TBATS` uses the Box-Cox transform shifted by lambda, as R's `tbats()`: (y^lambda-1)/lambda+lambda, the identity at lambda=1 and log(y) at lambda=0, so data with zeros or negative values are modelled as they are at lambda=1, with a zero Jacobian there. The level absorbs the shift, so the fits at other lambdas are those of the Box-Cox transform with the level moved by lambda.
 
 Bugfixes:
 * The plots over time (`which=7`, 8, 9 and 12) take the index of the data, its dates when it has them, instead of the observation numbers.

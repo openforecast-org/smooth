@@ -251,6 +251,12 @@ class TBATS:
     trigonometric seasonality for each period (fractional periods are allowed) and
     an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.
 
+    The transform is the Box-Cox transform shifted by lambda,
+    ``(y**lambda - 1) / lambda + lambda`` for ``0 < lambda <= 1`` and ``log(y)`` for
+    ``lambda = 0``, which is the identity at ``lambda = 1``, so that data with zeros or
+    negative values are modelled as they are. The level absorbs the shift: the fit is
+    that of the Box-Cox transform, with the level moved by lambda.
+
     The point forecasts are the medians: the inverse Box-Cox transform of the point
     forecasts of the transformed data. See R's ``tbats()`` for the details.
 
@@ -1470,7 +1476,7 @@ class TBATS:
                 y_bc[ot] - location.residuals[ot],
                 scale[ot],
                 shape,
-            ) + (lam - 1) * _log_r(y[ot])
+            ) + (0.0 if lam == 1 else (lam - 1) * _log_r(y[ot]))
             # The occurrence model: the zeros have only its likelihood
             if location._occurrence["model"] is not None:
                 p_fitted = location._occurrence["p_fitted"]
@@ -2371,7 +2377,7 @@ class TBATS:
 
         # The log-likelihood of the data: the sizes with the Jacobian of their
         # transform, the occurrence, and the parameters of both models (one scale)
-        jacobian = (lam - 1) * _log_r(y[ot])
+        jacobian = 0.0 if lam == 1 else (lam - 1) * _log_r(y[ot])
         scale_model.loglik_sm_ = scale_model.loglik + float(_sum_r(jacobian))
         if self._occurrence["model"] is not None:
             p_fitted = self._occurrence["p_fitted"]

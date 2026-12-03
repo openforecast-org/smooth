@@ -217,7 +217,12 @@ an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.
 }
 \details{
 The model is estimated on \eqn{y^{(\lambda)}_t}, the Box-Cox transform of the
-data:
+data shifted by \eqn{\lambda},
+\eqn{y^{(\lambda)}_t = (y_t^\lambda - 1)/\lambda + \lambda} for
+\eqn{0 < \lambda \le 1} and \eqn{\log y_t} for \eqn{\lambda = 0}, which is the
+identity at \eqn{\lambda = 1}, so that data with zeros or negative values are
+modelled as they are. The level absorbs the shift: the fit is that of the Box-Cox
+transform, with the level moved by \eqn{\lambda}. The model is
 
 \deqn{y^{(\lambda)}_t = w' v_{t-l} + \epsilon_t}
 

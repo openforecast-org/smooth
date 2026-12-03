@@ -121,10 +121,12 @@ def run_case(args):
                 for k in sh:
                     r[f"shift of {names[k]} minus its prediction"] = float(delta[k] - predicted(spec_name, names, B, k, lam))
                     r[f"shift of {names[k]}"] = float(delta[k])
+                # the state difference from the first observation on (the pre-sample column of a model
+                # with an unobservable initial state is not determined by the errors)
                 D = s_t["states"] - s_bc["states"]
-                r["maximum deviation of the state difference from a constant"] = float(np.max(np.abs(D - D[:, [0]])))
+                r["maximum deviation of the state difference from a constant"] = float(np.max(np.abs(D[:, 1:] - D[:, [-1]])))
                 if lam > 0:
-                    u = D[:, 0] / lam
+                    u = D[:, -1] / lam
                     r["maximum |w'u - 1|"] = float(np.max(np.abs(s_t["w"] @ u - 1)))
                     r["maximum |Fu - u|"] = float(np.max(np.abs(s_t["F"] @ u - u)))
                     inv_bc, inv_t = bc_inv(s_bc["fitted"], lam), sbc_inv(s_t["fitted"], lam)

@@ -1,0 +1,94 @@
+meets {'model': 'ANN', 'lags': '[1]', 'initial': 'backcasting'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'lags': '[1]', 'initial': 'backcasting'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAdN', 'lags': '[1]', 'initial': 'backcasting'} {'loss': '5.68e-14', 'errors': '1.42e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'backcasting'} {'loss': '1.42e-13', 'errors': '8.53e-14', 'fitted': '8.53e-14', 'forecasts': '2.84e-14'}
+meets {'model': 'AAdA', 'lags': '[1, 12]', 'initial': 'backcasting'} {'loss': '8.53e-14', 'errors': '8.53e-14', 'fitted': '8.53e-14', 'forecasts': '5.68e-14'}
+meets {'model': 'ANN', 'lags': '[1]', 'initial': 'complete'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'lags': '[1]', 'initial': 'complete'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAdN', 'lags': '[1]', 'initial': 'complete'} {'loss': '5.68e-14', 'errors': '1.42e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'complete'} {'loss': '1.42e-13', 'errors': '8.53e-14', 'fitted': '8.53e-14', 'forecasts': '2.84e-14'}
+meets {'model': 'AAdA', 'lags': '[1, 12]', 'initial': 'complete'} {'loss': '8.53e-14', 'errors': '8.53e-14', 'fitted': '8.53e-14', 'forecasts': '5.68e-14'}
+meets {'model': 'ANN', 'lags': '[1]', 'initial': 'optimal'} {'loss': '5.68e-14', 'errors': '1.42e-14', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'lags': '[1]', 'initial': 'optimal'} {'loss': '5.68e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAdN', 'lags': '[1]', 'initial': 'optimal'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'optimal'} {'loss': '2.84e-14', 'errors': '9.95e-14', 'fitted': '9.95e-14', 'forecasts': '1.85e-13'}
+meets {'model': 'AAdA', 'lags': '[1, 12]', 'initial': 'optimal'} {'loss': '1.71e-13', 'errors': '5.68e-14', 'fitted': '5.68e-14', 'forecasts': '2.84e-14'}
+meets {'model': 'ANN', 'lags': '[1]', 'initial': 'two-stage'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'lags': '[1]', 'initial': 'two-stage'} {'loss': '0.00e+00', 'errors': '7.11e-15', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAdN', 'lags': '[1]', 'initial': 'two-stage'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'two-stage'} {'loss': '8.53e-14', 'errors': '4.26e-14', 'fitted': '4.26e-14', 'forecasts': '4.26e-14'}
+meets {'model': 'AAdA', 'lags': '[1, 12]', 'initial': 'two-stage'} {'loss': '2.84e-14', 'errors': '7.82e-14', 'fitted': '8.53e-14', 'forecasts': '7.11e-14'}
+meets {'model': 'ANN', 'lags': '[1]', 'initial': 'gradient'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'lags': '[1]', 'initial': 'gradient'} {'loss': '5.68e-14', 'errors': '7.11e-15', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAdN', 'lags': '[1]', 'initial': 'gradient'} {'loss': '5.68e-14', 'errors': '7.11e-15', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+meets {'model': 'AAA', 'lags': '[1, 12]', 'initial': 'gradient'} {'loss': '2.84e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAdA', 'lags': '[1, 12]', 'initial': 'gradient'} {'loss': '2.84e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'distribution': 'dlaplace'} {'loss': '5.68e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlaplace'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'distribution': 'ds'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'distribution': 'ds'} {'loss': '5.68e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'distribution': 'dgnorm'} {'loss': '5.68e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dgnorm'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '2.84e-14', 'forecasts': '1.71e-13'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'MSE'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'MSE'} {'loss': '8.88e-15', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'MAE'} {'loss': '8.88e-16', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'MAE'} {'loss': '8.88e-16', 'errors': '1.42e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'HAM'} {'loss': '4.44e-16', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'HAM'} {'loss': '2.22e-16', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'TMSE'} {'loss': '5.68e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'TMSE'} {'loss': '5.68e-14', 'errors': '4.97e-14', 'fitted': '5.68e-14', 'forecasts': '1.71e-13'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'GTMSE'} {'loss': '1.42e-14', 'errors': '4.26e-14', 'fitted': '4.26e-14', 'forecasts': '1.71e-13'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'GTMSE'} {'loss': '7.11e-15', 'errors': '4.26e-14', 'fitted': '4.26e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'MSCE'} {'loss': '1.42e-13', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'MSCE'} {'loss': '5.40e-13', 'errors': '4.97e-14', 'fitted': '4.26e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'GPL'} {'loss': '1.42e-14', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'GPL'} {'loss': '8.17e-14', 'errors': '6.39e-14', 'fitted': '5.68e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'backcasting'} {'loss': '8.53e-14', 'errors': '4.97e-14', 'fitted': '4.26e-14', 'forecasts': '2.27e-13'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} {'loss': '1.14e-13', 'errors': '5.68e-14', 'fitted': '5.68e-14', 'forecasts': '1.56e-13'}
+meets {'model': 'NNN', 'i_order': '[1, 1]', 'ma_order': '[1, 1]', 'lags': '[1, 12]', 'initial': 'backcasting'} {'loss': '1.65e-12', 'errors': '4.19e-13', 'fitted': '4.19e-13', 'forecasts': '6.11e-13'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} {'loss': '2.84e-14', 'errors': '2.84e-14', 'fitted': '2.84e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'backcasting'} {'loss': '5.68e-14', 'errors': '4.26e-14', 'fitted': '4.26e-14', 'forecasts': '4.26e-14'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'initial': 'complete'} {'loss': '8.53e-14', 'errors': '4.97e-14', 'fitted': '4.26e-14', 'forecasts': '2.27e-13'}
+meets {'model': 'NNN', 'ar_order': 1, 'i_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'complete'} {'loss': '1.14e-13', 'errors': '5.68e-14', 'fitted': '5.68e-14', 'forecasts': '1.56e-13'}
+meets {'model': 'NNN', 'i_order': '[1, 1]', 'ma_order': '[1, 1]', 'lags': '[1, 12]', 'initial': 'complete'} {'loss': '1.65e-12', 'errors': '4.19e-13', 'fitted': '4.19e-13', 'forecasts': '6.11e-13'}
+meets {'model': 'ANN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} {'loss': '2.84e-14', 'errors': '2.84e-14', 'fitted': '2.84e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'constant': True, 'initial': 'complete'} {'loss': '5.68e-14', 'errors': '4.26e-14', 'fitted': '4.26e-14', 'forecasts': '4.26e-14'}
+meets {'model': 'ANN', 'initial': 'backcasting'} {'loss': '0.00e+00', 'errors': '1.42e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'backcasting'} {'loss': '0.00e+00', 'errors': '2.84e-14', 'fitted': '2.84e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'ANN', 'initial': 'complete'} {'loss': '0.00e+00', 'errors': '2.84e-14', 'fitted': '2.84e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'complete'} {'loss': '1.71e-13', 'errors': '3.84e-13', 'fitted': '3.84e-13', 'forecasts': '3.84e-13'}
+meets {'model': 'ANN', 'initial': 'optimal'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'AAN', 'initial': 'optimal'} {'loss': '5.68e-14', 'errors': '2.84e-14', 'fitted': '2.84e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'ANN', 'initial': 'two-stage'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'AAN', 'initial': 'two-stage'} {'loss': '5.68e-14', 'errors': '3.13e-13', 'fitted': '3.13e-13', 'forecasts': '2.98e-13'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'LASSO', 'lambda_param': 0.5} {'loss': '1.11e-16', 'errors': '3.77e-13', 'fitted': '3.69e-13', 'forecasts': '3.69e-13'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'LASSO', 'lambda_param': 0.5} {'loss': '1.11e-16', 'errors': '3.55e-13', 'fitted': '3.55e-13', 'forecasts': '3.55e-13'}
+meets {'model': 'AAN', 'initial': 'backcasting', 'loss': 'RIDGE', 'lambda_param': 0.5} {'loss': '0.00e+00', 'errors': '3.77e-13', 'fitted': '3.69e-13', 'forecasts': '3.69e-13'}
+meets {'model': 'AAN', 'initial': 'optimal', 'loss': 'RIDGE', 'lambda_param': 0.5} {'loss': '1.11e-16', 'errors': '3.55e-14', 'fitted': '2.84e-14', 'forecasts': '1.42e-14'}
+meets {'model': 'ANN', 'initial': 'backcasting', 'regressors': 'adapt'} {'loss': '5.68e-14', 'errors': '3.13e-13', 'fitted': '3.13e-13', 'forecasts': '9.95e-14'}
+meets {'model': 'ANN', 'initial': 'optimal', 'regressors': 'adapt'} {'loss': '0.00e+00', 'errors': '2.13e-14', 'fitted': '2.84e-14', 'forecasts': '0.00e+00'}
+meets {'model': 'NNN', 'initial': 'backcasting'} {'loss': '0.00e+00', 'errors': '5.68e-14', 'fitted': '5.68e-14', 'forecasts': '5.68e-14'}
+meets {'model': 'NNN', 'initial': 'optimal'} {'loss': '0.00e+00', 'errors': '5.68e-14', 'fitted': '5.68e-14', 'forecasts': '5.68e-14'}
+ARIMAX without constant {'model': 'NNN', 'ar_order': 1, 'initial': 'backcasting'} {'loss': '2.36e-01', 'errors': '9.74e-02', 'fitted': '9.74e-02', 'forecasts': '5.79e-01'}
+ARIMAX without constant {'model': 'NNN', 'ar_order': 1, 'initial': 'optimal'} {'loss': '9.83e+01', 'errors': '2.50e+01', 'fitted': '2.50e+01', 'forecasts': '6.04e-01'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'backcasting'} {'loss': '9.02e-02', 'errors': '6.17e-02', 'fitted': '6.17e-02', 'forecasts': '2.00e-01'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'backcasting'} {'loss': '9.95e-14', 'errors': '1.07e-14', 'fitted': '7.11e-15', 'forecasts': '7.11e-15'}
+multiplicative error {'model': 'MNN', 'initial': 'backcasting'} {'loss': '8.82e-01', 'errors': '4.51e-02', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+multiplicative error {'model': 'MAN', 'initial': 'backcasting'} {'loss': '6.44e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+additive error, multiplicative season {'model': 'AAM', 'lags': '[1, 12]', 'initial': 'backcasting'} {'loss': '2.89e+00', 'errors': '5.11e-01', 'fitted': '5.11e-01', 'forecasts': '6.72e-01'}
+additive error, dgamma {'model': 'AAN', 'initial': 'backcasting', 'distribution': 'dgamma'} {'loss': '6.44e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+additive error, dlnorm {'model': 'AAN', 'initial': 'backcasting', 'distribution': 'dlnorm'} {'loss': '7.45e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'complete'} {'loss': '9.02e-02', 'errors': '6.17e-02', 'fitted': '6.17e-02', 'forecasts': '2.00e-01'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'complete'} {'loss': '9.95e-14', 'errors': '1.07e-14', 'fitted': '7.11e-15', 'forecasts': '7.11e-15'}
+multiplicative error {'model': 'MNN', 'initial': 'complete'} {'loss': '8.82e-01', 'errors': '4.51e-02', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+multiplicative error {'model': 'MAN', 'initial': 'complete'} {'loss': '6.44e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+additive error, multiplicative season {'model': 'AAM', 'lags': '[1, 12]', 'initial': 'complete'} {'loss': '2.89e+00', 'errors': '5.11e-01', 'fitted': '5.11e-01', 'forecasts': '6.72e-01'}
+additive error, dgamma {'model': 'AAN', 'initial': 'complete', 'distribution': 'dgamma'} {'loss': '6.44e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+additive error, dlnorm {'model': 'AAN', 'initial': 'complete', 'distribution': 'dlnorm'} {'loss': '7.45e-01', 'errors': '4.89e-02', 'fitted': '1.42e-14', 'forecasts': '1.42e-14'}
+ARMA no constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'initial': 'optimal'} {'loss': '1.15e+02', 'errors': '2.50e+01', 'fitted': '2.50e+01', 'forecasts': '2.34e-01'}
+ARMA with constant {'model': 'NNN', 'ar_order': 1, 'ma_order': 1, 'constant': True, 'initial': 'optimal'} {'loss': '1.28e-13', 'errors': '1.07e-14', 'fitted': '7.11e-15', 'forecasts': '7.11e-15'}
+multiplicative error {'model': 'MNN', 'initial': 'optimal'} {'loss': '8.82e-01', 'errors': '4.51e-02', 'fitted': '0.00e+00', 'forecasts': '0.00e+00'}
+multiplicative error {'model': 'MAN', 'initial': 'optimal'} {'loss': '7.05e-01', 'errors': '4.66e-02', 'fitted': '1.42e-14', 'forecasts': '0.00e+00'}
+additive error, multiplicative season {'model': 'AAM', 'lags': '[1, 12]', 'initial': 'optimal'} {'loss': '4.36e+01', 'errors': '3.63e+00', 'fitted': '3.63e+00', 'forecasts': '3.49e+00'}
+additive error, dgamma {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dgamma'} {'loss': '6.97e-01', 'errors': '4.67e-02', 'fitted': '2.84e-14', 'forecasts': '0.00e+00'}
+additive error, dlnorm {'model': 'AAN', 'initial': 'optimal', 'distribution': 'dlnorm'} {'loss': '7.78e-01', 'errors': '4.65e-02', 'fitted': '2.84e-14', 'forecasts': '0.00e+00'}

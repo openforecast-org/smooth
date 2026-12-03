@@ -482,7 +482,7 @@ EXTRA = {  # per claim: name, summary, role, scope, strength or verification, re
            "absorbs a constant, and its initial states follow the data, adding a constant to the data changes "
            "no estimate and moves fitted values and forecasts by that constant.", "principal", FORMAL_SCOPE,
            None, None, [], ["C14", "C15", "C16"]),
-    "C6": ("Corollary: the shifted Box-Cox transform gives TBATS the same loss", "For TBATS, adding the Box-Cox parameter "
+    "C6": ("The shifted Box-Cox transform gives TBATS the same loss", "For TBATS, adding the Box-Cox parameter "
            "to the transformed data leaves the loss, its minimum and the fit at the minimum unchanged, under "
            "four of its five initialisations.", "principal",
            {"population": "smooth's Python TBATS (version 1.3.0)",
@@ -492,7 +492,7 @@ EXTRA = {  # per claim: name, summary, role, scope, strength or verification, re
     "C7": ("Counterexamples: without an absorbing state, a constant changes the fit", "A regression without an intercept or an "
            "ARMA without a constant fits a shifted series differently.", "secondary", FORMAL_SCOPE, None, None,
            [("qualifies", "C5")], []),
-    "C8": ("Not identical to 1e-11 at the same parameters", "Evaluated at the same parameters, the two "
+    "C8": ("TBATS fits at the same parameters agree to 1.2e-10, not to the planned 1e-11", "Evaluated at the same parameters, the two "
            "transforms differ by up to about one in ten billion, more than the planned bound of one in a "
            "hundred billion.", "secondary", {**TBATS_SCOPE, "conditions": ["fixed structure", "evaluation at the Box-Cox estimates"]}, "moderate",
            "The planned bound was exceeded by one order of magnitude, with optimised initial states, on 90 new "
@@ -569,7 +569,7 @@ ADAM_COROLLARY = {
                  "same loss, minimiser, errors, fitted values and point forecasts at the minimum as fitting it to "
                  "the [[D8:Box-Cox transform]], the fitted values and forecasts in the space of the data except at "
                  "$\\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.",
-    "name": "Corollary: the shifted Box-Cox transform gives an ADAM model the same fit",
+    "name": "The shifted Box-Cox transform gives an ADAM SSOE model the same fit",
     "summary": "Any ADAM model with a level, a unit root or an intercept, and initial states that follow the data, "
                "gives the same fit to the shifted and to the original Box-Cox transform.",
     "about": {"subject": "D9", "relation": "gives the same fit as", "object": "D25", "comparator": "D8",

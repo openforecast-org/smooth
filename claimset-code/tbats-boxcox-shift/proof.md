@@ -75,6 +75,24 @@ parameters agrees between $z_t$ and $z_t + c$ only up to that sensitivity; the C
 Initial states or parameters provided by the user, and losses written by the user that see the data level, are
 outside (C2) and (C3).
 
+## Corollary (H16): the shifted Box-Cox transform in an ADAM model
+
+Let an ADAM single-source-of-error model meet (C1)-(C3) for the data it is fitted to, with $y_t > 0$, $z_t$ their
+Box-Cox transform and $\tilde{z}_t = z_t + \lambda$ the shifted one. Then for every $\lambda \in [0, 1]$, fixed or
+estimated, fitting the model to $\tilde{z}_t$ gives the same loss, minimiser, errors, fitted values and point
+forecasts at the minimum as fitting it to $z_t$, the fitted values and forecasts in the space of the data except at
+$\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.
+
+Proof. The Jacobian of the shifted transform, $\partial \tilde{z}_t / \partial y_t = y_t^{\lambda - 1}$, is that of
+the Box-Cox transform, so the likelihoods of $y_t$ differ only through the errors. For each $\lambda$, the data
+$\tilde{z}_t$ are $z_t$ moved by $c = \lambda$, so by the Theorem the loss is the same function of the other
+parameters; this holding for every $\lambda$, the loss is the same function of all the parameters, $\lambda$
+included, and the joint minimiser is the same. At the minimiser the transformed fitted values and forecasts are
+$\hat{z} + \lambda$, and $\lambda((\hat{z} + \lambda) - \lambda) + 1 = \lambda\hat{z} + 1$, so for
+$0 < \lambda < 1$ the two inverses agree, floor included; at $\lambda = 0$ both are $\exp(\hat{z})$; at
+$\lambda = 1$ the shifted inverse is $\hat{z} + 1$ and the Box-Cox inverse $\max(\hat{z} + 1, 0)$, equal where
+$\hat{z} \ge -1$.
+
 ## Corollary (H6): smooth's TBATS with the shifted Box-Cox transform
 
 In smooth's TBATS, the level enters the measurement vector with weight 1 ($w_1 = 1$), and the level's column of

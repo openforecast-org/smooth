@@ -1,0 +1,56 @@
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 0.2, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 0.2, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 3.213792179046493e-07, 'conditions': {'phi': -0.9, 'mean': 0.2, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 1.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 1.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.0798658189870025e-08, 'conditions': {'phi': -0.9, 'mean': 1.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.4487717647782006e-07, 'conditions': {'phi': -0.9, 'mean': 1.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 5.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 5.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.1277260173470083e-06, 'conditions': {'phi': -0.9, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.9, 'mean': 5.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 0.2, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 0.2, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.6164280758346194e-07, 'conditions': {'phi': -0.5, 'mean': 0.2, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 1.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.1914748200033713e-07, 'conditions': {'phi': -0.5, 'mean': 1.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 1.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 2.42389752269645e-07, 'conditions': {'phi': -0.5, 'mean': 1.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.8979530018725654e-06, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.1723493693049925e-06, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: constant at the optimum of z + k above the largest absolute value of the data (1 = yes)', 'value': 1.0, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 8.682996082143291e-07, 'conditions': {'phi': -0.5, 'mean': 5.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 8.085271214763878e-07, 'conditions': {'phi': 0.5, 'mean': 1.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 2.6059541392842167e-07, 'conditions': {'phi': 0.5, 'mean': 1.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 2.462400284231059e-07, 'conditions': {'phi': 0.5, 'mean': 1.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.312285171170771e-07, 'conditions': {'phi': 0.5, 'mean': 5.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 2.0694066048265736e-06, 'conditions': {'phi': 0.5, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.0935556193913953e-07, 'conditions': {'phi': 0.5, 'mean': 5.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.6477702266537442e-07, 'conditions': {'phi': 0.9, 'mean': 0.2, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 1.7881510189221572e-08, 'conditions': {'phi': 0.9, 'mean': 0.2, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 3.8853422694440365e-08, 'conditions': {'phi': 0.9, 'mean': 1.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.801325574066428e-07, 'conditions': {'phi': 0.9, 'mean': 1.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.452989133887919e-07, 'conditions': {'phi': 0.9, 'mean': 5.0, 'sd': 0.05, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 5.864609675665378e-07, 'conditions': {'phi': 0.9, 'mean': 5.0, 'sd': 0.05, 'k': 1.0}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.756225954298532e-07, 'conditions': {'phi': 0.9, 'mean': 5.0, 'sd': 0.5, 'k': 0.3}}
+{'variable': 'ARMA constant: moved constant minus k times (1 - phi)', 'value': 4.110832988457602e-07, 'conditions': {'phi': 0.9, 'mean': 5.0, 'sd': 0.5, 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in loss', 'value': 0.0, 'conditions': {'initial': 'backcasting', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in errors', 'value': 7.105427357601002e-15, 'conditions': {'initial': 'backcasting', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in fitted', 'value': 7.105427357601002e-15, 'conditions': {'initial': 'backcasting', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in forecasts', 'value': 0.0, 'conditions': {'initial': 'backcasting', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in loss', 'value': 0.0, 'conditions': {'initial': 'backcasting', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in errors', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'backcasting', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in fitted', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'backcasting', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in forecasts', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'backcasting', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in loss', 'value': 0.0, 'conditions': {'initial': 'optimal', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in errors', 'value': 1.4210854715202004e-14, 'conditions': {'initial': 'optimal', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in fitted', 'value': 1.4210854715202004e-14, 'conditions': {'initial': 'optimal', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in forecasts', 'value': 1.4210854715202004e-14, 'conditions': {'initial': 'optimal', 'k': 0.3}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in loss', 'value': 0.0, 'conditions': {'initial': 'optimal', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in errors', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'optimal', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in fitted', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'optimal', 'k': 1.0}}
+{'variable': 'series with a zero at t = 41, identical parameters: difference in forecasts', 'value': 5.684341886080802e-14, 'conditions': {'initial': 'optimal', 'k': 1.0}}

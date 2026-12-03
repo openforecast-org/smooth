@@ -1,0 +1,9 @@
+H5 Lemma 1: errors equal, states moved by c u, forecasts moved by c (symbolic, u = e1): holds
+H5 Lemma 1 with a general direction u (numerical, 20 random systems): holds
+H5 Lemma 2: regression with an intercept moves the intercept by c only (symbolic): holds
+H5 Lemma 3: a backward pass with F moves the returned states by c u (symbolic): holds
+H6 TBATS: w[0] = 1 and F[:, 0] = e1 on the matrices smooth builds (81 structures): holds
+H6 TBATS: the Jacobian term does not depend on c (symbolic): holds
+H6 Inverse of SBC at z + lambda equals the inverse of BC at z, except where BC floors (symbolic): holds
+H7 Regression without an intercept: errors change (symbolic): holds
+H7 ARMA(1,1) without a constant: first error moves by c(1 - phi), minimised CSS changes: holds

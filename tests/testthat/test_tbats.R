@@ -63,11 +63,40 @@ test_that("lambda is estimated in [0, 1] and falls back to 1 when it cannot be",
     expect_true(fit$lambda>=0 && fit$lambda<=1);
     expect_true(any(names(fit$B)=="lambda"));
     expect_warning(fitNegative <- tbats(AirPassengers-200, harmonics=5, trend="additive", orders=orders0),
-                   "positive data");
+                   "non-negative data");
     expect_equal(fitNegative$lambda, 1);
-    expect_message(fitMSE <- tbats(AirPassengers, harmonics=5, trend="additive", orders=orders0, loss="MSE"),
+    expect_warning(fitMSE <- tbats(AirPassengers, harmonics=5, trend="additive", orders=orders0, loss="MSE"),
                    "likelihood");
     expect_equal(fitMSE$lambda, 1);
+});
+
+# Issue #447: lambda=1 is the identity, so the fit, the forecasts and the likelihood follow
+# negative data; with zeros, lambda<1 needs a loss other than the likelihood and lambda>0
+test_that("negative data are modelled as they are, and zeros need lambda=1 with the likelihood", {
+    y <- 300-AirPassengers;
+    fit <- suppressWarnings(tbats(y, harmonics=5, trend="additive", orders=orders0, h=12));
+    expect_true(min(fitted(fit))<0);
+    expect_true(min(fit$forecast)<0);
+    expect_true(is.finite(logLik(fit)));
+    expect_equal(sum(pointLik(fit)), as.numeric(logLik(fit)));
+    expect_true(is.finite(logLik(sm(fit, harmonics=1, trend="none", orders=orders0))));
+
+    yZero <- AirPassengers;
+    yZero[c(10, 50)] <- 0;
+    expect_warning(fitLik <- tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0.5),
+                   "occurrence");
+    expect_equal(fitLik$lambda, 1);
+    expect_warning(fitLog <- tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0, loss="MAE"),
+                   "lambda=0 needs positive data");
+    expect_equal(fitLog$lambda, 1);
+    # No likelihood: the Jacobian is infinite at the zeros
+    fitMSE <- suppressWarnings(tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0.5,
+                                     loss="MSE"));
+    expect_equal(fitMSE$lambda, 0.5);
+    expect_true(is.na(logLik(fitMSE)));
+    expect_true(all(is.na(fitMSE$ICs)));
+    expect_equal(which(is.na(pointLik(fitMSE))), c(10, 50));
+    expect_true(all(is.finite(forecast(fitMSE, h=12, interval="prediction")$upper)));
 });
 
 test_that("all the distributions are fitted and the dgnorm shape is estimated", {

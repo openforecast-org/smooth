@@ -273,7 +273,13 @@ class TBATS:
         ``"none"``, ``"additive"``, ``"damped"`` or ``"auto"`` (selected by IC).
     lambda_bc : float or None
         The Box-Cox parameter (R's ``lambda``). None estimates it in [0, 1] with
-        ``loss="likelihood"`` and sets it to 1 otherwise.
+        ``loss="likelihood"`` and sets it to 1 otherwise. Any data can be modelled
+        with 1. A value below 1 needs non-negative data, and it is set to 1 with a
+        warning otherwise. With zeros it needs a loss other than the likelihood and
+        a value above 0: the likelihood is then not computed (``loglik``, the
+        information criteria and ``ICs`` are NaN, and so is ``point_lik()`` at the
+        zeros), as the Jacobian of the transform is infinite at zero. Use
+        ``occurrence`` to model the zeros with the likelihood.
     orders : dict or None
         ``{"ar": ..., "ma": ..., "select": ...}`` aligned with ``lags``; a single
         value refers to the lag 1. None means ``{"ar": 3, "ma": 3, "select": True}``:
@@ -779,6 +785,10 @@ class TBATS:
             best = self._closest(best, y_in_sample, table, lam_spec, settings, xreg_fit)
             ics[best["distribution"]] = self._ic(best)
 
+        # No likelihood with zeros at lambda<1: the Jacobian is infinite there
+        if best["elements"]["lambda"] != 1 and np.any(y_in_sample[ot] == 0):
+            best["loglik"] = np.nan
+            ics = {key: np.nan for key in ics}
         self._best = best
         self._settings_used = settings
         self.ICs = ics
@@ -1476,7 +1486,11 @@ class TBATS:
                 y_bc[ot] - location.residuals[ot],
                 scale[ot],
                 shape,
-            ) + (0.0 if lam == 1 else (lam - 1) * _log_r(y[ot]))
+            ) + (
+                0.0
+                if lam == 1
+                else np.where(y[ot] == 0, np.nan, (lam - 1) * _log_r(y[ot]))
+            )
             # The occurrence model: the zeros have only its likelihood
             if location._occurrence["model"] is not None:
                 p_fitted = location._occurrence["p_fitted"]
@@ -2377,7 +2391,10 @@ class TBATS:
 
         # The log-likelihood of the data: the sizes with the Jacobian of their
         # transform, the occurrence, and the parameters of both models (one scale)
-        jacobian = 0.0 if lam == 1 else (lam - 1) * _log_r(y[ot])
+        # Infinite at the zeros with lambda<1, which have no likelihood
+        jacobian = (
+            0.0 if lam == 1 else np.where(y[ot] == 0, np.nan, (lam - 1) * _log_r(y[ot]))
+        )
         scale_model.loglik_sm_ = scale_model.loglik + float(_sum_r(jacobian))
         if self._occurrence["model"] is not None:
             p_fitted = self._occurrence["p_fitted"]

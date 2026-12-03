@@ -53,30 +53,30 @@ def box_cox_sizes(y: NDArray, lam: float, ot_logical: NDArray) -> NDArray:
 
 def lambda_spec(lam: Optional[float], y: NDArray, loss: str) -> Dict[str, Any]:
     """How lambda is treated: estimated in [0, 1] only with the likelihood and
-    positive data; otherwise fixed (provided, or 1)."""
-    if lam is not None:
-        if lam < 0 or lam > 1:
-            raise ValueError("lambda should lie in [0, 1].")
-        if np.any(y <= 0) and lam != 1:
-            warnings.warn(
-                "The Box-Cox transform needs positive data. Setting lambda=1.",
-                stacklevel=3,
-            )
-            lam = 1.0
-        return {"estimate": False, "value": float(lam)}
-    if np.any(y <= 0):
-        warnings.warn(
-            "The Box-Cox transform needs positive data. Setting lambda=1.",
-            stacklevel=3,
-        )
+    positive data; otherwise fixed (provided, or 1 with a warning). lambda<1 needs
+    non-negative data, and with zeros a loss other than the likelihood, whose
+    Jacobian is infinite at zero, and lambda above 0."""
+    if lam is not None and (lam < 0 or lam > 1):
+        raise ValueError("lambda should lie in [0, 1].")
+    if lam == 1:
         return {"estimate": False, "value": 1.0}
-    if loss != "likelihood":
-        warnings.warn(
-            'lambda is estimated with loss="likelihood" only. Setting lambda=1.',
-            stacklevel=3,
+    # Why lambda is set to 1, if it is
+    reason = None
+    if np.any(y < 0):
+        reason = "The Box-Cox transform with lambda<1 needs non-negative data."
+    elif np.any(y == 0) and loss == "likelihood":
+        reason = (
+            "The likelihood of the Box-Cox transform with lambda<1 is unbounded "
+            "with zeros: model them with occurrence."
         )
+    elif lam is None and loss != "likelihood":
+        reason = 'lambda is estimated with loss="likelihood" only.'
+    elif np.any(y == 0) and lam == 0:
+        reason = "The Box-Cox transform with lambda=0 needs positive data."
+    if reason is not None:
+        warnings.warn(f"{reason} Setting lambda=1.", stacklevel=3)
         return {"estimate": False, "value": 1.0}
-    return {"estimate": True, "value": None}
+    return {"estimate": lam is None, "value": None if lam is None else float(lam)}
 
 
 # The explanatory variables

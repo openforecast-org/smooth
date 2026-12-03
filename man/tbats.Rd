@@ -49,7 +49,13 @@ information criterion.}
 
 \item{lambda}{The Box-Cox parameter. If \code{NULL}, it is estimated in [0, 1]
 together with the other parameters (with \code{loss="likelihood"} only;
-otherwise it is set to 1).}
+otherwise it is set to 1). Any data can be modelled with \code{lambda=1}. A
+value below 1 needs non-negative data, and it is set to 1 with a warning
+otherwise. With zeros it needs a loss other than the likelihood and a value
+above 0: the likelihood is then not computed (\code{logLik()} and the
+information criteria are \code{NA}, and so is \code{pointLik()} at the zeros), as
+the Jacobian of the transform is infinite at zero. Use \code{occurrence} to
+model the zeros with the likelihood.}
 
 \item{orders}{The orders of the ARMA, \code{list(ar, ma, select)}, aligned with
 \code{lags} as in \link[smooth]{adam}. A single value refers to the lag 1. The

@@ -1,0 +1,16 @@
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'optimal'} 0.3 own starts {'loss': '2.7e-01', 'errors': '3.8e-01', 'fitted': '3.8e-01', 'forecasts': '3.9e-01'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'optimal'} 0.3 common start {'loss': '6.5e-06', 'errors': '3.0e-03', 'fitted': '3.0e-03', 'forecasts': '3.2e-03'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'optimal'} 1.0 own starts {'loss': '3.7e-02', 'errors': '5.0e-01', 'fitted': '5.0e-01', 'forecasts': '4.3e-01'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'optimal'} 1.0 common start {'loss': '9.2e-05', 'errors': '9.5e-03', 'fitted': '9.5e-03', 'forecasts': '9.9e-03'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'two-stage'} 0.3 own starts {'loss': '4.3e-01', 'errors': '3.2e-01', 'fitted': '3.2e-01', 'forecasts': '2.6e-01'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'two-stage'} 0.3 common start {'loss': '2.1e-05', 'errors': '1.8e-03', 'fitted': '1.8e-03', 'forecasts': '1.3e-03'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'two-stage'} 1.0 own starts {'loss': '1.8e-02', 'errors': '1.4e-01', 'fitted': '1.4e-01', 'forecasts': '1.2e-01'}
+{'model': 'AAA', 'lags': [1, 12], 'initial': 'two-stage'} 1.0 common start {'loss': '3.9e-05', 'errors': '3.4e-03', 'fitted': '3.4e-03', 'forecasts': '2.9e-03'}
+{'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 0.3 own starts {'loss': '2.5e-05', 'errors': '1.3e-04', 'fitted': '1.3e-04', 'forecasts': '8.6e-05'}
+{'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 0.3 common start {'loss': '3.9e-12', 'errors': '6.0e-06', 'fitted': '6.0e-06', 'forecasts': '7.2e-06'}
+{'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 1.0 own starts {'loss': '7.3e-05', 'errors': '1.7e-04', 'fitted': '1.7e-04', 'forecasts': '9.8e-05'}
+{'model': 'AAN', 'constant': True, 'initial': 'two-stage'} 1.0 common start {'loss': '6.7e-11', 'errors': '6.2e-06', 'fitted': '6.2e-06', 'forecasts': '2.1e-06'}
+{'model': 'AAN', 'constant': True, 'initial': 'optimal'} 0.3 own starts {'loss': '4.9e-10', 'errors': '3.1e-05', 'fitted': '3.1e-05', 'forecasts': '1.1e-05'}
+{'model': 'AAN', 'constant': True, 'initial': 'optimal'} 0.3 common start {'loss': '4.0e-13', 'errors': '4.7e-07', 'fitted': '4.7e-07', 'forecasts': '2.5e-06'}
+{'model': 'AAN', 'constant': True, 'initial': 'optimal'} 1.0 own starts {'loss': '5.9e-11', 'errors': '8.5e-06', 'fitted': '8.5e-06', 'forecasts': '1.3e-05'}
+{'model': 'AAN', 'constant': True, 'initial': 'optimal'} 1.0 common start {'loss': '4.0e-13', 'errors': '4.5e-07', 'fitted': '4.5e-07', 'forecasts': '2.5e-06'}

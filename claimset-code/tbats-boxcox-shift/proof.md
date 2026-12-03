@@ -75,14 +75,12 @@ parameters agrees between $z_t$ and $z_t + c$ only up to that sensitivity; the C
 Initial states or parameters provided by the user, and losses written by the user that see the data level, are
 outside (C2) and (C3).
 
-## Corollary (H19): the shifted Box-Cox transform in an ADAM model
+## Corollary (H20): the shifted Box-Cox transform in an ADAM model
 
-Let an ADAM single-source-of-error model meet (C1)-(C3) for the data it is fitted to, namely a pure additive ETS model
-(additive error, trend and seasonality), alone or with ARMA, an ARIMA with differencing, or a regression with an
-intercept (in ADAM or greybox's ALM), with a location-family error distribution or a built-in loss of the errors; let
-$y_t > 0$, $z_t$ be their Box-Cox transform and $\tilde{z}_t = z_t + \lambda$ the shifted one. Then for every
-$\lambda \in [0, 1]$, fixed or estimated, the loss of the model fitted to $\tilde{z}_t$, at initial states moved by
-$\lambda\mathbf{u}$, is the loss of the model fitted to $z_t$ at the same parameters. So at the minimum the other
+Let an ADAM single-source-of-error model, or a regression fitted by greybox's ALM, meet (C1)-(C3) for the data it is
+fitted to; let $y_t > 0$, $z_t$ be their Box-Cox transform and $\tilde{z}_t = z_t + \lambda$ the shifted one. Then for
+every $\lambda \in [0, 1]$, fixed or estimated, the loss of the model fitted to $\tilde{z}_t$, at initial states moved
+by $\lambda\mathbf{u}$, is the loss of the model fitted to $z_t$ at the same parameters. So at the minimum the other
 parameter estimates, $\lambda$ included, and the errors are the same, and the transformed fitted values and point
 forecasts move by $\lambda$; in the space of the data they are the same except at $\lambda = 1$, where the inverse
 of the Box-Cox transform floors at zero. What the optimiser returns can still differ, its starting values and initial
@@ -92,16 +90,15 @@ Proof. The Jacobian of the shifted transform, $\partial \tilde{z}_t / \partial y
 the Box-Cox transform, so the likelihoods of $y_t$ differ only through the errors. For each $\lambda$, the data
 $\tilde{z}_t$ are $z_t$ moved by $c = \lambda$, so by Lemma 1 the errors of $\tilde{z}_t$ at initial states
 $\mathbf{v}_0 + \lambda\mathbf{u}$ are those of $z_t$ at $\mathbf{v}_0$, the other parameters being the same, and by
-(C3) so is the loss. The initial states the models above use (backcast, or a regression with an intercept plus
-deviations, or optimised without data-dependent bounds) move by $\lambda\mathbf{u}$ (Lemmas 2 and 3), so the loss is
-the same function of the other parameters for every $\lambda$, hence of all of them, $\lambda$ included, and their
-joint minimiser is the same. At the minimiser the transformed fitted values and forecasts are $\hat{z} + \lambda$, and
+(C3) so is the loss. By (C2) the initial states the method gives move by $\lambda\mathbf{u}$, so the loss is the same
+function of the other parameters for every $\lambda$, hence of all of them, $\lambda$ included, and their joint
+minimiser is the same. At the minimiser the transformed fitted values and forecasts are $\hat{z} + \lambda$, and
 $\lambda((\hat{z} + \lambda) - \lambda) + 1 = \lambda\hat{z} + 1$, so for $0 < \lambda < 1$ the two inverses agree,
 floor included; at $\lambda = 0$ both are $\exp(\hat{z})$; at $\lambda = 1$ the shifted inverse is $\hat{z} + 1$ and
 the Box-Cox inverse $\max(\hat{z} + 1, 0)$, equal where $\hat{z} \ge -1$.
 
-ARMA with a constant is left out: the constant's bound depends on the data, and under backcasting with an MA part the
-backward pass starts from the data mean, so the losses agree only up to a term that decays with the sample size.
+Which models meet the conditions is found by the independent checks, not by this proof: in a regression with an
+intercept and AR terms, for instance, $\mathbf{u}$ moves the intercept by $1 - \sum_j \phi_j$.
 
 ## Corollary (H18): smooth's TBATS with the shifted Box-Cox transform
 

@@ -40,9 +40,12 @@ SPECS = {
     "ETS(A,A,M)": dict(model="AAM", lags=[1, 12]),
     "ETS(A,M,N)": dict(model="AMN"),
 }
+LOSSES = ("MSE", "MAE", "HAM", "MSEh", "MAEh", "HAMh", "MSCE", "MACE", "CHAM", "TMSE", "TMAE", "THAM", "GTMSE",
+          "GTMAE", "GTHAM", "GPL")
 INITIALS = ["backcasting", "complete", "optimal", "two-stage", "gradient"]
 EXTRA = {  # distributions and losses, on a subset
-    "ETS(A,N,N)": ["dlaplace", "ds", "dgnorm", "MSE", "MAE", "HAM", "MSEh", "TMSE", "GTMSE", "GPL", "MSCE"],
+    "ETS(A,N,N)": ["dlaplace", "ds", "dgnorm", *LOSSES, "LASSO", "RIDGE"],
+    "ETSX(A,N,N)": ["LASSO", "RIDGE"],
     "ETS(A,A,A)": ["dlaplace", "dgnorm", "MAE", "GTMSE", "admissible", "none"],
     "ARMA(1,1) with constant": ["dlaplace", "ds", "MSE", "MAE", "TMSE", "admissible"],
     "ARIMA(1,1,1)": ["dlaplace", "MAE", "GPL", "admissible"],
@@ -54,8 +57,9 @@ def case_kw(extra):
         return {}
     if extra in ("admissible", "none"):
         return dict(bounds=extra)
-    return dict(loss=extra) if extra in ("MSE", "MAE", "HAM", "MSEh", "TMSE", "GTMSE", "GPL", "MSCE") \
-        else dict(distribution=extra)
+    if extra in ("LASSO", "RIDGE"):
+        return dict(loss=extra, lambda_param=0.5)
+    return dict(loss=extra) if extra in LOSSES else dict(distribution=extra)
 
 
 def shiftable(names):

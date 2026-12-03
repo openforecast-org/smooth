@@ -67,6 +67,8 @@ def evaluate(kw, z, X, par, ini, moved=None, h=6, **extra):
     for key in ("persistence", "phi", "arma"):
         if key in par:
             kw[key] = par[key]
+    if "gnorm_shape" in par:
+        kw["gnorm_shape"] = par["gnorm_shape"]
     if kw.get("constant"):
         kw["constant"] = par["constant"] + (moved or {}).get("constant", 0.0)
     return ADAM(**kw, h=h, **extra).fit(z, X)

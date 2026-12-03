@@ -560,6 +560,15 @@ LIMITATIONS = [
      "between that plan and its run, which flags the plan's code as changed; it is not analysis code.",
      ["C5", "C7"], "reduces_precision", "none"),
 ]
+TBATS_PRIOR = ("B2", "TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS "
+               "fitted with that transform and with the shifted one.")
+PRIOR = {  # the closest earlier work each claim addresses, by pre-renumber ID
+    "C5": [("B1", "The Box-Cox family is defined up to a constant for each lambda; this claim shows what a constant "
+                  "does to a fitted state space model.")],
+    "C21": [("B1", "The Box-Cox family is defined up to a constant for each lambda; this claim shows that the "
+                   "constant lambda leaves the fit of an ADAM model unchanged.")],
+    "C6": [TBATS_PRIOR], "C1": [TBATS_PRIOR], "C2": [TBATS_PRIOR],
+}
 ADAM_COROLLARY = {
     "id": "C21", "type": "formal", "role": "principal", "novelty": "no_prior_found",
     "statement": "For an [[D25:ADAM single-source-of-error state space model]] that meets the conditions of the "
@@ -779,10 +788,7 @@ def complete(d, out_dir):
             q["variable"] = {"mean paired difference": "D14", "share of divergent series": "D15",
                              "maximum relative difference": "D13"}.get(q["variable"], q["variable"])
         c["relations"] = [{"type": t, "target": target, "id_type": "local"} for t, target in relations]
-        if c["id"] == "C5":
-            c["relations"].append({"type": "addresses", "reference": "B1", "note": "The Box-Cox family is "
-                                   "defined up to a constant for each lambda; this claim shows what a constant "
-                                   "does to a fitted state-space model."})
+        c["relations"] += [{"type": "addresses", "reference": b, "note": note} for b, note in PRIOR.get(c["id"], [])]
         c["novelty"] = "no_prior_found"
         for sup in c["support"]:
             if sup["kind"] == "empirical_quant":

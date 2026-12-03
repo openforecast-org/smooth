@@ -16,25 +16,25 @@
    "lab_record": "A2",
    "questions": 1,
    "hypotheses": {
-    "total": 13,
+    "total": 14,
     "supported": 12,
     "not_supported": 1,
-    "inconclusive": 0,
+    "inconclusive": 1,
     "revised": 0,
     "abandoned": 0,
     "open": 0,
     "from_exploration": 7
    },
    "tests": {
-    "total": 15,
-    "supported": 12,
-    "not_supported": 3,
-    "inconclusive": 0
+    "total": 20,
+    "supported": 13,
+    "not_supported": 6,
+    "inconclusive": 1
    },
    "runs": {
-    "total": 28,
-    "confirmatory": 6,
-    "exploratory": 22,
+    "total": 65,
+    "confirmatory": 11,
+    "exploratory": 54,
     "failed": 1
    },
    "not_claimed": [
@@ -44,7 +44,7 @@
      "outcome": "not_supported",
      "because": "reworded",
      "into": "C7",
-     "why": "The statement was reworded after this verdict and decided again under PL6, whose verdict is the claim's. This verdict: Rule of PL2 for not supported met: the independent check AC4.CK2 confirms the conditions and the identity of the loss at identical parameters in all 168 fits (AC4.RN6), but finds two fits with initial two-stage where TBATS with the SBC ends at a different optimum (log-likelihood differing by up to 0.048, estimated lambda by 0.041), a counterexample to the statement that TBATS fitted with the SBC gives the same estimates; AC4.RN4 traces it to the optimiser's sensitivity to rounding. Repairing it requires stating the result for the loss and its minimiser rather than for every fit, a change of the statement.",
+     "why": "The statement was reworded after this verdict and decided again under PL9, whose verdict is the claim's. This verdict: Rule of PL2 for not supported met: the independent check AC4.CK2 confirms the conditions and the identity of the loss at identical parameters in all 168 fits (AC4.RN6), but finds two fits with initial two-stage where TBATS with the SBC ends at a different optimum (log-likelihood differing by up to 0.048, estimated lambda by 0.041), a counterexample to the statement that TBATS fitted with the SBC gives the same estimates; AC4.RN4 traces it to the optimiser's sensitivity to rounding. Repairing it requires stating the result for the loss and its minimiser rather than for every fit, a change of the statement.",
      "statement": "TBATS with the shifted transform gives the same estimates and fit as with Box-Cox"
     },
     {
@@ -53,8 +53,44 @@
      "outcome": "not_supported",
      "because": "reworded",
      "into": "C7",
-     "why": "The statement was reworded after this verdict and decided again under PL6, whose verdict is the claim's. This verdict: Rule of PL4 for not supported met: the independent check AC5.CK1 confirms the derivation, the conditions in smooth's code and the outputs at identical parameters (AC5.RN2, AC5.RN3), but finds that with initial gradient and the losses solved by IRLS (MAE, HAM, the dlaplace and ds likelihoods) the loss value at identical parameters differs between the transforms by up to 7e-4 relative, a counterexample to the statement that the loss is the same function of the parameters; AC5.RN4 traces it to the rounding sensitivity of the inner solve. Repairing it requires qualifying the statement for that case.",
+     "why": "The statement was reworded after this verdict and decided again under PL9, whose verdict is the claim's. This verdict: Rule of PL4 for not supported met: the independent check AC5.CK1 confirms the derivation, the conditions in smooth's code and the outputs at identical parameters (AC5.RN2, AC5.RN3), but finds that with initial gradient and the losses solved by IRLS (MAE, HAM, the dlaplace and ds likelihoods) the loss value at identical parameters differs between the transforms by up to 7e-4 relative, a counterexample to the statement that the loss is the same function of the parameters; AC5.RN4 traces it to the rounding sensitivity of the inner solve. Repairing it requires qualifying the statement for that case.",
      "statement": "The loss is the same under all five initialisations, gradient included"
+    },
+    {
+     "lab_event": "H15",
+     "lab_plan": "PL6",
+     "outcome": "supported",
+     "because": "reworded",
+     "into": "C7",
+     "why": "The statement was reworded after this verdict and decided again under PL9, whose verdict is the claim's. This verdict: Rule of PL6 met: every step of the proof is derived; RN9's computer-algebra check holds for every step; the independent check AC6.CK1 confirms the statement in full, with the loss equal at identical parameters to 3.2e-14 over 416 cases of the four initialisations and the built-in losses (AC6.RN4), the outputs equal at identical parameters and differing at lambda = 1 only where the Box-Cox inverse floors (AC6.RN2), and selections identical (AC6.RN6).",
+     "statement": "TBATS gives the same loss and minimiser with both transforms, its parameters unnamed"
+    },
+    {
+     "lab_event": "H16",
+     "lab_plan": "PL7",
+     "outcome": "not_supported",
+     "because": "reworded",
+     "into": "C2",
+     "why": "The statement was reworded after this verdict and decided again under PL11, whose verdict is the claim's. This verdict: Rule of PL7 for not supported met: every step of the proof is derived and RN10's computer-algebra check holds, but the independent check AC7.CK1 confirms the statement only in part: the minimiser is not the same as worded, since the initial states (and an ARMA constant, by lambda(1 - phi), with its pre-sample state by lambda phi) move along the direction absorbing the constant (AC7.RN1), and the models meeting the conditions need naming, an ARMA constant's bound depending on the data (AC7.RN6). These cannot be repaired without changing the statement.",
+     "statement": "An ADAM model meeting the conditions gives the same minimiser with both transforms"
+    },
+    {
+     "lab_event": "H17",
+     "lab_plan": "PL8",
+     "outcome": "not_supported",
+     "because": "reworded",
+     "into": "C2",
+     "why": "The statement was reworded after this verdict and decided again under PL11, whose verdict is the claim's. This verdict: Rule of PL8 for not supported met: every step of the proof is derived and RN11's computer-algebra check holds, but the independent check AC8.CK1 disputes two of the named examples: additive-error ETS with multiplicative trend or seasonality does not meet condition (i) (AC8.RN9), and ARMA with a constant and an MA part under backcasting or complete meets condition (ii) only up to a term that decays with the sample size, the backcast starting from the data mean (AC8.RN9, AC8.RN5). These cannot be repaired without changing the statement.",
+     "statement": "The same for ADAM models named by example, additive-error ETS and ARMA with a constant included"
+    },
+    {
+     "lab_event": "H19",
+     "lab_plan": "PL10",
+     "outcome": "not_supported",
+     "because": "reworded",
+     "into": "C2",
+     "why": "The statement was reworded after this verdict and decided again under PL11, whose verdict is the claim's. This verdict: Rule of PL10 for not supported met: every step of the proof is derived and RN13's computer-algebra check holds, and the loss is equal at identical parameters to 3.3e-12 over 24640 results of the named ADAM classes (AC9.RN1), but the independent check AC9.CK2 disputes two named cases: in greybox's ALM with AR terms the intercept moves by lambda times one minus the sum of the AR coefficients, not by lambda (AC9.RN6), and ADAM with regressors under non-normal distributions takes its initial coefficients from an iterative fit whose output depends on the last bits of the data, so the loss differs by up to 3.7e-2 under complete (AC9.RN3). These cannot be repaired without changing the statement.",
+     "statement": "The same for pure additive ETS, ARIMA with differencing and ALM with an intercept"
     }
    ]
   },
@@ -139,7 +175,7 @@
    ],
    "run_period": {
     "start": "2026-12-02",
-    "end": "2026-12-02"
+    "end": "2026-12-03"
    },
    "tools": [
     "code_execution",
@@ -317,6 +353,146 @@
     "name": "Claude Code"
    },
    "record_source": "self_reported",
+   "label": "independent check",
+   "ai_tasks": [
+    {
+     "task": "review",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P7",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "validation"
+   ],
+   "positions": [
+    "contributor"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "tools": [
+    "code_execution",
+    "file_access"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
+   "label": "independent check",
+   "ai_tasks": [
+    {
+     "task": "review",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P8",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "validation"
+   ],
+   "positions": [
+    "contributor"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "tools": [
+    "code_execution",
+    "file_access"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
+   "label": "independent check",
+   "ai_tasks": [
+    {
+     "task": "review",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P9",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "validation"
+   ],
+   "positions": [
+    "contributor"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "tools": [
+    "code_execution",
+    "file_access"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
+   "label": "independent check",
+   "ai_tasks": [
+    {
+     "task": "review",
+     "extent": "full"
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "type": "agent",
+   "name": "Claude Code",
+   "credit_roles": [
+    "validation"
+   ],
+   "positions": [
+    "contributor"
+   ],
+   "models": [
+    {
+     "model": "M2",
+     "role": "sole"
+    }
+   ],
+   "run_period": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "tools": [
+    "code_execution",
+    "file_access"
+   ],
+   "system": {
+    "name": "Claude Code"
+   },
    "label": "independent check",
    "ai_tasks": [
     {
@@ -547,7 +723,7 @@
     {
      "type": "addresses",
      "reference": "B1",
-     "note": "The Box-Cox family is defined up to a constant for each lambda; this claim shows what a constant does to a fitted state-space model."
+     "note": "The Box-Cox family is defined up to a constant for each lambda; this claim shows what a constant does to a fitted state space model."
     }
    ],
    "verification": "agent_checked",
@@ -562,12 +738,7 @@
   },
   {
    "id": "C2",
-   "type": "formal",
-   "role": "principal",
-   "novelty": "no_prior_found",
-   "statement": "For an [[D4:ADAM single-source-of-error state space model]] that meets the conditions of the theorem, with a state absorbing a constant, such as a level, a unit root or an intercept, and initial states that move with the data, and for every $\\lambda \\in [0, 1]$, fixed or estimated, fitting the model to the [[D2:shifted Box-Cox transform]] of positive data gives the same loss, minimiser, errors, fitted values and point forecasts at the minimum as fitting it to the [[D1:Box-Cox transform]], the fitted values and forecasts in the space of the data except at $\\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.",
-   "name": "Corollary: the shifted Box-Cox transform gives an ADAM model the same fit",
-   "summary": "Any ADAM model with a level, a unit root or an intercept, and initial states that follow the data, gives the same fit to the shifted and to the original Box-Cox transform.",
+   "statement": "For an [[D4:ADAM single-source-of-error state space model]], or a regression fitted by greybox's ALM, that meets the conditions of the theorem (a direction $\\mathbf{u}$ with $\\mathbf{w}_t'\\mathbf{u} = 1$ and $\\mathbf{F}\\mathbf{u} = \\mathbf{u}$, initial states that the method moves by $c\\mathbf{u}$ when the data move by a constant $c$, and a loss that depends on the data only through the errors), and for every $\\lambda \\in [0, 1]$, fixed or estimated, the loss of the model fitted to the [[D2:shifted Box-Cox transform]] of positive data, at initial states moved by $\\lambda\\mathbf{u}$, is the loss of the model fitted to the [[D1:Box-Cox transform]] at the same parameters. So at the minimum the other parameter estimates, $\\lambda$ included, and the errors are the same, and the transformed fitted values and point forecasts move by $\\lambda$; in the space of the data they are the same except at $\\lambda = 1$, where the inverse of the [[D1:Box-Cox transform]] floors at zero. What the optimiser returns can still differ, its starting values and initial steps depending on the data.",
    "about": {
     "subject": "D2",
     "relation": "gives the same fit as",
@@ -575,31 +746,78 @@
     "comparator": "D1",
     "conditions": []
    },
+   "type": "formal",
+   "role": "principal",
+   "novelty": "no_prior_found",
    "support": [
     {
      "kind": "formal_proof",
      "evidence": "E18"
+    },
+    {
+     "kind": "simulation",
+     "evidence": "E19",
+     "results": [
+      "E19.T1",
+      "E19.T5"
+     ],
+     "artefacts": [
+      "A3"
+     ]
     }
    ],
-   "verification": "unchecked",
    "provenance": "author_stated",
+   "hypothesis": {
+    "lab_event": "H20",
+    "outcome": "inconclusive"
+   },
+   "planning": "confirmatory",
+   "planned_at": "2026-12-03T11:37:14Z",
+   "planned_at_anchor": "git_remote",
+   "test": {
+    "framework": "formal",
+    "supported": "Every step of the proof is derived, the computer-algebra check confirms each step, and an independent agent's check confirms the statement in full.",
+    "not_supported": "A counterexample to the statement is found, or a step fails in the computer-algebra check or the independent check and cannot be repaired without changing the statement.",
+    "verdict": "judged",
+    "runs": 1,
+    "lab_plan": "PL11"
+   },
    "depends_on": [
     "C1"
    ],
-   "assumptions": [
-    "C16",
-    "C17",
-    "C18"
-   ],
+   "name": "The shifted Box-Cox transform gives an ADAM SSOE model the same fit",
+   "summary": "An ADAM model or an ALM regression that meets the theorem's conditions has the same loss with the shifted and the original Box-Cox transform; the independent check found three phrases of the statement imprecise.",
    "scope": {
-    "population": "smooth's ADAM single-source-of-error models and greybox's ALM regression",
+    "population": "smooth's ADAM single-source-of-error models and greybox's ALM regressions that meet the conditions of the theorem",
     "excludes": [
      "initial states or parameters provided by the user",
      "losses written by the user"
     ]
    },
+   "assumptions": [
+    "C16",
+    "C17",
+    "C18"
+   ],
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B1",
+     "note": "The Box-Cox family is defined up to a constant for each lambda; this claim shows that the constant lambda leaves the fit of an ADAM model unchanged."
+    }
+   ],
+   "verification": "unchecked",
    "limitations": [
-    "L9"
+    "L9",
+    "L11"
+   ],
+   "checks": [
+    {
+     "by": "P10",
+     "outcome": "confirmed",
+     "extent": "partial",
+     "notes": "Derivation re-done: (1) Jacobian y^(lambda-1) is the same for BC and SBC, holds; (2) fixed lambda: z~ = z + c with c = lambda, Lemma 1 gives equal errors at initial states moved by lambda*u, C1 gives equal loss, holds; (3) lambda estimated: (theta, lambda, v0) -> (theta, lambda, v0 + lambda*u(theta)) is a bijection, so the losses are the same function and the sets of minimisers correspond, holds (u may depend on theta, as for the ARIMA states, where u comes out e.g. (1, -phi), harmless); (4) inverses: lambda=0 both exp; 0<lambda<1 identical incl. floor; lambda=1 SBC inverse is the identity, BC floors, holds. Runs (exploratory, code 89d85a0 / df6e7e1): AC10.RN1 (ADAM at identical parameters, 12,529 results, 10 model forms incl. ETS, ETS+ARMA, ARIMA with d=1,2, ARIMA+constant, seasonal; losses dnorm/dlaplace/ds/dgnorm likelihood, MSE, MAE, HAM, GTMSE, MSEh; lambda 0,.3,.7,1; fixed initials moved by lambda*u and backcasting): max loss difference 4.2e-11, errors 1.6e-13, fitted/forecast shift deviation 8.9e-13, sigma 5e-15, data-space forecasts 7.8e-13 for lambda<1; at lambda=1 differ (up to 9.95) in all 18 cases where BC inverse floors and by <=2.8e-14 where it does not. AC10.RN6 (floor at 0<lambda<1): both inverses floor identically (40 floored horizons, diff 0); at lambda=1 differ by 2.9 only on the 53 floored horizons. AC10.RN2 (initial=backcasting/complete): equal to 7.8e-14; optimal/two-stage differ up to 1.2e-2 in errors (optimiser). AC10.RN3 (BC optimum re-evaluated on SBC data at states moved by lambda*u and the reverse): equal to 2.6e-13. AC10.RN4 (estimated, lambda fixed): backcasting with persistence estimated reproduces to 1e-14 for ETS/ARIMA; ARIMA+constant backcasting differs (rel. loss 3e-3) and initial=optimal differs materially (relative minimised-loss difference up to 0.66, parameter differences up to 7, error differences up to 1.4, reported losses differ by up to 1.9) although the loss functions are identical (RN1, RN3): optimiser outcomes, as the last sentence says; profiles over lambda (AAN optimal, ANN, ARIMA(0,1,1), AAdN, AAA) agree to <=6.7e-4 (<=4e-14 for backcasting) with the same argmin (1.0, 0.9 for ARIMA(0,1,1)). AC10.RN5 (greybox ALM; intercept, AR(1), AR(2), I(1)+AR(1)): at identical parameters, with the intercept moved by lambda*(1 - sum AR), loss difference <=5.2e-11, errors 3.6e-15, data-space fitted 3.2e-14; control without intercept (outside C8) fails (loss difference 17, errors 1.0), so the check detects violations. Estimated: dnorm likelihood and MSE equal to 1e-14; dlaplace, ds, dgnorm, MAE, HAM differ (errors up to 2.5, loss up to 0.3 to 4.3) and Nelder-Mead polishing from identical starts does not close it for ds/dlaplace (flat or non-smooth surfaces), again optimiser outcomes; profile over lambda dnorm identical to 5.7e-14, same argmin. No counterexample: no model meeting C8-C3 gave a different loss at identical parameters. Imprecise phrases: (a) 'at the minimum the other parameter estimates ... and the errors are the same' needs 'when the minimiser is unique (otherwise the sets of minimisers correspond, and a non-unique minimum such as MAE/HAM in a regression gives different returned points)'; and the initial states are not 'the same' but moved by lambda*u (the statement says so for the loss only), and for ARIMA with a constant the constant moves by lambda*(1 - sum AR), a parameter that is not an initial state. (b) 'in the space of the data they are the same except at lambda = 1, where the inverse of the BC floors at zero' should read 'except at lambda = 1 where the inverse of the BC floors at zero (at lambda = 1 they are the same wherever it does not floor)'. (c) 'can still differ' understates: in these runs optimiser outputs differed materially (relative loss up to 0.66) for initial=optimal and for ALM non-closed-form losses; the stated cause (starting values and initial steps depending on the data) is consistent with backcasting being exact but I did not isolate it. Extent partial: Python ADAM and greybox ALM only; R, TBATS, estimated lambda inside a fitter (profiled instead) and ETS selection not run."
+    }
    ]
   },
   {
@@ -984,7 +1202,7 @@
   },
   {
    "id": "C7",
-   "statement": "For every $\\lambda \\in [0, 1]$, fixed or estimated, the loss of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of the parameters as with the [[D1:Box-Cox transform]], under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, so its minimiser, and the errors, fitted values and point forecasts at the minimum, are the same, the fitted values and forecasts in the space of the data except at $\\lambda = 1$ where the inverse of the [[D1:Box-Cox transform]] floors at zero; what the optimiser returns can still differ through its sensitivity to rounding.",
+   "statement": "For every $\\lambda \\in [0, 1]$, fixed or estimated, under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, the loss of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of its parameters (the smoothing and damping parameters, the ARMA coefficients, $\\lambda$, the shape of the error distribution and, under optimal and two-stage, the deviations of the initial states from its global regression) as with the [[D1:Box-Cox transform]]. So the minimiser, the selected harmonics, ARMA orders and outliers, and the errors at the minimum are the same, the initial level moves by $\\lambda$, and the transformed fitted values and point forecasts move by $\\lambda$; in the space of the data they are the same except at $\\lambda = 1$, where the inverse of the [[D1:Box-Cox transform]] floors at zero. What the optimiser returns can still differ, through its sensitivity to rounding.",
    "about": {
     "subject": "D2",
     "relation": "gives the same loss and minimiser as",
@@ -1006,11 +1224,7 @@
      "kind": "simulation",
      "evidence": "E6",
      "results": [
-      "E6.R1",
-      "E6.T4",
-      "E6.T5",
-      "E6.T6",
-      "E6.T7"
+      "E6.R1"
      ],
      "artefacts": [
       "A3"
@@ -1019,11 +1233,11 @@
    ],
    "provenance": "author_stated",
    "hypothesis": {
-    "lab_event": "H15",
+    "lab_event": "H18",
     "outcome": "supported"
    },
    "planning": "confirmatory",
-   "planned_at": "2026-12-02T15:46:53Z",
+   "planned_at": "2026-12-03T11:07:02Z",
    "planned_at_anchor": "git_remote",
    "test": {
     "framework": "formal",
@@ -1031,9 +1245,9 @@
     "not_supported": "A counterexample to the statement is found, or a step fails in the computer-algebra check or the independent check and cannot be repaired without changing the statement.",
     "verdict": "judged",
     "runs": 1,
-    "lab_plan": "PL6"
+    "lab_plan": "PL9"
    },
-   "name": "Corollary: the shifted Box-Cox transform gives TBATS the same loss",
+   "name": "The shifted Box-Cox transform gives TBATS the same loss",
    "summary": "For TBATS, adding the Box-Cox parameter to the transformed data leaves the loss, its minimum and the fit at the minimum unchanged, under four of its five initialisations.",
    "scope": {
     "population": "smooth's Python TBATS (version 1.3.0)",
@@ -1049,11 +1263,16 @@
     "C17",
     "C18"
    ],
-   "relations": [],
+   "relations": [
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one."
+    }
+   ],
    "verification": "agent_checked",
    "depends_on": [
-    "C1",
-    "C2"
+    "C1"
    ],
    "limitations": [
     "L8",
@@ -1061,10 +1280,10 @@
    ],
    "checks": [
     {
-     "by": "P6",
+     "by": "P9",
      "outcome": "confirmed",
      "extent": "full",
-     "notes": "Re-derived independently: Lemma 1 (filter equivariance under C8: w'u=1, Fu=u with u=e1, because the level has weight 1 in w and column e1 in F; trend, harmonics, ARMA and regressors load on their own columns), Lemma 2 (intercept regression), Lemma 3 (backcasting turns and trend flip are linear and fix e1, so C9 holds), the Theorem (errors, scale, loss, minimiser, IC and selections unchanged; fitted values and forecasts move by c), and the Corollary (c = lambda pointwise, so the loss is the same function of all parameters, lambda included; inverse of SBC equals the Box-Cox inverse of z for 0<=lambda<1, floor included, and at lambda=1 SBC inverse is z+1 without floor, equal to the BC inverse wherever z+1>=0). Every part of H15 follows; it claims nothing beyond the proof except that the four initialisations and all built-in losses are covered, which the proof does via C9/C3, and gradient, user-provided initials, custom losses and occurrence models are outside H15 (not claimed). Code checked: tbats/structure.py (box_cox, box_cox_inverse, box_cox_sizes, lambda_profile, lambda_start, harmonics_select, outlier_dummies, arma_select, global_states, profile, initials_read: all see the transformed data only through the intercept regression residuals/coefficients, or the level), tbats/fitter.py (fit_inputs builds the initial profile from global_states(coef(y_bc)) plus deviations; loss_value: likelihood = -loglik(errors) - (lambda-1) sum log y, MSE, MAE, HAM and multistep losses on errors only; Filler: w[0]=1, mat_f[0,0]=1, lambda bounds [0,1]; deviations_from for two-stage), tbats_model.py (selection of harmonics, trend, ARMA, outliers; fitted/forecast via box_cox_inverse), src/headers/adamCore.h (turnPerLag, unflipTrend, head filter: linear, level row fixed). My runs, with the transform put in by replacing structure.box_cox/box_cox_inverse (SBC per TM9, including the unfloored inverse at lambda=1): AC6.RN4 (supersedes the first AC6.RN1, whose scaled-control summary was 0.0 because some control draws were infeasible): loss of TBATS at identical parameter vectors, BC vs SBC, 416 cases (4 initialisations x additive/damped trend x lambda 0, 0.3, 0.7, 1, estimated x likelihood with dnorm/dlaplace/ds/dgnorm, and MSE, MAE, HAM, MSEh, TMSE, GTMSE, MSCE, GPL), 6 feasible draws each: maximum relative difference 3.2e-14 (AC6.RN4.2 and rows by initialisation, loss, lambda, distribution, trend), estimated lambda 1.4e-15; negative control (BC times 1.01) differs by at least 2.4e-3 in all 8 feasible cases. AC6.RN2: errors, fitted and forecast values in the transformed space (minus lambda) and in the space of the data, loss and read-back level at identical provided B (maxeval 1), 120 cases: at most 9.7e-11 (errors, relative to near-zero values), 1.5e-15 transformed fitted, 9.5e-15 data-space forecasts; falling series: lambda=0.5 24 forecasts floored and identical to BC (0 differ), lambda=0 identical, lambda=1: 54 forecasts floored by BC and SBC differs at exactly those 54 and nowhere else (SBC minimum -63.9, BC 0). AC6.RN6 (supersedes AC6.RN3, whose relative error metric blew up at near-zero errors and whose count of improved minima was vacuous): full estimation, 96 cases, minima, estimates, errors, fitted values, forecasts: backcasting, complete and optimal equal to at most 3.1e-11 in parameters and 1e-10 in errors, 2.4e-11 fitted, 3.8e-12 forecasts, lambda estimated identical; two-stage differs in 19 of 24 cases (loss up to 1.1% relative, parameter up to 7.9, estimated lambda up to 0.062), and the selection of harmonics, trend, ARMA orders, distribution and outlier dummies (12 runs, 4 initialisations x 3 outlier settings, lambda estimated) is identical in all 12, candidate ICs equal to 1.5e-13 except two-stage 3.4e-3. AC6.RN5: the two-stage differences are the optimiser's: the two starting vectors differ by 1e-14 to 1e-7, but started from the same vector the two transforms give the same estimates (at most 2.1e-11) and minima (2.2e-11) in all 24 cases, none of the 19 differing cases differs from the same start. Gap/caveat, not a refutation: the sensitivity to rounding that H15 allows is large for two-stage (Nelder-Mead amplifies a 1e-14 change of the start to 1% of the loss), so its fitted values and forecasts at the returned optimum can differ materially; the equality of errors, fitted values and forecasts is guaranteed at identical parameters and at the exact minimum, not for the returned two-stage optimum. Limits: numerics on synthetic series with lags [1,12] (and one falling series, one 120-observation series with outliers), no R run, gradient, occurrence models, user-provided initials and custom losses untested, as outside H15."
+     "notes": "Derived the Jacobian (same for BC and SBC), pointwise in lambda fixed or estimated, and the inverse at lambda 0, 0<lambda<1, 1; checked in code that TBATS optimises alpha, beta, phi, gammas, ARMA, lambda, shape and (optimal, two-stage) the deviations, that initial states are backcast or global-regression coefficients plus deviations, and that harmonics, lambda start, ARMA screen and outliers use only residuals of the global regression with intercept. Evidence: AC9.RN8 (9000 results, 6 structures x lambda 0, 0.3, 0.7, 1, estimated x backcasting, complete, optimal, two-stage x levels 0.4, 1, 40, at the BC optimum and at perturbed parameters): max relative loss difference 5.3e-15, errors 1.4e-13 (except one explosive perturbed AR(2) point with errors of 7.7e10, relative 1e-14), fitted and forecasts moved by lambda to 1e-13, initial level moved by lambda to 1.5e-7 (explosive point) else 1e-13, other initial states unchanged to 1e-14; data-space differences only at lambda 1 where the BC inverse floors. AC9.RN9 (2200 results): same for MSE, MAE, HAM, MSEh, TMSE, GTMSE, MSCE, GPL and dlaplace, ds, dgnorm, max loss difference 9.5e-13. AC9.RN11 (360): regressors (use, adapt), missing values and occurrence, max loss difference 4.8e-14. AC9.RN10 (72 full fits with selection): same harmonics, ARMA orders and outliers in all 72; backcasting, complete and optimal fits equal to 1e-13 in loss, errors, lambda. Optimiser sentence: under two-stage the default starts differ by 9e-16 and the fits then differ (AC9.RN8: relative loss up to 1.7e-2, B up to 0.73; AC9.RN10: loss 3e-3, lambda 3e-2, one trend choice flipped, ICs up to 7.9); from the same start (AC9.RN8 same_start_*) results agree to 1e-12 on all four initialisations, so the sentence is true, but the wording could say the effect is not small: 'can still differ, by more than rounding under two-stage, through its sensitivity to the last bits of its starting values'. Not claimed and not checked as part of the verdict: gradient. All numbers from AC9.RN8-RN11."
     }
    ]
   },
@@ -1166,6 +1385,11 @@
      "type": "supports",
      "target": "C7",
      "id_type": "local"
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one."
     }
    ],
    "assessments": [
@@ -1289,6 +1513,11 @@
      "type": "supports",
      "target": "C7",
      "id_type": "local"
+    },
+    {
+     "type": "addresses",
+     "reference": "B2",
+     "note": "TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one."
     }
    ],
    "assessments": [
@@ -1854,7 +2083,7 @@
     "runs": 1,
     "lab_plan": "PL3"
    },
-   "name": "Not identical to 1e-11 at the same parameters",
+   "name": "TBATS fits at the same parameters agree to 1.2e-10, not to the planned 1e-11",
    "summary": "Evaluated at the same parameters, the two transforms differ by up to about one in ten billion, more than the planned bound of one in a hundred billion.",
    "scope": {
     "population": "smooth's Python TBATS (version 1.3.0)",
@@ -2924,15 +3153,16 @@
   {
    "id": "E6",
    "profile": "simulation",
-   "description": "Lab runs RN9 and AC6.RN2, AC6.RN4, AC6.RN6 under plan PL6: the computer-algebra check of the proof of E14 run again, and the independent agent's checks of the corollary: the loss at identical parameters across initialisations and losses, the outputs at identical parameters, and full estimations.",
+   "description": "Lab runs RN12 and AC9.RN8 to AC9.RN11 under plan PL9: the computer-algebra check of the proof run again, and the independent agent's checks of the corollary: the loss and outputs at identical parameters across initialisations, losses and distributions, with regressors, missing values and an occurrence model, and full fits with their selections.",
    "availability": {
     "level": "public"
    },
    "lab_runs": [
-    "AC6.RN2",
-    "AC6.RN4",
-    "AC6.RN6",
-    "RN9"
+    "AC9.RN10",
+    "AC9.RN11",
+    "AC9.RN8",
+    "AC9.RN9",
+    "RN12"
    ],
    "results": [
     {
@@ -2942,247 +3172,9 @@
      "conditions": {
       "step": "all"
      }
-    },
-    {
-     "id": "R2",
-     "variable": "smallest relative difference of the loss, scaled control against BC",
-     "value": 0.002437,
-     "conditions": {
-      "cases": 8
-     }
     }
    ],
-   "tables": [
-    {
-     "id": "T4",
-     "description": "relative difference of the forecasts in the transformed space, SBC minus lambda against BC, falling series, forecasts where the Box-Cox inverse floors at zero, falling series, forecasts in the space of the data that differ, SBC against BC, falling series, forecasts that differ outside the points where BC floors, falling series, smallest SBC forecast, falling series, smallest BC forecast, falling series by lambda (lab runs AC6.RN2)",
-     "row_labels": [
-      "lambda"
-     ],
-     "columns": [
-      "relative difference of the forecasts in the transformed space, SBC minus lambda against BC, falling series",
-      "forecasts where the Box-Cox inverse floors at zero, falling series",
-      "forecasts in the space of the data that differ, SBC against BC, falling series",
-      "forecasts that differ outside the points where BC floors, falling series",
-      "smallest SBC forecast, falling series",
-      "smallest BC forecast, falling series"
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        0.0
-       ],
-       "values": [
-        0.0,
-        0,
-        0,
-        0,
-        1.976,
-        1.976
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        0.5
-       ],
-       "values": [
-        3.265e-13,
-        24,
-        0,
-        0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "id": "r3",
-       "label": [
-        1.0
-       ],
-       "values": [
-        5.52e-14,
-        54,
-        54,
-        0,
-        -63.94,
-        0.0
-       ]
-      }
-     ],
-     "artefact": "A1"
-    },
-    {
-     "id": "T5",
-     "description": "control cases with a feasible draw, cases compared, loss evaluations without a boundary penalty, loss evaluations, cases with fewer than the planned feasible draws, smallest spread of the BC loss across the draws of a case, cases where the minima of the two losses differ by more than 1e-6 relative, cases where the minima differ by more than 1e-6 relative, not two-stage, cases compared, full estimation, selections compared (harmonics, trend, ARMA orders, distribution, outlier dummies), selections identical between BC and SBC, selections with identical candidate information criteria keys, maximum relative difference of the information criteria of the candidates, SBC against BC, maximum absolute difference of the estimated lambda, selection runs, maximum relative difference of the forecasts, selection runs (lab runs AC6.RN4, AC6.RN6)",
-     "row_labels": [],
-     "columns": [
-      "control cases with a feasible draw",
-      "cases compared",
-      "loss evaluations without a boundary penalty",
-      "loss evaluations",
-      "cases with fewer than the planned feasible draws",
-      "smallest spread of the BC loss across the draws of a case",
-      "cases where the minima of the two losses differ by more than 1e-6 relative",
-      "cases where the minima differ by more than 1e-6 relative, not two-stage",
-      "cases compared, full estimation",
-      "selections compared (harmonics, trend, ARMA orders, distribution, outlier dummies)",
-      "selections identical between BC and SBC",
-      "selections with identical candidate information criteria keys",
-      "maximum absolute difference of the estimated lambda, selection runs"
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [],
-       "values": [
-        8,
-        416,
-        2496,
-        6523,
-        0,
-        0.0001504,
-        19,
-        0,
-        96,
-        12,
-        12,
-        12,
-        2.665e-15
-       ]
-      }
-     ],
-     "artefact": "A1"
-    },
-    {
-     "id": "T6",
-     "description": "largest absolute difference of a parameter, worst cases by distribution, lam, loss; initial: two-stage (lab runs AC6.RN6)",
-     "conditions": {
-      "initial": "two-stage"
-     },
-     "row_labels": [
-      "distribution",
-      "lam",
-      "loss"
-     ],
-     "columns": [
-      "largest absolute difference of a parameter, worst cases"
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        "dlaplace",
-        "1.0",
-        "likelihood"
-       ],
-       "values": [
-        7.921
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        "dnorm",
-        "0.5",
-        "MSCE"
-       ],
-       "values": [
-        7.588
-       ]
-      },
-      {
-       "id": "r3",
-       "label": [
-        "dgnorm",
-        "1.0",
-        "likelihood"
-       ],
-       "values": [
-        5.354
-       ]
-      },
-      {
-       "id": "r4",
-       "label": [
-        "dnorm",
-        "est",
-        "likelihood"
-       ],
-       "values": [
-        2.209
-       ]
-      },
-      {
-       "id": "r5",
-       "label": [
-        "dnorm",
-        "0.5",
-        "MSEh"
-       ],
-       "values": [
-        1.518
-       ]
-      }
-     ],
-     "artefact": "A1"
-    },
-    {
-     "id": "T7",
-     "description": "maximum relative difference of the information criteria of the candidates, SBC against BC, maximum relative difference of the forecasts, selection runs by initial (lab runs AC6.RN6)",
-     "row_labels": [
-      "initial"
-     ],
-     "columns": [
-      "maximum relative difference of the information criteria of the candidates, SBC against BC",
-      "maximum relative difference of the forecasts, selection runs"
-     ],
-     "rows": [
-      {
-       "id": "r1",
-       "label": [
-        "backcasting"
-       ],
-       "values": [
-        1.473e-13,
-        1.317e-15
-       ]
-      },
-      {
-       "id": "r2",
-       "label": [
-        "complete"
-       ],
-       "values": [
-        1.473e-13,
-        1.317e-15
-       ]
-      },
-      {
-       "id": "r3",
-       "label": [
-        "optimal"
-       ],
-       "values": [
-        5.739e-14,
-        9.283e-16
-       ]
-      },
-      {
-       "id": "r4",
-       "label": [
-        "two-stage"
-       ],
-       "values": [
-        0.003366,
-        7.431e-16
-       ]
-      }
-     ],
-     "artefact": "A1"
-    }
-   ],
+   "tables": [],
    "artefacts": [
     "A1",
     "A3"
@@ -3202,7 +3194,7 @@
    "execution": {
     "software": {
      "python": "3.13.18",
-     "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+     "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39"
     }
    },
    "parameters": "A3",
@@ -3760,12 +3752,32 @@
     },
     {
      "id": "T5",
-     "statement": "So TBATS is a model of the ADAM corollary C2, which gives the statement.",
+     "statement": "The shifted transform is $\\tilde{z}_t = z_t + \\lambda$, so fitting a model to it is fitting the model to the Box-Cox transform moved by the constant $c = \\lambda$; its Jacobian\n\n$$\\frac{\\partial \\tilde{z}_t}{\\partial y_t} = \\frac{\\partial z_t}{\\partial y_t} = y_t^{\\lambda - 1}$$\n\nis that of the Box-Cox transform, so the two log-likelihoods of the data $y_t$ differ only through the errors.",
      "by": [
+      "D1",
+      "D2"
+     ],
+     "rule": "substitution"
+    },
+    {
+     "id": "T6",
+     "statement": "For each $\\lambda$ the theorem C1 applies with $c = \\lambda$: the loss is the same function of the other parameters for every $\\lambda$, hence of all parameters, $\\lambda$ included, and the joint minimiser is the same.",
+     "by": [
+      "T5",
+      "C1",
       "T1",
       "T3",
-      "T4",
-      "C2"
+      "T4"
+     ],
+     "rule": "substitution"
+    },
+    {
+     "id": "T7",
+     "statement": "At the minimiser the transformed fitted values and forecasts of the shifted fit are $\\hat{z} + \\lambda$, with $\\hat{z}$ those of the Box-Cox fit, and\n\n$$\\lambda\\big((\\hat{z} + \\lambda) - \\lambda\\big) + 1 = \\lambda\\hat{z} + 1,$$\n\nso for $0 < \\lambda < 1$ the two inverses agree, floor included; at $\\lambda = 0$ both are $\\exp(\\hat{z})$; at $\\lambda = 1$ the shifted inverse is $\\hat{z} + 1$ and the Box-Cox inverse $\\max(\\hat{z} + 1, 0)$, equal where $\\hat{z} \\ge -1$.",
+     "by": [
+      "T6",
+      "D1",
+      "D2"
      ],
      "rule": "substitution"
     }
@@ -4003,6 +4015,445 @@
      ]
     }
    ]
+  },
+  {
+   "id": "E19",
+   "profile": "simulation",
+   "description": "Lab runs RN14 and AC10.RN1, AC10.RN3, AC10.RN5, AC10.RN6 under plan PL11: the computer-algebra check run again, and the independent agent's checks of the corollary: ADAM at identical parameters with the initial states moved by $\\lambda\\mathbf{u}$, the estimates of each transform evaluated on the other, ALM with an intercept and AR terms, and the floor of the inverse.",
+   "availability": {
+    "level": "public"
+   },
+   "lab_runs": [
+    "AC10.RN1",
+    "AC10.RN3",
+    "AC10.RN5",
+    "AC10.RN6",
+    "RN14"
+   ],
+   "results": [
+    {
+     "id": "R1",
+     "variable": "proof step checks failed",
+     "value": 0,
+     "conditions": {
+      "step": "all"
+     }
+    },
+    {
+     "id": "R2",
+     "variable": "max residual of the solve for u",
+     "value": 4.441e-15,
+     "conditions": {
+      "data": "up",
+      "lam": 0.0,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R3",
+     "variable": "max residual of the solve for u",
+     "value": 1.421e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.0,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R4",
+     "variable": "max residual of the solve for u",
+     "value": 7.816e-15,
+     "conditions": {
+      "data": "up",
+      "lam": 0.3,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R5",
+     "variable": "max residual of the solve for u",
+     "value": 1.155e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.3,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R6",
+     "variable": "max residual of the solve for u",
+     "value": 1.986e-14,
+     "conditions": {
+      "data": "up",
+      "lam": 0.7,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R7",
+     "variable": "max residual of the solve for u",
+     "value": 1.865e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.7,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R8",
+     "variable": "max residual of the solve for u",
+     "value": 6.537e-14,
+     "conditions": {
+      "data": "up",
+      "lam": 1.0,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R9",
+     "variable": "max residual of the solve for u",
+     "value": 3.02e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 1.0,
+      "model": "ARIMA(1,1,1)"
+     }
+    },
+    {
+     "id": "R10",
+     "variable": "max residual of the solve for u",
+     "value": 8.883e-16,
+     "conditions": {
+      "data": "up",
+      "lam": 0.0,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R11",
+     "variable": "max residual of the solve for u",
+     "value": 6.661e-16,
+     "conditions": {
+      "data": "down",
+      "lam": 0.0,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R12",
+     "variable": "max residual of the solve for u",
+     "value": 3.553e-15,
+     "conditions": {
+      "data": "up",
+      "lam": 0.3,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R13",
+     "variable": "max residual of the solve for u",
+     "value": 6.661e-16,
+     "conditions": {
+      "data": "down",
+      "lam": 0.3,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R14",
+     "variable": "max residual of the solve for u",
+     "value": 7.105e-15,
+     "conditions": {
+      "data": "up",
+      "lam": 0.7,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R15",
+     "variable": "max residual of the solve for u",
+     "value": 7.772e-16,
+     "conditions": {
+      "data": "down",
+      "lam": 0.7,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R16",
+     "variable": "max residual of the solve for u",
+     "value": 1.421e-14,
+     "conditions": {
+      "data": "up",
+      "lam": 1.0,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R17",
+     "variable": "max residual of the solve for u",
+     "value": 8.882e-16,
+     "conditions": {
+      "data": "down",
+      "lam": 1.0,
+      "model": "ARIMA(0,1,1)"
+     }
+    },
+    {
+     "id": "R18",
+     "variable": "max residual of the solve for u",
+     "value": 7.638e-15,
+     "conditions": {
+      "data": "up",
+      "lam": 0.0,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R19",
+     "variable": "max residual of the solve for u",
+     "value": 3.331e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.0,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R20",
+     "variable": "max residual of the solve for u",
+     "value": 1.847e-14,
+     "conditions": {
+      "data": "up",
+      "lam": 0.3,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R21",
+     "variable": "max residual of the solve for u",
+     "value": 2.576e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.3,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R22",
+     "variable": "max residual of the solve for u",
+     "value": 5.116e-14,
+     "conditions": {
+      "data": "up",
+      "lam": 0.7,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R23",
+     "variable": "max residual of the solve for u",
+     "value": 5.773e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 0.7,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R24",
+     "variable": "max residual of the solve for u",
+     "value": 1.421e-13,
+     "conditions": {
+      "data": "up",
+      "lam": 1.0,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R25",
+     "variable": "max residual of the solve for u",
+     "value": 8.882e-15,
+     "conditions": {
+      "data": "down",
+      "lam": 1.0,
+      "model": "ARIMA(2,2,0)"
+     }
+    },
+    {
+     "id": "R26",
+     "variable": "number of failed fits",
+     "value": 0.0,
+     "conditions": {}
+    }
+   ],
+   "tables": [
+    {
+     "id": "T1",
+     "description": "proof step holds by hypothesis, step (lab runs RN14)",
+     "row_labels": [
+      "hypothesis",
+      "step"
+     ],
+     "columns": [
+      "proof step holds"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "H5",
+        "Lemma 1: errors equal, states moved by c u, forecasts moved by c (symbolic, u = e1)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "H5",
+        "Lemma 1 with a general direction u (numerical, 20 random systems)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r3",
+       "label": [
+        "H5",
+        "Lemma 2: regression with an intercept moves the intercept by c only (symbolic)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r4",
+       "label": [
+        "H5",
+        "Lemma 3: a backward pass with F moves the returned states by c u (symbolic)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r5",
+       "label": [
+        "H6",
+        "TBATS: w[0] = 1 and F[:, 0] = e1 on the matrices smooth builds (81 structures)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r6",
+       "label": [
+        "H6",
+        "TBATS: the Jacobian term does not depend on c (symbolic)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r7",
+       "label": [
+        "H6",
+        "Inverse of SBC at z + lambda equals the inverse of BC at z, except where BC floors (symbolic)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r8",
+       "label": [
+        "H7",
+        "Regression without an intercept: errors change (symbolic)"
+       ],
+       "values": [
+        1
+       ]
+      },
+      {
+       "id": "r9",
+       "label": [
+        "H7",
+        "ARMA(1,1) without a constant: first error moves by c(1 - phi), minimised CSS changes"
+       ],
+       "values": [
+        1
+       ]
+      }
+     ],
+     "artefact": "A1"
+    },
+    {
+     "id": "T5",
+     "description": "max abs difference of the profiles, argmin lambda of the BC profile, argmin lambda of the SBC profile, minimum of the BC profile by model (lab runs AC10.RN5)",
+     "row_labels": [
+      "model"
+     ],
+     "columns": [
+      "max abs difference of the profiles",
+      "argmin lambda of the BC profile",
+      "argmin lambda of the SBC profile",
+      "minimum of the BC profile"
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "label": [
+        "intercept + 2 regressors"
+       ],
+       "values": [
+        5.684e-14,
+        0.05,
+        0.05,
+        260.9
+       ]
+      },
+      {
+       "id": "r2",
+       "label": [
+        "intercept + AR(1)"
+       ],
+       "values": [
+        5.684e-14,
+        0.05,
+        0.05,
+        257.7
+       ]
+      }
+     ],
+     "artefact": "A1"
+    }
+   ],
+   "artefacts": [
+    "A1",
+    "A3"
+   ],
+   "setup": {
+    "studied": [
+     "D1",
+     "D2"
+    ],
+    "lens": [
+     "D12"
+    ]
+   },
+   "execution": {
+    "software": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39"
+    }
+   },
+   "parameters": "A3",
+   "runs": 1,
+   "model": "computer-algebra and numerical checks of the ADAM corollary"
   }
  ],
  "warrants": [],
@@ -4143,6 +4594,16 @@
    ],
    "impact": "reduces_precision",
    "mitigation": "none"
+  },
+  {
+   "id": "L11",
+   "category": "model_specification",
+   "statement": "The independent check of C2 found three phrases imprecise, which left its plan's verdict inconclusive: the other parameter estimates are the same only where the minimiser is unique, otherwise the sets of minimisers correspond; at $\\lambda = 1$ the values in the space of the data are equal wherever the inverse of the Box-Cox transform does not floor; and what the optimiser returns differed materially with optimised initial states. Which of smooth's models meet the conditions was found by the independent checks, not proved: pure additive ETS, alone or with ARMA, ARIMA with differencing and ALM with an intercept do; ARMA with a constant and an MA part under backcasting, and ADAM with regressors under non-normal distributions, only approximately; multiplicative components and the dgamma, dlnorm and dinvgauss distributions do not.",
+   "affects": [
+    "C2"
+   ],
+   "impact": "reduces_precision",
+   "mitigation": "none"
   }
  ],
  "artefacts": [
@@ -4150,11 +4611,11 @@
    "id": "A1",
    "kind": "data",
    "uri": "files/tbats-boxcox-shift.results.csv",
-   "version": "sha256:442fa6966431665d62711f1ce01e75b6b27d258f728347d6a0d1cd2dbfe5afad",
+   "version": "sha256:650e1c29664cfc58f6d98afa8589956bd9961b7178e315cc412a6cbd36731c55",
    "availability": {
     "level": "public"
    },
-   "description": "Every result of the lab record (8636 results of 27 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
+   "description": "Every result of the lab record (167968 results of 64 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.",
    "columns": [
     {
      "name": "lab_result",
@@ -4182,8 +4643,8 @@
   {
    "id": "A2",
    "kind": "lab_record",
-   "uri": "https://github.com/openforecast-org/smooth/blob/fbd632a196dabc9fedd8b04998447861cbf115f6/lab/lab.jsonl",
-   "version": "sha256:b5244971fa9b7124415a3a2054a6b1e18170a1ac467d023e5981d3ae0dc0eb1d",
+   "uri": "https://github.com/openforecast-org/smooth/blob/62bde7ed2e06f155a3636eadf92aa680ef9cf469/lab/lab.jsonl",
+   "version": "sha256:74ea324ecf396a48cfaecf80848ab85820b0947a1368700ca8ac6569cca65ed0",
    "availability": {
     "level": "public"
    },
@@ -4197,8 +4658,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/tree/2dec417181198470852b757ec67990ffeab9edbe/claimset-code/tbats-boxcox-shift",
-   "version": "2dec417181198470852b757ec67990ffeab9edbe",
+   "uri": "https://github.com/openforecast-org/smooth/tree/df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf/claimset-code/tbats-boxcox-shift",
+   "version": "df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf",
    "description": "The study's scripts: compare.py (first test), optimiser.py, reanalysis.py, adam.py, proof_check.py, figures.py and the independent checkers' scripts under check/, with smooth's Python package in the same repository."
   },
   {
@@ -4208,8 +4669,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/blob/fbd632a196dabc9fedd8b04998447861cbf115f6/lab/runs/RN1/pairs.csv",
-   "version": "fbd632a196dabc9fedd8b04998447861cbf115f6",
+   "uri": "https://github.com/openforecast-org/smooth/blob/62bde7ed2e06f155a3636eadf92aa680ef9cf469/lab/runs/RN1/pairs.csv",
+   "version": "62bde7ed2e06f155a3636eadf92aa680ef9cf469",
    "description": "One row per pair of the first test (2880 rows): the process, seed, lambda, initialisation and structure, the four scaled differences and their maximum, the three paired differences, whether the pair diverges, and the lambda of each fit."
   },
   {
@@ -4219,8 +4680,8 @@
    "availability": {
     "level": "public"
    },
-   "uri": "https://github.com/openforecast-org/smooth/blob/2dec417181198470852b757ec67990ffeab9edbe/claimset-code/tbats-boxcox-shift/proof.md",
-   "version": "2dec417181198470852b757ec67990ffeab9edbe",
+   "uri": "https://github.com/openforecast-org/smooth/blob/df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf/claimset-code/tbats-boxcox-shift/proof.md",
+   "version": "df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf",
    "description": "The written proof of the shift equivariance of linear state-space models, its corollary for TBATS and the counterexamples."
   },
   {

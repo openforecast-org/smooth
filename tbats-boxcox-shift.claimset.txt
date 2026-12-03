@@ -6,10 +6,14 @@ sections
   2. TBATS with the shifted Box-Cox transform: C7, C8, C9, C10, C11
   3. Where the small differences come from: C12, C13, C14, C15
 declarations funding: none | competing interests: Ivan Svetunkov develops and maintains the smooth package whose models are studied.
-exploration 1 question; hypotheses 13: 12 supported, 1 not supported, 7 from exploration; tests 15: 12 supported, 3 not supported; runs 28: 6 confirmatory, 22 exploratory, 1 failed; lab record A2
-not claimed (2 formal verdicts that give no claim):
+exploration 1 question; hypotheses 14: 12 supported, 1 not supported, 1 inconclusive, 7 from exploration; tests 20: 13 supported, 6 not supported, 1 inconclusive; runs 65: 11 confirmatory, 54 exploratory, 1 failed; lab record A2
+not claimed (6 formal verdicts that give no claim):
   - TBATS with the shifted transform gives the same estimates and fit as with Box-Cox (not supported; reworded into C7; lab H6 under PL2)
   - The loss is the same under all five initialisations, gradient included (not supported; reworded into C7; lab H11 under PL4)
+  - TBATS gives the same loss and minimiser with both transforms, its parameters unnamed (supported; reworded into C7; lab H15 under PL6)
+  - An ADAM model meeting the conditions gives the same minimiser with both transforms (not supported; reworded into C2; lab H16 under PL7)
+  - The same for ADAM models named by example, additive-error ETS and ARMA with a constant included (not supported; reworded into C2; lab H17 under PL8)
+  - The same for pure additive ETS, ARIMA with differencing and ALM with an intercept (not supported; reworded into C2; lab H19 under PL10)
 
 DEFINITIONS
 D1 [method] Box-Cox transform: The transform of the data that TBATS is fitted to, as smooth implements it (python/src/smooth/adam_general/core/tbats/structure.py): for a positive observation $y_t$ and the Box-Cox parameter $\lambda \in [0, 1]$,
@@ -73,13 +77,16 @@ C1 "Theorem: a constant added to the data leaves a state space fit unchanged" [f
   For an [[D4:ADAM single-source-of-error state space model]] of data $z_t$, with a state direction $\mathbf{u}$ such that $\mathbf{w}_t' \mathbf{u} = 1$ for every $t$ and $\mathbf{F} \mathbf{u} = \mathbf{u}$, whose initial states move by $c \mathbf{u}$ when the data move by a constant $c$, and whose loss depends on the data only through the errors and terms that do not depend on $c$, fitting the model to $z_t + c$ gives the same errors, scale, loss, parameter estimates and selected structure as fitting it to $z_t$, and fitted values and point forecasts moved by exactly $c$.
   in plain words: If a model has a state that absorbs a constant, and its initial states follow the data, adding a constant to the data changes no estimate and moves fitted values and forecasts by that constant.
   scope: population: linear single-source-of-error state-space models | excludes: initial states or parameters provided by the user; losses written by the user
-  addresses B1: The Box-Cox family is defined up to a constant for each lambda; this claim shows what a constant does to a fitted state-space model.
+  addresses B1: The Box-Cox family is defined up to a constant for each lambda; this claim shows what a constant does to a fitted state space model.
   test: formal; supported if Every step of the proof is derived, the computer-algebra check confirms each step, and an independent agent's check confirms the proof in full.; not supported if A counterexample is found, or a step fails in the computer-algebra check or the independent check and cannot be repaired without changing the statement.; verdict judged; flags code_changed_after_plan
   plan: lab plan PL2; planned 2026-12-02T12:36:16Z; anchor git_remote
-C2 "Corollary: the shifted Box-Cox transform gives an ADAM model the same fit" [formal; principal; support: formal_proof E18; assumes C16, C17, C18; uses C1; limitations L9; verification unchecked]
-  For an [[D4:ADAM single-source-of-error state space model]] that meets the conditions of the theorem, with a state absorbing a constant, such as a level, a unit root or an intercept, and initial states that move with the data, and for every $\lambda \in [0, 1]$, fixed or estimated, fitting the model to the [[D2:shifted Box-Cox transform]] of positive data gives the same loss, minimiser, errors, fitted values and point forecasts at the minimum as fitting it to the [[D1:Box-Cox transform]], the fitted values and forecasts in the space of the data except at $\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.
-  in plain words: Any ADAM model with a level, a unit root or an intercept, and initial states that follow the data, gives the same fit to the shifted and to the original Box-Cox transform.
-  scope: population: smooth's ADAM single-source-of-error models and greybox's ALM regression | excludes: initial states or parameters provided by the user; losses written by the user
+C2 "The shifted Box-Cox transform gives an ADAM SSOE model the same fit" [formal; principal; support: formal_proof E18, simulation E19 (E19.T1, E19.T5) artefacts A3; assumes C16, C17, C18; uses C1; limitations L9, L11; verification unchecked; planning confirmatory; outcome inconclusive]
+  For an [[D4:ADAM single-source-of-error state space model]], or a regression fitted by greybox's ALM, that meets the conditions of the theorem (a direction $\mathbf{u}$ with $\mathbf{w}_t'\mathbf{u} = 1$ and $\mathbf{F}\mathbf{u} = \mathbf{u}$, initial states that the method moves by $c\mathbf{u}$ when the data move by a constant $c$, and a loss that depends on the data only through the errors), and for every $\lambda \in [0, 1]$, fixed or estimated, the loss of the model fitted to the [[D2:shifted Box-Cox transform]] of positive data, at initial states moved by $\lambda\mathbf{u}$, is the loss of the model fitted to the [[D1:Box-Cox transform]] at the same parameters. So at the minimum the other parameter estimates, $\lambda$ included, and the errors are the same, and the transformed fitted values and point forecasts move by $\lambda$; in the space of the data they are the same except at $\lambda = 1$, where the inverse of the [[D1:Box-Cox transform]] floors at zero. What the optimiser returns can still differ, its starting values and initial steps depending on the data.
+  in plain words: An ADAM model or an ALM regression that meets the theorem's conditions has the same loss with the shifted and the original Box-Cox transform; the independent check found three phrases of the statement imprecise.
+  scope: population: smooth's ADAM single-source-of-error models and greybox's ALM regressions that meet the conditions of the theorem | excludes: initial states or parameters provided by the user; losses written by the user
+  addresses B1: The Box-Cox family is defined up to a constant for each lambda; this claim shows that the constant lambda leaves the fit of an ADAM model unchanged.
+  test: formal; supported if Every step of the proof is derived, the computer-algebra check confirms each step, and an independent agent's check confirms the statement in full.; not supported if A counterexample to the statement is found, or a step fails in the computer-algebra check or the independent check and cannot be repaired without changing the statement.; verdict judged
+  plan: lab plan PL11; planned 2026-12-03T11:37:14Z; anchor git_remote
 C3 "Counterexamples: without an absorbing state, a constant changes the fit" [formal; secondary; support: formal_proof E17, simulation E5 (E5.T1, E5.T2, E5.T3, E5.T4) artefacts A3; limitations L10; verification agent_checked; planning confirmatory_with_deviations; outcome supported]
   An [[D4:ADAM single-source-of-error state space model]] with no state direction $\mathbf{u}$ such that $\mathbf{w}_t' \mathbf{u} = 1$ for every $t$ and $\mathbf{F} \mathbf{u} = \mathbf{u}$, such as a regression without an intercept or a stationary ARMA without a constant, can give different errors when fitted to $z_t + c$ than when fitted to $z_t$.
   in plain words: A regression without an intercept or an ARMA without a constant fits a shifted series differently.
@@ -109,17 +116,19 @@ C6 "Fits differ without an absorbing direction" [descriptive; secondary; support
   test: deterministic; tol 1e-06; often 0.1; rarely 0.01; most 0.9; half 0.5; sample 90 new series, 15 from each of the six processes with seeds 31 to 45 (not used by RN5, which used seed 99); 7 values of lambda, 2 initialisations, 8 models; one run, no interim analysis; supported if sh14 >= most; not supported if sh14 <= half; verdict computed
   plan: lab plan PL5; planned 2026-12-02T14:33:36Z; anchor git_remote
 == 2. TBATS with the shifted Box-Cox transform
-C7 "Corollary: the shifted Box-Cox transform gives TBATS the same loss" [formal; principal; support: formal_proof E16, simulation E6 (E6.R1, E6.T4, E6.T5, E6.T6, E6.T7) artefacts A3; assumes C16, C17, C18; uses C1, C2; limitations L8, L9; verification agent_checked; planning confirmatory; outcome supported]
-  For every $\lambda \in [0, 1]$, fixed or estimated, the loss of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of the parameters as with the [[D1:Box-Cox transform]], under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, so its minimiser, and the errors, fitted values and point forecasts at the minimum, are the same, the fitted values and forecasts in the space of the data except at $\lambda = 1$ where the inverse of the [[D1:Box-Cox transform]] floors at zero; what the optimiser returns can still differ through its sensitivity to rounding.
+C7 "The shifted Box-Cox transform gives TBATS the same loss" [formal; principal; support: formal_proof E16, simulation E6 (E6.R1) artefacts A3; assumes C16, C17, C18; uses C1; limitations L8, L9; verification agent_checked; planning confirmatory; outcome supported]
+  For every $\lambda \in [0, 1]$, fixed or estimated, under the initialisations backcasting, complete, optimal and two-stage and its built-in losses, the loss of [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] is the same function of its parameters (the smoothing and damping parameters, the ARMA coefficients, $\lambda$, the shape of the error distribution and, under optimal and two-stage, the deviations of the initial states from its global regression) as with the [[D1:Box-Cox transform]]. So the minimiser, the selected harmonics, ARMA orders and outliers, and the errors at the minimum are the same, the initial level moves by $\lambda$, and the transformed fitted values and point forecasts move by $\lambda$; in the space of the data they are the same except at $\lambda = 1$, where the inverse of the [[D1:Box-Cox transform]] floors at zero. What the optimiser returns can still differ, through its sensitivity to rounding.
   in plain words: For TBATS, adding the Box-Cox parameter to the transformed data leaves the loss, its minimum and the fit at the minimum unchanged, under four of its five initialisations.
   scope: population: smooth's Python TBATS (version 1.3.0) | excludes: the gradient initialisation; initial states or parameters provided by the user; losses written by the user; occurrence models
+  addresses B2: TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one.
   test: formal; supported if Every step of the proof is derived, the computer-algebra check confirms each step, and an independent agent's check confirms the statement in full.; not supported if A counterexample to the statement is found, or a step fails in the computer-algebra check or the independent check and cannot be repaired without changing the statement.; verdict judged
-  plan: lab plan PL6; planned 2026-12-02T15:46:53Z; anchor git_remote
+  plan: lab plan PL9; planned 2026-12-03T11:07:02Z; anchor git_remote
 C8 "Identical TBATS fits with lambda fixed" [descriptive; principal; support: simulation E1 (E1.T1.r1) artefacts A3; assumes C19; limitations L1, L2, L3, L4, L6; strength moderate (author); planning confirmatory; outcome supported]
   With $\lambda$ fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, [[D5:TBATS]] fitted with [[D2:shifted Box-Cox transform]] gives the same log-likelihood, fitted values, errors and point forecasts as with [[D1:Box-Cox transform]] on the [[D7:simulated positive series]]: the [[D12:maximum scaled difference (four measures)]] is at most $10^{-6}$ and no pair fails with only one of them.
   in plain words: With the Box-Cox parameter fixed at any of seven values, the shifted transform leaves TBATS's likelihood, fitted values, errors and forecasts unchanged up to rounding.
   scope: population: smooth's Python TBATS (version 1.3.0) | data_type: simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes | excludes: series with zero or negative values; R's `tbats()` in smooth; occurrence models, explanatory variables and losses other than the likelihood | conditions: Box-Cox parameter lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1
   supports C7
+  addresses B2: TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one.
   test: deterministic; eps 1e-06; alpha 0.01; pi0 0.05; d_ll 0.01; d_s 0.001; d_f 0.01; sample 90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis; supported if m1 <= eps and f1 == 0; not supported if m1 > eps or f1 > 0; verdict computed
   plan: lab plan PL1; planned 2026-12-02T10:49:21Z; anchor git_remote
 C9 "Identical TBATS fits with lambda estimated" [descriptive; principal; support: simulation E1 (E1.T1.r2) artefacts A3; assumes C19; limitations L1, L2, L3, L4, L6; strength moderate (author); planning confirmatory; outcome supported]
@@ -127,6 +136,7 @@ C9 "Identical TBATS fits with lambda estimated" [descriptive; principal; support
   in plain words: When TBATS estimates the Box-Cox parameter, the shifted transform gives the same likelihood, fitted values, errors and forecasts up to rounding.
   scope: population: smooth's Python TBATS (version 1.3.0) | data_type: simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes | excludes: series with zero or negative values; R's `tbats()` in smooth; occurrence models, explanatory variables and losses other than the likelihood | conditions: Box-Cox parameter lambda estimated in [0, 1]
   supports C7
+  addresses B2: TBATS is defined there with the Box-Cox transform; this claim compares smooth's TBATS fitted with that transform and with the shifted one.
   test: deterministic; eps 1e-06; alpha 0.01; pi0 0.05; d_ll 0.01; d_s 0.001; d_f 0.01; sample 90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis; supported if m2 <= eps and f2 == 0; not supported if m2 > eps or f2 > 0; verdict computed
   plan: lab plan PL1; planned 2026-12-02T10:49:21Z; anchor git_remote
 C10 "Statistically equivalent TBATS fits with lambda fixed" [descriptive; secondary; support: simulation E1 (E1.T2.r1) artefacts A3; assumes C19, C20, C21; limitations L1, L2, L3, L4, L5; strength moderate (author); planning confirmatory; outcome supported]
@@ -144,7 +154,7 @@ C11 "Statistically equivalent TBATS fits with lambda estimated" [descriptive; se
   test: equivalence; eps 1e-06; alpha 0.01; pi0 0.05; d_ll 0.01; d_s 0.001; d_f 0.01; sample 90 series, 15 from each of 6 processes; with no divergent series the 99% upper bound of the share is 0.0499 < pi0; one run, no interim analysis; lower_bound -0.01; upper_bound 0.01; test TOST: one-sample t-tests of the per-series mean paired differences against -delta and +delta (Schuirmann 1987), 98% CI; Clopper-Pearson one-sided 99% bounds of the share of divergent series; margins: d_ll for logLik and d_f for the one-step forecast (the bounds), d_s for sigma; sides two_sided; correction none: H3 and H4 each require all of their tests (intersection-union, Berger and Hsu 1996); supported if p_ll4 < alpha and p_s4 < alpha and p_f4 < alpha and u4 < pi0; not supported if lo_ll4 > d_ll or up_ll4 < -d_ll or lo_s4 > d_s or up_s4 < -d_s or lo_f4 > d_f or up_f4 < -d_f or l4 > pi0; verdict computed
   plan: lab plan PL1; planned 2026-12-02T10:49:21Z; anchor git_remote
 == 3. Where the small differences come from
-C12 "Not identical to 1e-11 at the same parameters" [descriptive; secondary; support: simulation E8 (E8.T1.r1, E8.T2.r1, E8.T2.r2, E8.T2.r3, E8.T2.r4) artefacts A3; assumes C19; limitations L1, L2, L4, L6; strength moderate (author); planning confirmatory; outcome not_supported]
+C12 "TBATS fits at the same parameters agree to 1.2e-10, not to the planned 1e-11" [descriptive; secondary; support: simulation E8 (E8.T1.r1, E8.T2.r1, E8.T2.r2, E8.T2.r3, E8.T2.r4) artefacts A3; assumes C19; limitations L1, L2, L4, L6; strength moderate (author); planning confirmatory; outcome not_supported]
   At [[D9:evaluation at identical parameters]], [[D5:TBATS]] with the [[D2:shifted Box-Cox transform]] and with the [[D1:Box-Cox transform]] give the same log-likelihood, fitted values, errors and point forecasts up to rounding: the [[D12:maximum scaled difference (four measures)]] over the pairs is at most $10^{-11}$.
   in plain words: Evaluated at the same parameters, the two transforms differ by up to about one in ten billion, more than the planned bound of one in a hundred billion.
   scope: population: smooth's Python TBATS (version 1.3.0) | data_type: simulated positive monthly series of 120 observations from multiplicative ETS and ARMA processes | excludes: series with zero or negative values; R's `tbats()` in smooth; occurrence models, explanatory variables and losses other than the likelihood | conditions: fixed structure; evaluation at the Box-Cox estimates
@@ -220,31 +230,9 @@ E5 [simulation; runs 1] Lab runs RN3 and AC4.RN1 under plan PL2: the computer-al
   | r1 | 0.0 | 296.3 | 0.71 | 0.2392 |
   | r2 | 5.0 | 336.4 | 0.9762 | 0.1098 |
   parameters: A3
-E6 [simulation; runs 1] Lab runs RN9 and AC6.RN2, AC6.RN4, AC6.RN6 under plan PL6: the computer-algebra check of the proof of E14 run again, and the independent agent's checks of the corollary: the loss at identical parameters across initialisations and losses, the outputs at identical parameters, and full estimations.
+E6 [simulation; runs 1] Lab runs RN12 and AC9.RN8 to AC9.RN11 under plan PL9: the computer-algebra check of the proof run again, and the independent agent's checks of the corollary: the loss and outputs at identical parameters across initialisations, losses and distributions, with regressors, missing values and an occurrence model, and full fits with their selections.
   setup: studied D1, D2; procedure D5; lens D12
   E6.R1 proof step checks failed = 0 {step: all}
-  E6.R2 smallest relative difference of the loss, scaled control against BC = 0.002437 {cases: 8}
-  E6.T4 relative difference of the forecasts in the transformed space, SBC minus lambda against BC, falling series, forecasts where the Box-Cox inverse floors at zero, falling series, forecasts in the space of the data that differ, SBC against BC, falling series, forecasts that differ outside the points where BC floors, falling series, smallest SBC forecast, falling series, smallest BC forecast, falling series by lambda (lab runs AC6.RN2)
-  | row | lambda | relative difference of the forecasts in the transformed space, SBC minus lambda against BC, falling series | forecasts where the Box-Cox inverse floors at zero, falling series | forecasts in the space of the data that differ, SBC against BC, falling series | forecasts that differ outside the points where BC floors, falling series | smallest SBC forecast, falling series | smallest BC forecast, falling series |
-  | r1 | 0.0 | 0 | 0 | 0 | 0 | 1.976 | 1.976 |
-  | r2 | 0.5 | 3.265e-13 | 24 | 0 | 0 | 0 | 0 |
-  | r3 | 1.0 | 5.52e-14 | 54 | 54 | 0 | -63.94 | 0 |
-  E6.T5 control cases with a feasible draw, cases compared, loss evaluations without a boundary penalty, loss evaluations, cases with fewer than the planned feasible draws, smallest spread of the BC loss across the draws of a case, cases where the minima of the two losses differ by more than 1e-6 relative, cases where the minima differ by more than 1e-6 relative, not two-stage, cases compared, full estimation, selections compared (harmonics, trend, ARMA orders, distribution, outlier dummies), selections identical between BC and SBC, selections with identical candidate information criteria keys, maximum relative difference of the information criteria of the candidates, SBC against BC, maximum absolute difference of the estimated lambda, selection runs, maximum relative difference of the forecasts, selection runs (lab runs AC6.RN4, AC6.RN6)
-  | row | control cases with a feasible draw | cases compared | loss evaluations without a boundary penalty | loss evaluations | cases with fewer than the planned feasible draws | smallest spread of the BC loss across the draws of a case | cases where the minima of the two losses differ by more than 1e-6 relative | cases where the minima differ by more than 1e-6 relative, not two-stage | cases compared, full estimation | selections compared (harmonics, trend, ARMA orders, distribution, outlier dummies) | selections identical between BC and SBC | selections with identical candidate information criteria keys | maximum absolute difference of the estimated lambda, selection runs |
-  | r1 | 8 | 416 | 2496 | 6523 | 0 | 0.0001504 | 19 | 0 | 96 | 12 | 12 | 12 | 2.665e-15 |
-  E6.T6 largest absolute difference of a parameter, worst cases by distribution, lam, loss; initial: two-stage (lab runs AC6.RN6) {initial: two-stage}
-  | row | distribution | lam | loss | largest absolute difference of a parameter, worst cases |
-  | r1 | dlaplace | 1.0 | likelihood | 7.921 |
-  | r2 | dnorm | 0.5 | MSCE | 7.588 |
-  | r3 | dgnorm | 1.0 | likelihood | 5.354 |
-  | r4 | dnorm | est | likelihood | 2.209 |
-  | r5 | dnorm | 0.5 | MSEh | 1.518 |
-  E6.T7 maximum relative difference of the information criteria of the candidates, SBC against BC, maximum relative difference of the forecasts, selection runs by initial (lab runs AC6.RN6)
-  | row | initial | maximum relative difference of the information criteria of the candidates, SBC against BC | maximum relative difference of the forecasts, selection runs |
-  | r1 | backcasting | 1.473e-13 | 1.317e-15 |
-  | r2 | complete | 1.473e-13 | 1.317e-15 |
-  | r3 | optimal | 5.739e-14 | 9.283e-16 |
-  | r4 | two-stage | 0.003366 | 7.431e-16 |
   parameters: A3
 E8 [simulation; runs 1] Lab runs RN2 under plan PL3. Design: optimiser.py, committed before this plan is recorded, one run. 90 new series (seeds 16 to 30 of the six processes of the simulated positive series). For each series, 16 pairs with the fixed structure: lambda fixed at 0, 0.1, 0.25, 0.5, 0.75, 0.9 or 1, or estimated, times initialisation backcasting or optimal. Each pair is fitted with BC (estimated), with SBC (estimated), and with SBC evaluated once at the BC estimates (evaluation at identical parameters); point forecasts 12 steps ahead. Analysis: H8: the maximum relative difference between SBC at the BC parameters and BC, over all pairs, and the pairs where only one fit failed. H9: per pair, the log ratio of the maximum relative difference after estimation (SBC estimated vs BC) to that at identical parameters, a difference of 0 against a positive one counting as the sign of the other; per series, the sign of the median log ratio; an exact binomial sign test over the series with a non-zero sign, one-sided in each direction. H10: per series, the largest maximum relative difference after estimation over the pairs with optimal initialisation against that over the pairs with backcasting; sign test as for H9. Series with a zero sign are excluded and counted.
   setup: studied D1, D2; cases D7; procedure D8, D9, D5; lens D12
@@ -317,7 +305,17 @@ so the initial states of the optimal and two-stage initialisations, these coeffi
 $$(\lambda - 1)\sum_{t=1}^{T} \log y_t,$$
 
 which depends on the data $y_t$ and not on the transformed data, or one of the built-in losses of the errors; the selections of harmonics, ARMA orders and outliers use the errors or the global regression. So condition (iii) holds. (by D5, D1; inspection of fitter.py and tbats_model.py)
-  T5 So TBATS is a model of the ADAM corollary C2, which gives the statement. (by T1, T3, T4, C2; substitution)
+  T5 The shifted transform is $\tilde{z}_t = z_t + \lambda$, so fitting a model to it is fitting the model to the Box-Cox transform moved by the constant $c = \lambda$; its Jacobian
+
+$$\frac{\partial \tilde{z}_t}{\partial y_t} = \frac{\partial z_t}{\partial y_t} = y_t^{\lambda - 1}$$
+
+is that of the Box-Cox transform, so the two log-likelihoods of the data $y_t$ differ only through the errors. (by D1, D2; substitution)
+  T6 For each $\lambda$ the theorem C1 applies with $c = \lambda$: the loss is the same function of the other parameters for every $\lambda$, hence of all parameters, $\lambda$ included, and the joint minimiser is the same. (by T5, C1, T1, T3, T4; substitution)
+  T7 At the minimiser the transformed fitted values and forecasts of the shifted fit are $\hat{z} + \lambda$, with $\hat{z}$ those of the Box-Cox fit, and
+
+$$\lambda\big((\hat{z} + \lambda) - \lambda\big) + 1 = \lambda\hat{z} + 1,$$
+
+so for $0 < \lambda < 1$ the two inverses agree, floor included; at $\lambda = 0$ both are $\exp(\hat{z})$; at $\lambda = 1$ the shifted inverse is $\hat{z} + 1$ and the Box-Cox inverse $\max(\hat{z} + 1, 0)$, equal where $\hat{z} \ge -1$. (by T6, D1, D2; substitution)
 E17 [formal; foundation linear algebra and least squares over the reals] The counterexamples, as in A5.
   U1 A regression on one explanatory variable $x_t$ without an intercept is the ADAM model with one state, its coefficient $\beta$, $\mathbf{w}_t = x_t$, $\mathbf{F} = 1$ and $\mathbf{g} = 0$; condition (i) needs $x_t u = 1$ for every $t$, impossible unless every $x_t$ is equal. Least squares gives
 
@@ -358,6 +356,50 @@ E15 [simulation; runs 1] Exploratory reanalysis, after the tests were decided, o
   | r6 | RN2 refitted | after estimation, initial optimal | 5.635e-08 | 2.887e-07 | 2.58e-07 | 3.108e-07 |
   key: D11 abs log-lik diff; D13 max scaled diff (3)
   parameters: A3
+E19 [simulation; runs 1] Lab runs RN14 and AC10.RN1, AC10.RN3, AC10.RN5, AC10.RN6 under plan PL11: the computer-algebra check run again, and the independent agent's checks of the corollary: ADAM at identical parameters with the initial states moved by $\lambda\mathbf{u}$, the estimates of each transform evaluated on the other, ALM with an intercept and AR terms, and the floor of the inverse.
+  setup: studied D1, D2; lens D12
+  E19.R1 proof step checks failed = 0 {step: all}
+  E19.R2 max residual of the solve for u = 4.441e-15 {data: up, lam: 0.0, model: ARIMA(1,1,1)}
+  E19.R3 max residual of the solve for u = 1.421e-15 {data: down, lam: 0.0, model: ARIMA(1,1,1)}
+  E19.R4 max residual of the solve for u = 7.816e-15 {data: up, lam: 0.3, model: ARIMA(1,1,1)}
+  E19.R5 max residual of the solve for u = 1.155e-15 {data: down, lam: 0.3, model: ARIMA(1,1,1)}
+  E19.R6 max residual of the solve for u = 1.986e-14 {data: up, lam: 0.7, model: ARIMA(1,1,1)}
+  E19.R7 max residual of the solve for u = 1.865e-15 {data: down, lam: 0.7, model: ARIMA(1,1,1)}
+  E19.R8 max residual of the solve for u = 6.537e-14 {data: up, lam: 1.0, model: ARIMA(1,1,1)}
+  E19.R9 max residual of the solve for u = 3.02e-15 {data: down, lam: 1.0, model: ARIMA(1,1,1)}
+  E19.R10 max residual of the solve for u = 8.883e-16 {data: up, lam: 0.0, model: ARIMA(0,1,1)}
+  E19.R11 max residual of the solve for u = 6.661e-16 {data: down, lam: 0.0, model: ARIMA(0,1,1)}
+  E19.R12 max residual of the solve for u = 3.553e-15 {data: up, lam: 0.3, model: ARIMA(0,1,1)}
+  E19.R13 max residual of the solve for u = 6.661e-16 {data: down, lam: 0.3, model: ARIMA(0,1,1)}
+  E19.R14 max residual of the solve for u = 7.105e-15 {data: up, lam: 0.7, model: ARIMA(0,1,1)}
+  E19.R15 max residual of the solve for u = 7.772e-16 {data: down, lam: 0.7, model: ARIMA(0,1,1)}
+  E19.R16 max residual of the solve for u = 1.421e-14 {data: up, lam: 1.0, model: ARIMA(0,1,1)}
+  E19.R17 max residual of the solve for u = 8.882e-16 {data: down, lam: 1.0, model: ARIMA(0,1,1)}
+  E19.R18 max residual of the solve for u = 7.638e-15 {data: up, lam: 0.0, model: ARIMA(2,2,0)}
+  E19.R19 max residual of the solve for u = 3.331e-15 {data: down, lam: 0.0, model: ARIMA(2,2,0)}
+  E19.R20 max residual of the solve for u = 1.847e-14 {data: up, lam: 0.3, model: ARIMA(2,2,0)}
+  E19.R21 max residual of the solve for u = 2.576e-15 {data: down, lam: 0.3, model: ARIMA(2,2,0)}
+  E19.R22 max residual of the solve for u = 5.116e-14 {data: up, lam: 0.7, model: ARIMA(2,2,0)}
+  E19.R23 max residual of the solve for u = 5.773e-15 {data: down, lam: 0.7, model: ARIMA(2,2,0)}
+  E19.R24 max residual of the solve for u = 1.421e-13 {data: up, lam: 1.0, model: ARIMA(2,2,0)}
+  E19.R25 max residual of the solve for u = 8.882e-15 {data: down, lam: 1.0, model: ARIMA(2,2,0)}
+  E19.R26 number of failed fits = 0
+  E19.T1 proof step holds by hypothesis, step (lab runs RN14)
+  | row | hypothesis | step | proof step holds |
+  | r1 | H5 | Lemma 1: errors equal, states moved by c u, forecasts moved by c (symbolic, u = e1) | 1 |
+  | r2 | H5 | Lemma 1 with a general direction u (numerical, 20 random systems) | 1 |
+  | r3 | H5 | Lemma 2: regression with an intercept moves the intercept by c only (symbolic) | 1 |
+  | r4 | H5 | Lemma 3: a backward pass with F moves the returned states by c u (symbolic) | 1 |
+  | r5 | H6 | TBATS: w[0] = 1 and F[:, 0] = e1 on the matrices smooth builds (81 structures) | 1 |
+  | r6 | H6 | TBATS: the Jacobian term does not depend on c (symbolic) | 1 |
+  | r7 | H6 | Inverse of SBC at z + lambda equals the inverse of BC at z, except where BC floors (symbolic) | 1 |
+  | r8 | H7 | Regression without an intercept: errors change (symbolic) | 1 |
+  | r9 | H7 | ARMA(1,1) without a constant: first error moves by c(1 - phi), minimised CSS changes | 1 |
+  E19.T5 max abs difference of the profiles, argmin lambda of the BC profile, argmin lambda of the SBC profile, minimum of the BC profile by model (lab runs AC10.RN5)
+  | row | model | max abs difference of the profiles | argmin lambda of the BC profile | argmin lambda of the SBC profile | minimum of the BC profile |
+  | r1 | intercept + 2 regressors | 5.684e-14 | 0.05 | 0.05 | 260.9 |
+  | r2 | intercept + AR(1) | 5.684e-14 | 0.05 | 0.05 | 257.7 |
+  parameters: A3
 
 LIMITATIONS
 L1 [sampling; affects C8, C9, C10, C11, C12, C13, C14, C4, C5, C6; reduces_transferability; mitigation none] Only the Python TBATS, ADAM and ALM were run; R's `tbats()` and `adam()` in smooth were not.
@@ -370,17 +412,18 @@ L7 [model_specification; affects C4, C6; reduces_transferability; mitigation non
 L8 [computational; affects C7; reduces_transferability; mitigation none] Under the gradient initialisation with the losses solved by iteratively reweighted least squares (MAE, HAM, the Laplace and S likelihoods), the loss at fixed parameters agrees between the transforms only up to the rounding sensitivity of that solve, up to $7 \times 10^{-4}$ relative in an independent check (openforecast-org/smooth#449); the gradient initialisation is left out of the claim.
 L9 [computational; affects C7, C1, C2; reduces_transferability; mitigation none] The equality holds for the loss and its minimiser, not for every optimiser run: with the two-stage initialisation a change of $10^{-14}$ in the start moved the returned optimum by up to 1% of the loss in an independent check, so returned fits can differ materially.
 L10 [deviation; affects C1, C3; reduces_precision; mitigation none] The proof's plan stated a symbolic check for a generic direction $\mathbf{u}$; the direction was checked symbolically in the basis $\mathbf{u} = \mathbf{e}_1$ and numerically for random systems, and the ARMA counterexample's sums of squares numerically. The figure script was committed between that plan and its run, which flags the plan's code as changed; it is not analysis code.
+L11 [model_specification; affects C2; reduces_precision; mitigation none] The independent check of C2 found three phrases imprecise, which left its plan's verdict inconclusive: the other parameter estimates are the same only where the minimiser is unique, otherwise the sets of minimisers correspond; at $\lambda = 1$ the values in the space of the data are equal wherever the inverse of the Box-Cox transform does not floor; and what the optimiser returns differed materially with optimised initial states. Which of smooth's models meet the conditions was found by the independent checks, not proved: pure additive ETS, alone or with ARMA, ARIMA with differencing and ALM with an intercept do; ARMA with a constant and an MA part under backcasting, and ADAM with regressors under non-normal distributions, only approximately; multiplicative components and the dgamma, dlnorm and dinvgauss distributions do not.
 
 OPEN QUESTIONS
 O1 [from C7] Whether the shifted and the original Box-Cox transforms give the same fits for series with zeros, under the losses other than the likelihood, is not established.
 O2 [from C7] Whether the gradient initialisation gives the same loss under both transforms once its inner solve is made insensitive to rounding is not established.
 
 ARTEFACTS
-A1 [data] Every result of the lab record (8636 results of 27 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.
+A1 [data] Every result of the lab record (167968 results of 64 runs) at full precision: the lab result's ID, its run, the quantity as the run's script named it, its conditions and its value (both as JSON). The evidence's tables give the values to four significant digits.
 A2 [lab_record] Lab record of the study: questions, hypotheses, plans, runs, results and decisions, as an append-only, hash-chained event log (Claimset lab record specification v0.23, begun 2026-12-02; exported with claimset 0.45.4).
-A3 [code, version 2dec417181198470852b757ec67990ffeab9edbe] The study's scripts: compare.py (first test), optimiser.py, reanalysis.py, adam.py, proof_check.py, figures.py and the independent checkers' scripts under check/, with smooth's Python package in the same repository.
-A4 [data, version fbd632a196dabc9fedd8b04998447861cbf115f6] One row per pair of the first test (2880 rows): the process, seed, lambda, initialisation and structure, the four scaled differences and their maximum, the three paired differences, whether the pair diverges, and the lambda of each fit.
-A5 [other, version 2dec417181198470852b757ec67990ffeab9edbe] The written proof of the shift equivariance of linear state-space models, its corollary for TBATS and the counterexamples.
+A3 [code, version df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf] The study's scripts: compare.py (first test), optimiser.py, reanalysis.py, adam.py, proof_check.py, figures.py and the independent checkers' scripts under check/, with smooth's Python package in the same repository.
+A4 [data, version 62bde7ed2e06f155a3636eadf92aa680ef9cf469] One row per pair of the first test (2880 rows): the process, seed, lambda, initialisation and structure, the four scaled differences and their maximum, the three paired differences, whether the pair diverges, and the lambda of each fit.
+A5 [other, version df6e7e1dfcaab64c62fdd971f0c56bc1ddabdcdf] The written proof of the shift equivariance of linear state-space models, its corollary for TBATS and the counterexamples.
 A6 [figure, data_plot] One panel per measure, for each $\lambda$: the [[D11:absolute log-likelihood difference]] and, measure by measure, the [[D13:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms over all pairs of the first test; violins and boxplots of the non-zero values on a log scale, the diamond the largest, the dashed line the tolerance $10^{-6}$. At $\lambda = 0$ every pair is exactly 0. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs. shows E1.T1.r1, E1.T1.r2
 A7 [figure, data_plot] One panel per measure: the [[D11:absolute log-likelihood difference]] and, measure by measure, the [[D13:maximum scaled difference (three measures)]] between the TBATS fits with the two transforms at identical parameters and after estimation, by initialisation; drawn by claimset-code/tbats-boxcox-shift/figures.py from the pairs of the optimiser test refitted measure by measure. shows E15.T1.r3, E15.T1.r4, E15.T1.r5, E15.T1.r6
 A8 [figure, data_plot] ADAM and ALM fitted to the two transforms, $\lambda > 0$, by model and initialisation: top, the [[D11:absolute log-likelihood difference]]; bottom, the [[D13:maximum scaled difference (three measures)]]; models left of the dotted line have a backcast state or an intercept absorbing the constant. Drawn by claimset-code/tbats-boxcox-shift/figures.py from the run's pairs. shows E11.T1

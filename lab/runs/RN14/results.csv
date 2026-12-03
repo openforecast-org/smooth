@@ -1,0 +1,11 @@
+variable,value,unit,interval,uncertainty,conditions
+proof step holds,1,,,,"{""hypothesis"":""H5"",""step"":""Lemma 1: errors equal, states moved by c u, forecasts moved by c (symbolic, u = e1)""}"
+proof step holds,1,,,,"{""hypothesis"":""H5"",""step"":""Lemma 1 with a general direction u (numerical, 20 random systems)""}"
+proof step holds,1,,,,"{""hypothesis"":""H5"",""step"":""Lemma 2: regression with an intercept moves the intercept by c only (symbolic)""}"
+proof step holds,1,,,,"{""hypothesis"":""H5"",""step"":""Lemma 3: a backward pass with F moves the returned states by c u (symbolic)""}"
+proof step holds,1,,,,"{""hypothesis"":""H6"",""step"":""TBATS: w[0] = 1 and F[:, 0] = e1 on the matrices smooth builds (81 structures)""}"
+proof step holds,1,,,,"{""hypothesis"":""H6"",""step"":""TBATS: the Jacobian term does not depend on c (symbolic)""}"
+proof step holds,1,,,,"{""hypothesis"":""H6"",""step"":""Inverse of SBC at z + lambda equals the inverse of BC at z, except where BC floors (symbolic)""}"
+proof step holds,1,,,,"{""hypothesis"":""H7"",""step"":""Regression without an intercept: errors change (symbolic)""}"
+proof step holds,1,,,,"{""hypothesis"":""H7"",""step"":""ARMA(1,1) without a constant: first error moves by c(1 - phi), minimised CSS changes""}"
+proof step checks failed,0,,,,"{""step"":""all""}"

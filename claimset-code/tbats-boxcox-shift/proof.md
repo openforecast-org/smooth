@@ -75,23 +75,31 @@ parameters agrees between $z_t$ and $z_t + c$ only up to that sensitivity; the C
 Initial states or parameters provided by the user, and losses written by the user that see the data level, are
 outside (C2) and (C3).
 
-## Corollary (H16): the shifted Box-Cox transform in an ADAM model
+## Corollary (H17): the shifted Box-Cox transform in an ADAM model
 
-Let an ADAM single-source-of-error model meet (C1)-(C3) for the data it is fitted to, with $y_t > 0$, $z_t$ their
-Box-Cox transform and $\tilde{z}_t = z_t + \lambda$ the shifted one. Then for every $\lambda \in [0, 1]$, fixed or
-estimated, fitting the model to $\tilde{z}_t$ gives the same loss, minimiser, errors, fitted values and point
-forecasts at the minimum as fitting it to $z_t$, the fitted values and forecasts in the space of the data except at
-$\lambda = 1$ where the inverse of the Box-Cox transform floors at zero.
+Let an ADAM single-source-of-error model meet (C1)-(C3) for the data it is fitted to, such as an additive-error
+ETS model, an ARIMA with differencing, ETS with ARMA, ARMA with a constant or a regression with an intercept, with a
+location-family error distribution or a built-in loss of the errors, with $y_t > 0$, $z_t$ their Box-Cox transform
+and $\tilde{z}_t = z_t + \lambda$ the shifted one. Then for every $\lambda \in [0, 1]$, fixed or estimated, the loss
+of the model fitted to $\tilde{z}_t$ is the same function of the parameters as fitted to $z_t$ once the initial
+states, an ARMA constant included, move by $\lambda\mathbf{u}$, provided no bound of the optimiser that depends on
+the data binds. So at the minimum the other parameter estimates, $\lambda$ included, and the errors are the same,
+and the transformed fitted values and point forecasts move by $\lambda$; in the space of the data they are the same
+except at $\lambda = 1$, where the inverse of the Box-Cox transform floors at zero. What the optimiser returns can
+still differ, its starting values depending on the data.
 
 Proof. The Jacobian of the shifted transform, $\partial \tilde{z}_t / \partial y_t = y_t^{\lambda - 1}$, is that of
 the Box-Cox transform, so the likelihoods of $y_t$ differ only through the errors. For each $\lambda$, the data
-$\tilde{z}_t$ are $z_t$ moved by $c = \lambda$, so by the Theorem the loss is the same function of the other
-parameters; this holding for every $\lambda$, the loss is the same function of all the parameters, $\lambda$
-included, and the joint minimiser is the same. At the minimiser the transformed fitted values and forecasts are
-$\hat{z} + \lambda$, and $\lambda((\hat{z} + \lambda) - \lambda) + 1 = \lambda\hat{z} + 1$, so for
-$0 < \lambda < 1$ the two inverses agree, floor included; at $\lambda = 0$ both are $\exp(\hat{z})$; at
-$\lambda = 1$ the shifted inverse is $\hat{z} + 1$ and the Box-Cox inverse $\max(\hat{z} + 1, 0)$, equal where
-$\hat{z} \ge -1$.
+$\tilde{z}_t$ are $z_t$ moved by $c = \lambda$, so by Lemma 1 and the Theorem the loss at initial states
+$\mathbf{v}_0 + \lambda\mathbf{u}$ is the loss of $z_t$ at $\mathbf{v}_0$, the other parameters being the same; a
+bound that does not depend on the data, or does not bind, leaves the constrained minimiser moved by
+$\lambda\mathbf{u}$ in the initial states only. This holding for every $\lambda$, the loss is the same function of
+all the other parameters, $\lambda$ included, and their joint minimiser is the same. In ARMA with a constant the
+direction $\mathbf{u}$ has a component on the constant, $1 - \phi$ in AR(1), and one on the pre-sample state,
+$\phi$ in AR(1). At the minimiser the transformed fitted values and forecasts are $\hat{z} + \lambda$, and
+$\lambda((\hat{z} + \lambda) - \lambda) + 1 = \lambda\hat{z} + 1$, so for $0 < \lambda < 1$ the two inverses
+agree, floor included; at $\lambda = 0$ both are $\exp(\hat{z})$; at $\lambda = 1$ the shifted inverse is
+$\hat{z} + 1$ and the Box-Cox inverse $\max(\hat{z} + 1, 0)$, equal where $\hat{z} \ge -1$.
 
 ## Corollary (H6): smooth's TBATS with the shifted Box-Cox transform
 

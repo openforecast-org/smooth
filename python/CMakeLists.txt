@@ -19,34 +19,17 @@ FetchContent_MakeAvailable(pybind11)
 # ----------------------------------------------------------------------------
 # Armadillo source pre-declaration (overrides carma's default).
 #
-# carma/cmake/GetArmadillo.cmake declares CarmaArmadillo against
-# gitlab.com/conradsnicta/armadillo-code at branch ``15.2.x`` and does a
-# full ``git clone`` into the source tree, which is the most failure-prone
-# step in the whole build chain: gitlab.com is intermittently unreachable
-# from the GitHub Actions manylinux runners, so the populate sub-build
-# fails with::
-#
-#   Build step for carmaarmadillo failed: 1
-#   FAILED: carmaarmadillo-populate-prefix/.../carmaarmadillo-populate-download
-#
-# CMake FetchContent honours first-declared-wins, so this pre-declaration
-# is what carma actually consumes.  We swap the ``GIT_REPOSITORY`` +
-# ``GIT_TAG`` pair for a ``URL`` pointing at GitLab's branch-archive
-# endpoint: same content as the ``15.2.x`` branch carma already targets,
-# but the populate is now a single HTTPS GET (no git protocol handshake,
-# no checkout, retries handled by CMake's ``URL`` downloader instead of
-# git's network stack).  Empirically this is the failure mode that has
-# been observed on the runners; the change is invisible to downstream
-# consumers because the resulting source tree at the SOURCE_DIR path is
-# the same.
-#
-# If GitLab itself goes down the build still fails, but more cleanly and
-# with the URL in the error message.  Pinning to a tagged release
-# (``15.2.0``, etc.) is a follow-up — keep the ``15.2.x`` rolling source
-# here so behaviour matches carma's existing intent.
+# carma/cmake/GetArmadillo.cmake clones the ``15.2.x`` branch of
+# gitlab.com/conradsnicta/armadillo-code, which no longer exists: the
+# repository moved to gitlab.com/armadillo-lib/armadillo-code. FetchContent
+# honours first-declared-wins, so this declaration is what carma consumes: the
+# archive of the 15.8.0 tag there, checked by its hash. It is the Armadillo of
+# R's RcppArmadillo 15.8.0.1, so both languages compile the shared headers
+# against the same version.
 FetchContent_Declare(
   CarmaArmadillo
-  URL https://gitlab.com/conradsnicta/armadillo-code/-/archive/15.2.x/armadillo-code-15.2.x.tar.gz
+  URL https://gitlab.com/armadillo-lib/armadillo-code/-/archive/15.8.0/armadillo-code-15.8.0.tar.gz
+  URL_HASH SHA256=84e8da6e38a8e8a9f2fa28b7ea3d6adb3ba7c3dfcbf03fe5e123a12e923a0ef7
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
   SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../src/libs/carma/extern/armadillo-code
 )

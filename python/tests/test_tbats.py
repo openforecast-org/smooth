@@ -81,8 +81,8 @@ def test_errors_are_those_of_the_rotation_form():
         B["theta1[1]"],
         initial["arma"][0],
     )
-    # lambda=1 transforms y into y-1
-    assert np.max(np.abs(rotation - (y - 1))) < 1e-8
+    # lambda=1 is the identity
+    assert np.max(np.abs(rotation - y)) < 1e-8
 
 
 def test_backcasting_reproduces_a_noise_free_fractional_period():
@@ -133,7 +133,7 @@ def test_lambda_is_estimated_in_the_unit_interval_or_falls_back(air):
     fit = TBATS(lags=[1, 12], harmonics=[5], trend="additive", orders=ORDERS0).fit(air)
     assert 0 <= fit.lambda_ <= 1
     assert "lambda" in fit.coef_names
-    with pytest.warns(UserWarning, match="positive data"):
+    with pytest.warns(UserWarning, match="non-negative data"):
         negative = TBATS(
             lags=[1, 12], harmonics=[5], trend="additive", orders=ORDERS0
         ).fit(air - 200)
@@ -143,6 +143,39 @@ def test_lambda_is_estimated_in_the_unit_interval_or_falls_back(air):
             lags=[1, 12], harmonics=[5], trend="additive", orders=ORDERS0, loss="MSE"
         ).fit(air)
     assert mse.lambda_ == 1
+
+
+# Issue #447: lambda=1 is the identity, so the fit, the forecasts and the likelihood
+# follow negative data; with zeros, lambda<1 needs a loss other than the likelihood
+# and lambda>0
+def test_negative_data_are_modelled_and_zeros_need_lambda_one_with_likelihood(air):
+    arguments = dict(lags=[1, 12], harmonics=[5], trend="additive", orders=ORDERS0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = TBATS(**arguments).fit(300 - air)
+    assert np.min(fit.fitted) < 0
+    assert np.min(fit.predict(h=12).mean) < 0
+    assert np.isfinite(fit.loglik)
+    assert np.sum(fit.point_lik()) == pytest.approx(fit.loglik, rel=1e-10)
+
+    zero = np.asarray(air, dtype=float).copy()
+    zero[[9, 49]] = 0
+    with pytest.warns(UserWarning, match="occurrence"):
+        likelihood = TBATS(lambda_bc=0.5, **arguments).fit(zero)
+    assert likelihood.lambda_ == 1
+    with pytest.warns(UserWarning, match="lambda=0 needs positive data"):
+        log = TBATS(lambda_bc=0.0, loss="MAE", **arguments).fit(zero)
+    assert log.lambda_ == 1
+    # No likelihood: the Jacobian is infinite at the zeros
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        mse = TBATS(lambda_bc=0.5, loss="MSE", **arguments).fit(zero)
+    assert mse.lambda_ == 0.5
+    assert np.isnan(mse.loglik)
+    assert all(np.isnan(value) for value in mse.ICs.values())
+    assert list(np.where(np.isnan(mse.point_lik()))[0]) == [9, 49]
+    forecast = mse.predict(h=12, interval="prediction")
+    assert np.all(np.isfinite(forecast.upper.to_numpy()))
 
 
 @pytest.mark.parametrize("distribution", ["auto", "dnorm", "dlaplace", "ds", "dgnorm"])

@@ -6,7 +6,12 @@
 #' an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.
 #'
 #' The model is estimated on \eqn{y^{(\lambda)}_t}, the Box-Cox transform of the
-#' data:
+#' data shifted by \eqn{\lambda},
+#' \eqn{y^{(\lambda)}_t = (y_t^\lambda - 1)/\lambda + \lambda} for
+#' \eqn{0 < \lambda \le 1} and \eqn{\log y_t} for \eqn{\lambda = 0}, which is the
+#' identity at \eqn{\lambda = 1}, so that data with zeros or negative values are
+#' modelled as they are. The level absorbs the shift: the fit is that of the Box-Cox
+#' transform, with the level moved by \eqn{\lambda}. The model is
 #'
 #' \deqn{y^{(\lambda)}_t = w' v_{t-l} + \epsilon_t}
 #'
@@ -62,7 +67,13 @@
 #' information criterion.
 #' @param lambda The Box-Cox parameter. If \code{NULL}, it is estimated in [0, 1]
 #' together with the other parameters (with \code{loss="likelihood"} only;
-#' otherwise it is set to 1).
+#' otherwise it is set to 1). Any data can be modelled with \code{lambda=1}. A
+#' value below 1 needs non-negative data, and it is set to 1 with a warning
+#' otherwise. With zeros it needs a loss other than the likelihood and a value
+#' above 0: the likelihood is then not computed (\code{logLik()} and the
+#' information criteria are \code{NA}, and so is \code{pointLik()} at the zeros), as
+#' the Jacobian of the transform is infinite at zero. Use \code{occurrence} to
+#' model the zeros with the likelihood.
 #' @param orders The orders of the ARMA, \code{list(ar, ma, select)}, aligned with
 #' \code{lags} as in \link[smooth]{adam}. A single value refers to the lag 1. The
 #' lags of the ARMA are truncated to integers (365.25 becomes 365). With
@@ -582,12 +593,15 @@ tbats_matWt <- function(w, struct, rows, xregData=NULL){
 }
 
 #### Box-Cox ####
-# The Box-Cox transform and its inverse
+# The Box-Cox transform shifted by lambda, the identity at lambda=1, and its inverse
 tbats_boxCox <- function(y, lambda){
     if(lambda==0){
         return(log(y));
     }
-    return((y^lambda-1)/lambda);
+    if(lambda==1){
+        return(y);
+    }
+    return((y^lambda-1)/lambda+lambda);
 }
 
 tbats_boxCoxInverse <- function(z, lambda){
@@ -595,7 +609,10 @@ tbats_boxCoxInverse <- function(z, lambda){
     if(lambda==0){
         return(exp(z));
     }
-    return(pmax(lambda*z+1, 0)^(1/lambda));
+    if(lambda==1){
+        return(z);
+    }
+    return(pmax(lambda*(z-lambda)+1, 0)^(1/lambda));
 }
 
 # The occurrence of an intermittent demand: a provided om() / omg() / oes() model, the
@@ -676,27 +693,31 @@ tbats_boxCoxSizes <- function(y, lambda, otLogical){
 }
 
 # How lambda is treated: estimated in [0, 1] only with the likelihood and positive
-# data; otherwise fixed (provided, or 1 with a message)
+# data; otherwise fixed (provided, or 1 with a warning). lambda<1 needs non-negative
+# data, and with zeros a loss other than the likelihood, whose Jacobian is infinite at
+# zero, and lambda above 0
 tbats_lambdaSpec <- function(lambda, y, loss){
-    if(!is.null(lambda)){
-        if(lambda<0 || lambda>1){
-            stop("lambda should lie in [0, 1].", call.=FALSE);
-        }
-        if(any(y<=0) && lambda!=1){
-            warning("The Box-Cox transform needs positive data. Setting lambda=1.", call.=FALSE);
-            lambda <- 1;
-        }
-        return(list(estimate=FALSE, value=lambda));
+    if(!is.null(lambda) && (lambda<0 || lambda>1)){
+        stop("lambda should lie in [0, 1].", call.=FALSE);
     }
-    if(any(y<=0)){
-        warning("The Box-Cox transform needs positive data. Setting lambda=1.", call.=FALSE);
+    if(!is.null(lambda) && lambda==1){
         return(list(estimate=FALSE, value=1));
     }
-    if(loss!="likelihood"){
-        message("lambda is estimated with loss=\"likelihood\" only. Setting lambda=1.");
+    # Why lambda is set to 1, if it is
+    reason <- if(any(y<0)){
+        "The Box-Cox transform with lambda<1 needs non-negative data."
+    }else if(any(y==0) && loss=="likelihood"){
+        "The likelihood of the Box-Cox transform with lambda<1 is unbounded with zeros: model them with occurrence."
+    }else if(is.null(lambda) && loss!="likelihood"){
+        "lambda is estimated with loss=\"likelihood\" only."
+    }else if(any(y==0) && lambda==0){
+        "The Box-Cox transform with lambda=0 needs positive data."
+    }
+    if(!is.null(reason)){
+        warning(reason, " Setting lambda=1.", call.=FALSE);
         return(list(estimate=FALSE, value=1));
     }
-    return(list(estimate=TRUE, value=NULL));
+    return(list(estimate=is.null(lambda), value=lambda));
 }
 
 #### Harmonics and the global model ####
@@ -1379,7 +1400,9 @@ tbats_fit <- function(y, trendType, harmonicTable, armaSpec, lambdaSpec, distrib
     qrX <- tbats_qr(X);
     lambdaStart <- tbats_lambdaStart(y[otLogical], X, lambdaSpec);
     yBCStart <- tbats_boxCoxSizes(y, lambdaStart, otLogical);
-    logY <- if(lambdaSpec$estimate || lambdaStart!=1) sum(log(y[otLogical])) else 0;
+    # The Jacobian, infinite with zeros at a fixed lambda<1 (a loss other than the likelihood):
+    # left out, as it is the same for all the candidates, and the likelihood is not reported
+    logY <- if((lambdaSpec$estimate || lambdaStart!=1) && all(y[otLogical]>0)) sum(log(y[otLogical])) else 0;
 
     adamCpp <- new(adamCore, struct$lagsModelAll, "A", if(struct$trendIn) "A" else "N", "N",
                    struct$nETS, 0, struct$nETS, struct$nComponents-struct$nETS-struct$nXreg, struct$nXreg,
@@ -1747,6 +1770,11 @@ tbats_return <- function(best, checked, cl, startTime, periods, harmonics, ICs, 
     }
     # With an occurrence model, the probability times the sizes
     occurrenceSpec <- checked[["tbatsOccurrence"]];
+    # No likelihood with zeros at lambda<1: the Jacobian is infinite there
+    if(lambda!=1 && any(best$y[occurrenceSpec$otLogical]==0)){
+        best$logLik[] <- NA;
+        ICs[] <- NA;
+    }
     yFitted <- tbats_boxCoxInverse(best$fitted$fitted, lambda) * occurrenceSpec$pFitted;
     # No fitted value without the regressors
     if(struct$nXreg>0){
@@ -2350,7 +2378,9 @@ pointLik.adamTBATS <- function(object, log=TRUE, ...){
     # The missing values are not in the likelihood: their values stay zero
     observed <- !is.na(y);
     if(is.null(object$occurrence)){
-        likValues <- pointLik(tbats_boxCoxObject(object), log=TRUE) + (object$lambda-1)*log(y);
+        # The Jacobian is infinite at the zeros with lambda<1: no likelihood there
+        likValues <- pointLik(tbats_boxCoxObject(object), log=TRUE) +
+            if(object$lambda==1) 0 else replace((object$lambda-1)*log(y), which(y==0), NA);
     }
     # The occurrence, and the sizes with the Jacobian where there is a demand
     else{
@@ -2363,7 +2393,7 @@ pointLik.adamTBATS <- function(object, log=TRUE, ...){
         likValues[otLogical] <- log(pFitted[otLogical]) +
             tbats_logDensities(as.numeric(residuals(object))[otLogical]/sqrt(gapVariance), object$distribution,
                                object$other$shape, object$scale) - log(gapVariance)/2 +
-            (object$lambda-1)*log(y[otLogical]);
+            if(object$lambda==1) 0 else (object$lambda-1)*log(y[otLogical]);
     }
     likValues[!observed] <- 0;
     if(!log){

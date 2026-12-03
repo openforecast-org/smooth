@@ -49,7 +49,13 @@ information criterion.}
 
 \item{lambda}{The Box-Cox parameter. If \code{NULL}, it is estimated in [0, 1]
 together with the other parameters (with \code{loss="likelihood"} only;
-otherwise it is set to 1).}
+otherwise it is set to 1). Any data can be modelled with \code{lambda=1}. A
+value below 1 needs non-negative data, and it is set to 1 with a warning
+otherwise. With zeros it needs a loss other than the likelihood and a value
+above 0: the likelihood is then not computed (\code{logLik()} and the
+information criteria are \code{NA}, and so is \code{pointLik()} at the zeros), as
+the Jacobian of the transform is infinite at zero. Use \code{occurrence} to
+model the zeros with the likelihood.}
 
 \item{orders}{The orders of the ARMA, \code{list(ar, ma, select)}, aligned with
 \code{lags} as in \link[smooth]{adam}. A single value refers to the lag 1. The
@@ -217,7 +223,12 @@ an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.
 }
 \details{
 The model is estimated on \eqn{y^{(\lambda)}_t}, the Box-Cox transform of the
-data:
+data shifted by \eqn{\lambda},
+\eqn{y^{(\lambda)}_t = (y_t^\lambda - 1)/\lambda + \lambda} for
+\eqn{0 < \lambda \le 1} and \eqn{\log y_t} for \eqn{\lambda = 0}, which is the
+identity at \eqn{\lambda = 1}, so that data with zeros or negative values are
+modelled as they are. The level absorbs the shift: the fit is that of the Box-Cox
+transform, with the level moved by \eqn{\lambda}. The model is
 
 \deqn{y^{(\lambda)}_t = w' v_{t-l} + \epsilon_t}
 

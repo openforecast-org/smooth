@@ -38,8 +38,8 @@ test_that("the errors are those of De Livera's rotation form at the same paramet
     yRotation <- rotationForm(e, frequency, gammas, fit$initial$level, fit$initial$trend, 1,
                               B[["alpha"]], B[["beta"]], s1, sStar1,
                               B[["phi1[1]"]], B[["theta1[1]"]], fit$initial$arma);
-    # lambda=1 transforms y into y-1
-    expect_lt(max(abs(yRotation - (as.numeric(y)-1))), 1e-8);
+    # lambda=1 is the identity
+    expect_lt(max(abs(yRotation - as.numeric(y))), 1e-8);
 });
 
 test_that("backcasting reproduces a noise-free series with a fractional period", {
@@ -63,11 +63,40 @@ test_that("lambda is estimated in [0, 1] and falls back to 1 when it cannot be",
     expect_true(fit$lambda>=0 && fit$lambda<=1);
     expect_true(any(names(fit$B)=="lambda"));
     expect_warning(fitNegative <- tbats(AirPassengers-200, harmonics=5, trend="additive", orders=orders0),
-                   "positive data");
+                   "non-negative data");
     expect_equal(fitNegative$lambda, 1);
-    expect_message(fitMSE <- tbats(AirPassengers, harmonics=5, trend="additive", orders=orders0, loss="MSE"),
+    expect_warning(fitMSE <- tbats(AirPassengers, harmonics=5, trend="additive", orders=orders0, loss="MSE"),
                    "likelihood");
     expect_equal(fitMSE$lambda, 1);
+});
+
+# Issue #447: lambda=1 is the identity, so the fit, the forecasts and the likelihood follow
+# negative data; with zeros, lambda<1 needs a loss other than the likelihood and lambda>0
+test_that("negative data are modelled as they are, and zeros need lambda=1 with the likelihood", {
+    y <- 300-AirPassengers;
+    fit <- suppressWarnings(tbats(y, harmonics=5, trend="additive", orders=orders0, h=12));
+    expect_true(min(fitted(fit))<0);
+    expect_true(min(fit$forecast)<0);
+    expect_true(is.finite(logLik(fit)));
+    expect_equal(sum(pointLik(fit)), as.numeric(logLik(fit)));
+    expect_true(is.finite(logLik(sm(fit, harmonics=1, trend="none", orders=orders0))));
+
+    yZero <- AirPassengers;
+    yZero[c(10, 50)] <- 0;
+    expect_warning(fitLik <- tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0.5),
+                   "occurrence");
+    expect_equal(fitLik$lambda, 1);
+    expect_warning(fitLog <- tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0, loss="MAE"),
+                   "lambda=0 needs positive data");
+    expect_equal(fitLog$lambda, 1);
+    # No likelihood: the Jacobian is infinite at the zeros
+    fitMSE <- suppressWarnings(tbats(yZero, harmonics=5, trend="additive", orders=orders0, lambda=0.5,
+                                     loss="MSE"));
+    expect_equal(fitMSE$lambda, 0.5);
+    expect_true(is.na(logLik(fitMSE)));
+    expect_true(all(is.na(fitMSE$ICs)));
+    expect_equal(which(is.na(pointLik(fitMSE))), c(10, 50));
+    expect_true(all(is.finite(forecast(fitMSE, h=12, interval="prediction")$upper)));
 });
 
 test_that("all the distributions are fitted and the dgnorm shape is estimated", {
@@ -253,9 +282,9 @@ test_that("with regressors, TBATS is ADAM's ETSX at the same parameters", {
     xreg <- xregTest[1:120,];
     fitADAM <- adam(cbind(y=y, xreg), "ANN", formula=y~x1+x2, initial="optimal");
     # TBATS keeps the deviations of the level and coefficients from the global model,
-    # and lambda=1 transforms y into y-1
-    beta <- qr.coef(qr(tbats_design(120, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y-1);
-    B <- c(alpha=coef(fitADAM)[["alpha"]], level=coef(fitADAM)[["level"]]-1-beta[[1]],
+    # and lambda=1 is the identity
+    beta <- qr.coef(qr(tbats_design(120, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y);
+    B <- c(alpha=coef(fitADAM)[["alpha"]], level=coef(fitADAM)[["level"]]-beta[[1]],
            x1=coef(fitADAM)[["x1"]]-beta[[2]], x2=coef(fitADAM)[["x2"]]-beta[[3]]);
     fit <- tbats(y, lags=1, xreg=xreg, trend="none", lambda=1, orders=orders0, initial="optimal",
                  distribution="dnorm", B=B, maxeval=1);
@@ -303,9 +332,9 @@ test_that("adaptive regressors are ADAM's ETSX{D} and stay within the bounds", {
     xreg <- cbind(x1=rnorm(150, 10, 2), x2=rnorm(150));
     y <- 200 + (5+cumsum(rnorm(150, 0, 0.05)))*xreg[,"x1"] - 2*xreg[,"x2"] + cumsum(rnorm(150)) + rnorm(150);
     fitADAM <- adam(cbind(y=y, xreg), "ANN", formula=y~x1+x2, initial="optimal", regressors="adapt");
-    beta <- qr.coef(qr(tbats_design(150, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y-1);
+    beta <- qr.coef(qr(tbats_design(150, FALSE, tbats_harmonics(numeric(0), numeric(0)), xreg)), y);
     parameters <- coef(fitADAM);
-    B <- c(parameters[c("alpha","delta1","delta2")], level=parameters[["level"]]-1-beta[[1]],
+    B <- c(parameters[c("alpha","delta1","delta2")], level=parameters[["level"]]-beta[[1]],
            x1=parameters[["x1"]]-beta[[2]], x2=parameters[["x2"]]-beta[[3]]);
     fit <- tbats(y, lags=1, xreg=xreg, regressors="adapt", trend="none", lambda=1, orders=orders0,
                  initial="optimal", distribution="dnorm", B=B, maxeval=1);

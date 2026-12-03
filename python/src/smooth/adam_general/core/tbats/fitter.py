@@ -451,9 +451,12 @@ def fit(
     qr_x = st.QR(X)
     lam_start = st.lambda_start(y[ot_logical], X, lam_spec)
     y_bc_start = st.box_cox_sizes(y, lam_start, ot_logical)
+    # The Jacobian, infinite with zeros at a fixed lambda<1 (a loss other than the
+    # likelihood): left out, as it is the same for all the candidates, and the
+    # likelihood is not reported
     log_y = (
         _sum_r(_log_r(y[ot_logical]))
-        if (lam_spec["estimate"] or lam_start != 1)
+        if (lam_spec["estimate"] or lam_start != 1) and np.all(y[ot_logical] > 0)
         else 0.0
     )
 
@@ -746,7 +749,16 @@ def fit(
         sizes = (
             np.ravel(values)
             - _log_r(gap) / 2
-            + (elements["lambda"] - 1) * _log_r(y[ot_logical])
+            + (
+                0.0
+                if elements["lambda"] == 1
+                # Infinite at the zeros with lambda<1: no likelihood there
+                else np.where(
+                    y[ot_logical] == 0,
+                    np.nan,
+                    (elements["lambda"] - 1) * _log_r(y[ot_logical]),
+                )
+            )
         )
         # The occurrence, and the sizes where there is a demand; the missing values
         # are not in the likelihood, so theirs stay zero

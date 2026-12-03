@@ -429,8 +429,10 @@ sm.adamTBATS <- function(object, lags=NULL, harmonics=NULL,
         });
 
     # The log-likelihood of the data: the sizes with the Jacobian of their transform, the
-    # occurrence, and the parameters of both models (one scale)
-    jacobian <- replace((object$lambda-1)*log(as.vector(y)), !otLogical, 0);
+    # occurrence, and the parameters of both models (one scale). The Jacobian is zero at
+    # lambda=1, and infinite at the zeros with lambda<1, which have no likelihood
+    jacobian <- if(object$lambda==1) 0 else
+        replace(replace((object$lambda-1)*log(as.vector(y)), which(as.vector(y)==0), NA), !otLogical, 0);
     pFitted <- tbats_pFitted(object);
     occurrenceLik <- sum(log(pFitted[otLogical])) + sum(log(1-pFitted[!otLogical & observed]));
     scaleModel$logLik <- structure(as.numeric(logLik(scaleModel)) + sum(jacobian) + occurrenceLik,

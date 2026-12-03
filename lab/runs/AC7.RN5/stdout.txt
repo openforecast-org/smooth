@@ -1,0 +1,32 @@
+{'initial': 'backcasting', 'lam': '0.0'} 0.0 0.0 0.0
+{'initial': 'backcasting', 'lam': '0.3'} 7.061644271137199e-16 0.0 1.2368224101812063e-15
+{'initial': 'backcasting', 'lam': '0.7'} 1.0789918196147453e-15 0.0 4.884212784277197e-15
+{'initial': 'backcasting', 'lam': '1.0'} 1.8200961037181477e-16 0.0 0.0
+{'initial': 'backcasting', 'lam': 'est'} 5.432316779073453e-16 0.0 0.0
+{'initial': 'complete', 'lam': '0.0'} 0.0 0.0 0.0
+{'initial': 'complete', 'lam': '0.3'} 7.061644271137199e-16 0.0 1.2368224101812063e-15
+{'initial': 'complete', 'lam': '0.7'} 1.0789918196147453e-15 0.0 4.884212784277197e-15
+{'initial': 'complete', 'lam': '1.0'} 1.8200961037181477e-16 0.0 0.0
+{'initial': 'complete', 'lam': 'est'} 5.432316779073453e-16 0.0 0.0
+{'initial': 'optimal', 'lam': '0.0'} 0.0 0.0 0.0
+{'initial': 'optimal', 'lam': '0.3'} 3.545481531386798e-16 0.0 5.359202221800511e-16
+{'initial': 'optimal', 'lam': '0.7'} 3.6075304020937827e-16 0.0 2.362997952627588e-15
+{'initial': 'optimal', 'lam': '1.0'} 1.803754964777832e-16 0.0 1.8098924887652362e-16
+{'initial': 'optimal', 'lam': 'est'} 0.0 0.0 5.986124243703133e-15
+{'initial': 'two-stage', 'lam': '0.0'} 0.0 0.0 0.0
+{'initial': 'two-stage', 'lam': '0.3'} 7.116631611058449e-16 0.0 3.031843521974686e-15
+{'initial': 'two-stage', 'lam': '0.7'} 1.816465750503425e-16 0.0 1.8760982482651807e-14
+{'initial': 'two-stage', 'lam': '1.0'} 0.0 0.0 1.8383142842650906e-16
+{'initial': 'two-stage', 'lam': 'est'} 3.6693656203882095e-16 5.832301308572596e-11 1.6939104442794458e-13
+{'variable': 'falling series: forecasts at zero under BC', 'value': 0.0, 'conditions': {'lam': 0.0}}
+{'variable': 'falling series: forecasts that differ, SBC against BC', 'value': 0.0, 'conditions': {'lam': 0.0}}
+{'variable': 'falling series: smallest SBC forecast', 'value': 1.9763808932583027, 'conditions': {'lam': 0.0}}
+{'variable': 'falling series: smallest BC forecast', 'value': 1.9763808932583027, 'conditions': {'lam': 0.0}}
+{'variable': 'falling series: forecasts at zero under BC', 'value': 24.0, 'conditions': {'lam': 0.5}}
+{'variable': 'falling series: forecasts that differ, SBC against BC', 'value': 0.0, 'conditions': {'lam': 0.5}}
+{'variable': 'falling series: smallest SBC forecast', 'value': 0.0, 'conditions': {'lam': 0.5}}
+{'variable': 'falling series: smallest BC forecast', 'value': 0.0, 'conditions': {'lam': 0.5}}
+{'variable': 'falling series: forecasts at zero under BC', 'value': 54.0, 'conditions': {'lam': 1.0}}
+{'variable': 'falling series: forecasts that differ, SBC against BC', 'value': 54.0, 'conditions': {'lam': 1.0}}
+{'variable': 'falling series: smallest SBC forecast', 'value': -63.94235793036928, 'conditions': {'lam': 1.0}}
+{'variable': 'falling series: smallest BC forecast', 'value': 0.0, 'conditions': {'lam': 1.0}}

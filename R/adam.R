@@ -5102,6 +5102,8 @@ vcov.adam <- function(object, type=c("opg","hessian","bootstrap"),
                                         residuals=residuals(object), df=nparam(object), loss=object$loss,
                                         other=object$other),
                                    class=c("alm","greybox"));
+            # The residual degrees of freedom leave the scale out, as those of alm()
+            testModel$df.residual <- nrow(testModel$data)-nparam(object)+object$nParam[1,4];
             testModel$call$formula <- modelFormula;
             colnames(testModel$data)[1] <- all.vars(modelFormula)[1];
             return(vcov(testModel));

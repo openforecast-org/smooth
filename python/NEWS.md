@@ -6,6 +6,7 @@ Release history of the Python implementation of the **smooth** forecasting packa
 ## v1.3.1 (unreleased)
 
 Changes:
+* Requires `greybox>=1.0.12`, whose `ALM` leaves the scale out of its residual degrees of freedom, as R's `lm()`: the `vcov()`, `confint()` and intervals of a pure regression of `ADAM` follow.
 * `constant` defaults to `None` in `ADAM`, `AutoADAM`, `MSARIMA`, `AutoMSARIMA`, `OM`, `AutoOM`, `sm()` (and `constant_a` in `OMG`): no constant in the ETS and ARIMA models, as before, and the intercept in a pure regression (`model="NNN"` with `X`), which `constant=False` now drops (it was ignored) and `True` keeps, as R (#448). A numeric `constant` of a regression is ignored with a warning, and `regressors="select"` keeps the intercept.
 * The docstrings of `ADAM` and `TBATS` say that `initial="gradient"` with `loss="MAE"`, `"HAM"` or the likelihood of `dlaplace`, `ds` or `dgnorm` solves for the initial states by iteratively reweighted least squares, only approximately, so that the loss is sensitive to the rounding of the data (up to 1e-4 relative for a change of 1e-14), and recommend backcasting with these losses (#449).
 

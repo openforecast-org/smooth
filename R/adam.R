@@ -667,10 +667,15 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
         modelReturned$phi <- 1;
         modelReturned$transition <- diag(nParam);
         # The regressors of all the in-sample observations (alm() has those it was fitted to),
-        # after the ones of the intercept when the model has it
+        # after the ones of the intercept when the model has it, from the data alm() was given:
+        # with the syntactic names, and the trend of alm() when the data have none
+        dataInSample <- as.data.frame(data)[1:obsInSample,,drop=FALSE];
+        colnames(dataInSample) <- make.names(colnames(dataInSample));
+        if(is.null(dataInSample$trend)){
+            dataInSample$trend <- seq_len(obsInSample);
+        }
         modelReturned$measurement <- model.matrix(formula(checkerReturn),
-                                                  model.frame(formula(checkerReturn),
-                                                              data=as.data.frame(data)[1:obsInSample,,drop=FALSE],
+                                                  model.frame(formula(checkerReturn), data=dataInSample,
                                                               na.action=na.pass));
         colnames(modelReturned$measurement) <- colnames(modelReturned$states);
         modelReturned$initial <- list(xreg=coef(checkerReturn));

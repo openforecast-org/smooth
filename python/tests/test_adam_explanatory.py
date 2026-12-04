@@ -798,6 +798,22 @@ def test_pure_regression_methods(etsx_data, constant):
     assert "Regression" in str(model) and "Regression" in str(model.summary())
 
 
+def test_pure_regression_confint_as_r(etsx_data):
+    """Both tails take the degrees of freedom of the de-biased scale, as R."""
+    y, X = etsx_data
+    ci = ADAM(model="NNN").fit(y, X).confint()
+    # R: confint(adam(d, "NNN"))[, 2:3]
+    np.testing.assert_allclose(
+        ci.iloc[:, 1:].to_numpy(),
+        [
+            [9.82029923537, 10.16767439715],
+            [1.74920473951, 2.08653057159],
+            [-1.68284734069, -1.29033508573],
+        ],
+        rtol=1e-9,
+    )
+
+
 def test_pure_regression_information_criteria_as_r(etsx_data):
     y, X = etsx_data
     model = ADAM(model="NNN").fit(y, X)

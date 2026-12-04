@@ -96,9 +96,8 @@ adam_confint <- function(object, parm, level, type, clamp, ...){
     }
     else{
         parametersSD <- sqrt(abs(diag(vcov(object, type=type, ...))));
-        # R uses asymmetric degrees of freedom for the two tails
-        bounds <- cbind(qt((1-level)/2, df=nobs(object)-nparam(object))*parametersSD,
-                        qt((1+level)/2, df=nobs(object)+nparam(object))*parametersSD);
+        # The degrees of freedom of the de-biased scale, as in sigma()
+        bounds <- outer(parametersSD, qt(c((1-level)/2, (1+level)/2), df=adam_dfScale(object)));
         confintReturn <- cbind(parametersSD, clamp(parameters, bounds)+parameters);
     }
     dimnames(confintReturn) <- list(names(parameters),

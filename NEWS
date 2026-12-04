@@ -216,6 +216,7 @@ Bugfixes:
 * The methods of a pure regression: `simulate()` and `pointLik()` failed, `vcov()` of a regression without the intercept was singular (the regressor was replaced by the response), `vcov(type="OPG")` failed, and `sigma()` with an occurrence model failed.
 * A pure dynamic regression (`adam(data, "NNN", regressors="adapt")`) keeps its intercept as the state `X.Intercept.`, and `vcov()` and `reapply()` keep it in the refits (they dropped it and failed). A provided intercept of the regressors is kept.
 * A formula without the intercept (`y~x-1`) lost the `-1` in the initialisation of the regressors of a dynamic model.
+* The intervals of `confint()` of `adam()`, `omg()` and `tbats()` took the upper quantile of Student's t with n+k degrees of freedom and the lower one with n-k, so they were asymmetric: both take the degrees of freedom of the de-biased scale, as `sigma()`.
 
 
 smooth v4.5.2 (Release date: 2026-09-04)

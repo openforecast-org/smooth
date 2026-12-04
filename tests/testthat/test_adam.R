@@ -926,6 +926,15 @@ test_that("vcov() and reapply() of a dynamic regression keep the intercept", {
     expect_equal(dim(reapply(testModel, nsim=3)$refitted), c(120, 3));
 })
 
+# The interval of a parameter takes the degrees of freedom of the de-biased scale in both tails
+test_that("confint() is symmetric around the estimate of a regression", {
+    xreg <- data.frame(y=as.vector(BJsales), x=as.vector(BJsales.lead));
+    testModel <- adam(xreg, "NNN");
+    halfWidth <- qt(0.975, df=adam_dfScale(testModel))*sqrt(diag(vcov(testModel)));
+    expect_equal(unname(confint(testModel)[,2:3]),
+                 unname(cbind(coef(testModel)-halfWidth, coef(testModel)+halfWidth)));
+})
+
 # The eigenvalues of the admissible bounds see the deltas in the matrix of the cost function
 test_that("smoothEigens() takes the names of a persistence matrix", {
     persistence <- matrix(c(0.3, 0.1), dimnames=list(c("alpha", "delta1"), NULL));

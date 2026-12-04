@@ -778,10 +778,10 @@ def confint_frame(model, parm, level, covariance_type, step_size=None, **boot_kw
 
     V = model.vcov(type=covariance_type, step_size=step_size).to_numpy()  # noqa: N806
     se = np.sqrt(np.abs(np.diag(V)))
-    nobs, nparam = int(model.nobs), int(model.nparam)
-    # R uses asymmetric degrees of freedom for the two tails
-    lo = scipy_stats.t.ppf((1 - level) / 2, df=nobs - nparam) * se
-    hi = scipy_stats.t.ppf((1 + level) / 2, df=nobs + nparam) * se
+    # The degrees of freedom of the de-biased scale, as in sigma; OMG has no scale
+    df = getattr(model, "_df_scale", model.nobs - model.nparam)
+    lo = scipy_stats.t.ppf((1 - level) / 2, df=df) * se
+    hi = scipy_stats.t.ppf((1 + level) / 2, df=df) * se
     model._clamp_confint_offsets(names, params, lo, hi)
 
     out = pd.DataFrame(

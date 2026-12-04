@@ -9,8 +9,9 @@
 #' @param modelB ETS model string for model B (default \code{"MNN"}).
 #' @param ordersA ARIMA orders list for model A.
 #' @param ordersB ARIMA orders list for model B.
-#' @param constantA Logical, include constant in model A.
-#' @param constantB Logical, include constant in model B.
+#' @param constantA Logical, include constant in model A. The default \code{NULL}
+#' means no constant (see \code{constant} of \link[smooth]{adam}).
+#' @param constantB Logical, include constant in model B, as \code{constantA}.
 #' @param formulaA Formula for exogenous variables in model A.
 #' @param formulaB Formula for exogenous variables in model B.
 #' @param regressorsA How to handle regressors in model A.
@@ -58,7 +59,7 @@ omg <- function(data,
                 modelA = "MNN", modelB = modelA,
                 ordersA = list(ar=c(0), i=c(0), ma=c(0), select=FALSE),
                 ordersB = ordersA,
-                constantA = FALSE, constantB = constantA,
+                constantA = NULL, constantB = constantA,
                 formulaA = NULL, formulaB = formulaA,
                 regressorsA = c("use","select","adapt"),
                 regressorsB = regressorsA,
@@ -112,7 +113,7 @@ omg <- function(data,
         armaA        <- NULL
         ordersA      <- model$modelA$orders
         regressorsA  <- model$modelA$regressors
-        constantA    <- if(is.null(model$modelA$constant)) FALSE else model$modelA$constant
+        constantA    <- model$modelA$constant
         if(is.null(formulaA)) { formulaA <- formula(model$modelA) }
         # B-side
         modelB       <- modelType(model$modelB)
@@ -121,7 +122,7 @@ omg <- function(data,
         armaB        <- NULL
         ordersB      <- model$modelB$orders
         regressorsB  <- model$modelB$regressors
-        constantB    <- if(is.null(model$modelB$constant)) FALSE else model$modelB$constant
+        constantB    <- model$modelB$constant
         if(is.null(formulaB)) { formulaB <- formula(model$modelB) }
         # Shared
         if(!is.null(model$lags)) { lags <- model$lags }

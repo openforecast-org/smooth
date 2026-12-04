@@ -877,6 +877,74 @@ test_that("Pure regression is forecasted and predicted by forecast.alm() / predi
     }
 })
 
+# constant=NULL gives the intercept to a regression and no constant to the dynamic models;
+# FALSE drops the intercept, and the formula wins over a contradicting constant (#448)
+test_that("The constant of a pure regression follows constant and the formula", {
+    xreg <- data.frame(y=as.vector(BJsales), x=as.vector(BJsales.lead));
+    expect_equal(names(coef(adam(xreg, "NNN"))), c("(Intercept)", "x"));
+    expect_equal(names(coef(adam(xreg, "NNN", constant=TRUE))), c("(Intercept)", "x"));
+    testModel <- suppressWarnings(adam(xreg, "NNN", constant=FALSE));
+    expect_equal(names(coef(testModel)), "x");
+    expect_equal(coef(testModel), coef(suppressWarnings(adam(xreg, "NNN", formula=y~x-1))));
+    expect_match(capture_warnings(testModel <- adam(xreg, "NNN", formula=y~x-1, constant=TRUE)),
+                 "I will use formula", all=FALSE);
+    expect_equal(names(coef(testModel)), "x");
+    expect_warning(testModel <- adam(xreg, "NNN", formula=y~x, constant=FALSE), "I will use formula");
+    expect_equal(names(coef(testModel)), c("(Intercept)", "x"));
+    expect_null(adam(BJsales, "ANN")$constant);
+    expect_equal(names(coef(suppressWarnings(adam(xreg, "NNN", regressors="adapt", constant=FALSE)))),
+                 c("delta1", "x"));
+})
+
+# The methods of a pure regression, with and without the intercept and with an occurrence model
+test_that("The methods of a pure regression work", {
+    xreg <- data.frame(y=as.vector(BJsales), x=as.vector(BJsales.lead));
+    for(constant in c(TRUE, FALSE)){
+        testModel <- suppressWarnings(adam(xreg, "NNN", constant=constant));
+        expect_true(all(is.finite(vcov(testModel))));
+        expect_true(all(is.finite(confint(testModel))));
+        expect_length(pointLik(testModel), 150);
+        expect_equal(dim(simulate(testModel, nsim=2, seed=1)$data), c(150, 2));
+        expect_equal(dim(reapply(testModel, nsim=3)$refitted), c(150, 3));
+    }
+    set.seed(2);
+    occurrenceData <- data.frame(y=rpois(150, exp(0.3*scale(BJsales.lead)[,1])),
+                                 x=scale(BJsales.lead)[,1]);
+    testModel <- adam(occurrenceData, "NNN", occurrence="odds-ratio");
+    expect_true(is.finite(sigma(testModel)));
+    expect_length(pointLik(testModel), 150);
+})
+
+# A dynamic regression with the intercept keeps it in refits
+test_that("vcov() and reapply() of a dynamic regression keep the intercept", {
+    set.seed(1);
+    x <- rnorm(120);
+    xreg <- data.frame(y=20+0.5*x+rnorm(120), x=x);
+    testModel <- adam(xreg, "NNN", regressors="adapt", initial="optimal");
+    expect_equal(names(testModel$initial$xreg), c("X.Intercept.", "x"));
+    expect_equal(dim(vcov(testModel)), rep(length(coef(testModel)), 2));
+    expect_equal(dim(reapply(testModel, nsim=3)$refitted), c(120, 3));
+})
+
+# The interval of a parameter takes the degrees of freedom of the de-biased scale in both tails
+test_that("confint() is symmetric around the estimate of a regression", {
+    xreg <- data.frame(y=as.vector(BJsales), x=as.vector(BJsales.lead));
+    testModel <- adam(xreg, "NNN");
+    halfWidth <- qt(0.975, df=adam_dfScale(testModel))*sqrt(diag(vcov(testModel)));
+    expect_equal(unname(confint(testModel)[,2:3]),
+                 unname(cbind(coef(testModel)-halfWidth, coef(testModel)+halfWidth)));
+})
+
+# The eigenvalues of the admissible bounds see the deltas in the matrix of the cost function
+test_that("smoothEigens() takes the names of a persistence matrix", {
+    persistence <- matrix(c(0.3, 0.1), dimnames=list(c("alpha", "delta1"), NULL));
+    transition <- diag(2);
+    measurement <- cbind(1, as.vector(BJsales.lead));
+    expect_equal(smooth:::smoothEigens(persistence, transition, measurement, c(1,1), TRUE, 150),
+                 smooth:::smoothEigensR(persistence, transition, measurement, c(1,1), TRUE, 150,
+                                        TRUE, 1, FALSE));
+})
+
 # Every path of a draw starts from the profile and uses the persistence of that draw
 test_that("reforecast keeps the paths of a draw on its own profile and persistence", {
     fit <- adam(BJsales, "ANN");

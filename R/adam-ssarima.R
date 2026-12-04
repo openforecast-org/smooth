@@ -68,7 +68,8 @@
 #' case of multiple frequencies.
 #' @param constant If \code{TRUE}, constant term is included in the model. Depending
 #' on the order I(d), this can lead to a model with an intercept or a drift. Can
-#' also be a number (constant value).
+#' also be a number (constant value). The default \code{NULL} means no constant,
+#' or the intercept in a pure regression (see \link[smooth]{adam}).
 #' In case of \code{auto.ssarima()}, can also be \code{NULL}, in which case the
 #' function will check if constant is needed.
 #' @param arma Either the named list or a vector with AR / MA parameters ordered lag-wise.
@@ -111,7 +112,7 @@
 #' @rdname ssarima
 #' @export
 ssarima <- function(y, orders=list(ar=c(0),i=c(1),ma=c(1)), lags=c(1, frequency(y)),
-                    constant=FALSE, arma=NULL, model=NULL,
+                    constant=NULL, arma=NULL, model=NULL,
                     initial=c("backcasting","optimal","two-stage","complete","gradient"),
                     loss=c("likelihood","MSE","MAE","HAM","MSEh","TMSE","GTMSE","MSCE","GPL"),
                     h=0, holdout=FALSE, bounds=c("admissible","usual","none"), silent=TRUE,
@@ -164,9 +165,6 @@ ssarima <- function(y, orders=list(ar=c(0),i=c(1),ma=c(1)), lags=c(1, frequency(
         arma <- model$arma;
         arimaPolynomials <- model$other$polynomial;
         constant <- model$constant;
-        if(is.null(constant)){
-            constant <- FALSE;
-        }
 
         modelDo <- modelDoOriginal <- "use";
     }

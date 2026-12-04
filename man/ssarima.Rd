@@ -6,7 +6,7 @@
 \title{State Space ARIMA}
 \usage{
 ssarima(y, orders = list(ar = c(0), i = c(1), ma = c(1)), lags = c(1,
-  frequency(y)), constant = FALSE, arma = NULL, model = NULL,
+  frequency(y)), constant = NULL, arma = NULL, model = NULL,
   initial = c("backcasting", "optimal", "two-stage", "complete", "gradient"),
   loss = c("likelihood", "MSE", "MAE", "HAM", "MSEh", "TMSE", "GTMSE",
   "MSCE", "GPL"), h = 0, holdout = FALSE, bounds = c("admissible",

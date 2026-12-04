@@ -129,8 +129,11 @@
 #' The values \code{list(ar=...,i=...,ma=...)} specify the maximum orders to check in
 #' this case.
 #' @param constant Logical, determining, whether the constant is needed in the model or not.
-#' This is mainly needed for ARIMA part of the model, but can be used for ETS as well. In
-#' case of pure regression, this is completely ignored (use \code{formula} instead).
+#' This is mainly needed for ARIMA part of the model, but can be used for ETS as well. Can
+#' also be a number (the value of the constant). The default \code{NULL} means no constant
+#' in ETS and ARIMA, and the intercept in a pure regression, which \code{constant=FALSE}
+#' drops and \code{constant=TRUE} keeps. In a pure regression, \code{formula} has the
+#' priority: if it contradicts \code{constant}, the function warns and uses the formula.
 #' @param distribution what density function to assume for the error term. The full
 #' name of the distribution should be provided, starting with the letter "d" -
 #' "density". The names align with the names of distribution functions in R.
@@ -166,6 +169,12 @@
 #' with multiplicative components, the ARIMA and the explanatory variables fall
 #' back to backcasting. A custom loss function cannot be profiled in C++, so
 #' with it the initialisation is switched to \code{"backcasting"} with a warning.
+#' With \code{loss="MAE"}, \code{"HAM"} or the likelihood of \code{"dlaplace"},
+#' \code{"ds"} or \code{"dgnorm"}, the solve is done by iteratively reweighted least
+#' squares, which finds the initial states only approximately: the loss is then
+#' sensitive to the rounding of the data (a relative change of 1e-14 in the data
+#' can move it by up to 1e-4), which can shift the optimum. Backcasting is
+#' recommended with these losses.
 #'
 #' If a use provides a list of values, it is recommended to use the named one and
 #' to provide the initial components that are available. For example:
@@ -354,7 +363,7 @@
 #' @rdname adam
 #' @export adam
 adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0),i=c(0),ma=c(0),select=FALSE),
-                 constant=FALSE, formula=NULL, regressors=c("use","select","adapt"),
+                 constant=NULL, formula=NULL, regressors=c("use","select","adapt"),
                  occurrence=c("none","auto","fixed","general","odds-ratio","inverse-odds-ratio","direct"),
                  distribution=c("default","dnorm","dlaplace","ds","dgnorm",
                                 "dlnorm","dinvgauss","dgamma"),
@@ -452,9 +461,6 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
         lags <- lags(model);
         orders <- orders(model);
         constant <- model$constant;
-        if(is.null(constant)){
-            constant <- FALSE;
-        }
         arma <- model$arma;
 
         model <- modelType(model);
@@ -660,12 +666,17 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
         names(modelReturned$persistence) <- paste0("delta",c(1:nParam));
         modelReturned$phi <- 1;
         modelReturned$transition <- diag(nParam);
-        # The regressors, after the ones of the intercept when the model has it
-        modelReturned$measurement <- checkerReturn$data;
-        modelReturned$measurement[,1] <- 1;
-        if(all(names(coef(checkerReturn))!="(Intercept)")){
-            modelReturned$measurement <- modelReturned$measurement[,-1,drop=FALSE];
+        # The regressors of all the in-sample observations (alm() has those it was fitted to),
+        # after the ones of the intercept when the model has it, from the data alm() was given:
+        # with the syntactic names, and the trend of alm() when the data have none
+        dataInSample <- as.data.frame(data)[1:obsInSample,,drop=FALSE];
+        colnames(dataInSample) <- make.names(colnames(dataInSample));
+        if(is.null(dataInSample$trend)){
+            dataInSample$trend <- seq_len(obsInSample);
         }
+        modelReturned$measurement <- model.matrix(formula(checkerReturn),
+                                                  model.frame(formula(checkerReturn), data=dataInSample,
+                                                              na.action=na.pass));
         colnames(modelReturned$measurement) <- colnames(modelReturned$states);
         modelReturned$initial <- list(xreg=coef(checkerReturn));
         modelReturned$initialType <- "optimal";
@@ -703,7 +714,8 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
         modelReturned$lags <- 1;
         modelReturned$lagsAll <- rep(1,nParam);
         modelReturned$FI <- checkerReturn$FI;
-        modelReturned$occurrence <- omModel;
+        # Without an occurrence model ("none"), NULL as in the other models
+        modelReturned$occurrence <- if(is.character(omModel)) NULL else omModel;
         # The alm() model itself, used by forecast()
         modelReturned$alm <- checkerReturn;
         if(holdout){
@@ -715,6 +727,12 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
             modelReturned$accuracy <- NULL;
         }
         class(modelReturned) <- c("adam","smooth");
+        # The state space form of the regression, with the coefficients as the states and zero
+        # smoothing parameters, for simulate() and reapply()
+        modelReturned$profile <- modelReturned$profileInitial <- matrix(coef(checkerReturn), ncol=1);
+        modelReturned$adamCpp <- new(adamCore, rep(1,nParam), errorType(modelReturned), "N", "N",
+                                     0, 0, 0, 0, nParam, nParam, FALSE, FALSE);
+        modelReturned$bounds <- "none";
         if(!silent){
             plot(modelReturned,7)
         }
@@ -4354,7 +4372,9 @@ eigenValues <- function(object, persistence=NULL){
     if(is.null(persistence)){
         persistence <- object$persistence;
     }
-    return(any(smoothEigens(matrix(persistence), object$transition, object$measurement,
+    # The names tell smoothEigens() about the smoothing parameters of the regressors
+    return(any(smoothEigens(matrix(persistence, dimnames=list(names(persistence), NULL)),
+                            object$transition, object$measurement,
                             modelLags(object), ncol(object$data)>1, nobs(object))>1-1E-10));
 }
 
@@ -5002,6 +5022,10 @@ vcov.adam <- function(object, type=c("opg","hessian","bootstrap"),
     # (adam, ssarima) uses covarOPG. Falls back to the Hessian path (below)
     # when the reconstruction cannot be reproduced or numerically fails.
     covarianceOPG <- function(){
+        # A regression is the model of alm(): the covariance of its coefficients
+        if(substr(object$model,1,10)=="Regression"){
+            return(covarianceHessian());
+        }
         stepSize <- ellipsis$stepSize;
         if(is.null(stepSize)){
             stepSize <- .Machine$double.eps^(1/4);
@@ -5068,17 +5092,19 @@ vcov.adam <- function(object, type=c("opg","hessian","bootstrap"),
         }
         if(substr(object$model,1,10)=="Regression"){
             modelFormula <- formula(object);
+            # The response and the regressors, without the column of the intercept
+            modelMatrix <- model.matrix(modelFormula, data=model.frame(modelFormula, data=as.data.frame(object$data)));
             testModel <- structure(list(call=object$call,
-                                        data=as.matrix(model.matrix(modelFormula,
-                                                                    data=model.frame(modelFormula,
-                                                                                     data=as.data.frame(object$data)))),
+                                        data=cbind(object$data[,1],
+                                                   modelMatrix[,colnames(modelMatrix)!="(Intercept)",drop=FALSE]),
                                         distribution=object$distribution, occurrence=object$occurrence,
                                         coefficients=coef(object), logLik=logLik(object),
                                         residuals=residuals(object), df=nparam(object), loss=object$loss,
                                         other=object$other),
                                    class=c("alm","greybox"));
+            # The residual degrees of freedom leave the scale out, as those of alm()
+            testModel$df.residual <- nrow(testModel$data)-nparam(object)+object$nParam[1,4];
             testModel$call$formula <- modelFormula;
-            testModel$data[,1] <- object$data[,1];
             colnames(testModel$data)[1] <- all.vars(modelFormula)[1];
             return(vcov(testModel));
         }
@@ -7172,7 +7198,7 @@ multicov.adam <- function(object, type=c("analytical","empirical","simulated"), 
     matWt <- tail(object$measurement,h);
     vecG <- matrix(object$persistence, ncol=1);
     if(ncol(object$data)>1){
-        xregNumber <- ncol(object$data)-1;
+        xregNumber <- length(object$initial$xreg);
     }
     else{
         xregNumber <- 0;
@@ -7475,7 +7501,7 @@ simulateADAMCore <- function(object, nsim=1, obs=nobs(object), ...){
 
     # Prepare variables for xreg
     if(!is.null(object$initial$xreg)){
-        xregNumber <- ncol(object$data) - 1;
+        xregNumber <- length(object$initial$xreg);
     }
     else{
         xregNumber <- 0;

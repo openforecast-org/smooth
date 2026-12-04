@@ -9,7 +9,7 @@
 #' @param orders List with vectors for ar and ma, specifying, which AR and MA orders to fit
 #' e.g. orders=list(ar=c(1,4), ma=0) will fit ARMA
 #' \eqn{y_{t} = phi_1 y_{t-1} + phi_4 y_{t-4} + e_t}
-#' @param constant Logical, whether to include a constant term (default: FALSE)
+#' @param constant Logical, whether to include a constant term (default: NULL, no constant)
 #' @param loss Loss function type.
 #' @param h Forecast horizon (default: 0)
 #' @param holdout Logical, whether to use holdout sample (default: FALSE)
@@ -59,7 +59,7 @@
 #' }
 #'
 #' @export
-sparma <- function(data, orders=list(ar=c(1), ma=c(1)), constant=FALSE,
+sparma <- function(data, orders=list(ar=c(1), ma=c(1)), constant=NULL,
                    loss=c("likelihood","MSE","MAE","HAM","LASSO","RIDGE","MSEh","TMSE","GTMSE","MSCE","GPL"),
                    h=0, holdout=FALSE, arma=NULL,
                    initial=c("backcasting","optimal","two-stage","complete","gradient"),
@@ -126,7 +126,7 @@ sparma <- function(data, orders=list(ar=c(1), ma=c(1)), constant=FALSE,
         stop("Orders must be non-negative");
     }
 
-    if(all(p==0) && all(q==0) && !constant) {
+    if(all(p==0) && all(q==0) && !isTRUE(constant)) {
         stop("At least one of p or q must be greater than 0");
     }
 

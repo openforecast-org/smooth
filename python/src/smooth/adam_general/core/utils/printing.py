@@ -9,8 +9,6 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
-from smooth.adam_general.core.utils.ic import AIC, BIC, AICc, BICc
-
 
 def _format_distribution(distribution: str, other: Optional[Dict] = None) -> str:
     """
@@ -336,20 +334,17 @@ def _format_arma_parameters(model: Any, digits: int = 4) -> str:
     return "\n".join(blocks)
 
 
-def _format_information_criteria(
-    log_lik_value: float, nobs: int, n_params: int, digits: int = 4
-) -> str:
+def _format_information_criteria(model: Any, digits: int = 4) -> str:
     """
-    Format information criteria for display.
+    Format the information criteria of a fitted model for display.
+
+    Takes ``model.aic``/``aicc``/``bic``/``bicc``, which count the parameters
+    and observations of the occurrence part as R's ``AICc.smooth`` does.
 
     Parameters
     ----------
-    log_lik_value : float
-        Log-likelihood value
-    nobs : int
-        Number of observations
-    n_params : int
-        Number of estimated parameters
+    model : ADAM
+        Fitted model
     digits : int
         Number of decimal places
 
@@ -358,10 +353,7 @@ def _format_information_criteria(
     str
         Formatted information criteria string
     """
-    aic = AIC(log_lik_value, nobs, n_params)
-    aicc = AICc(log_lik_value, nobs, n_params)
-    bic = BIC(log_lik_value, nobs, n_params)
-    bicc = BICc(log_lik_value, nobs, n_params)
+    aic, aicc, bic, bicc = model.aic, model.aicc, model.bic, model.bicc
 
     # Format with alignment
     width = max(digits + 5, 8)
@@ -573,8 +565,13 @@ def model_summary(model: Any, digits: int = 4) -> str:
     lines.append(f"With {init_type} initialisation")
 
     # Distribution
+    occurrence = _occurrence_label(model)
+    if occurrence is not None:
+        lines.append(f"Occurrence model type: {occurrence}")
     distribution = _get_distribution(model)
     dist_str = _format_distribution(distribution, getattr(model, "other", None))
+    if occurrence is not None:
+        dist_str = f"Mixture of Bernoulli and {dist_str}"
     lines.append(f"Distribution assumed in the model: {dist_str}")
 
     # Loss function
@@ -626,7 +623,7 @@ def model_summary(model: Any, digits: int = 4) -> str:
         log_lik = _get_log_likelihood(model)
         if log_lik is not None:
             lines.append("Information criteria:")
-            lines.append(_format_information_criteria(log_lik, nobs, n_params, digits))
+            lines.append(_format_information_criteria(model, digits))
     else:
         lines.append(
             "Information criteria are unavailable for the chosen loss & distribution."

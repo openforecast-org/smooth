@@ -31,6 +31,7 @@ from smooth.adam_general.core.utils.utils import (
     SMOOTHER_DEFAULT,
     SmootherType,
     _log_r,
+    make_names,
     observed_mask,
     resolve_smoother,
     scale_debias,
@@ -607,7 +608,7 @@ class ADAM:
         orders: Optional[Dict[str, Any]] = None,
         arima_select: bool = False,
         # end of ARIMA specific parameters
-        constant: Union[bool, float] = False,
+        constant: Optional[Union[bool, float]] = None,
         regressors: Literal["use", "select", "adapt"] = "use",
         # ``str`` accepted alongside DISTRIBUTION_OPTIONS for wrapper/selector
         # call sites that hold runtime-validated strings.
@@ -685,12 +686,16 @@ class ADAM:
             take priority over ``orders``.
         arima_select : bool, default=False
             Whether to perform automatic ARIMA order selection.
-        constant : Union[bool, float], default=False
+        constant : Optional[Union[bool, float]], default=None
             Whether to include a constant (intercept/drift) term.
 
-            - ``True``: estimate the constant as a free parameter.
-            - ``False``: no constant.
-            - A numeric value: fix the constant at that value (not estimated).
+            - ``None``: no constant in ETS and ARIMA, the intercept in a pure
+              regression (no ETS and no ARIMA).
+            - ``True``: estimate the constant as a free parameter (the intercept of
+              a pure regression).
+            - ``False``: no constant, and no intercept in a pure regression.
+            - A numeric value: fix the constant at that value (not estimated). A
+              pure regression estimates its intercept instead, with a warning.
 
             The model name reflects the role of the constant:
 
@@ -775,11 +780,16 @@ class ADAM:
         initial : INITIAL_OPTIONS, default=None
             Method for initializing states or fixed initial states. Can be a string
             (e.g., 'optimal', 'backcasting'), a dictionary of initial state values
-            (``level``, ``trend``, ``seasonal``, ``arima``, ``xreg``; a list of
-            arrays in ``seasonal`` for several seasonal lags), a list of them in
-            that order (``None`` for the ones to estimate), or a vector of the
-            values one after another. The components not provided are estimated,
-            as R's ``initial``.
+            (``level``, ``trend``, ``seasonal``, ``arima``, ``xreg``; a list of arrays
+            in ``seasonal`` for several seasonal lags), a list of them in that order
+            (``None`` for the ones to estimate), or a vector of the values one after
+            another. The components not provided are estimated, as R's ``initial``. With
+            ``initial="gradient"`` and ``loss="MAE"``, ``"HAM"`` or the likelihood of
+            ``"dlaplace"``, ``"ds"`` or ``"dgnorm"``, the initial states are solved by
+            iteratively reweighted least squares, which finds them only approximately:
+            the loss is then sensitive to the rounding of the data (a relative change of
+            1e-14 in the data can move it by up to 1e-4), which can shift the optimum.
+            Backcasting is recommended with these losses.
         arma : Optional[Dict[str, Any]], default=None
             Fixed ARMA parameters specification. If None, estimated if applicable.
         verbose : int, default=0
@@ -1494,7 +1504,7 @@ class ADAM:
                     has_drift = is_ets or any(d != 0 for d in i_orders)
                     self.model += " with " + ("drift" if has_drift else "constant")
             elif has_xreg:
-                regressors = (self._config or {}).get("regressors", "use")
+                regressors = self._explanatory.get("regressors", "use")
                 self.model = (
                     "Dynamic regression" if regressors == "adapt" else "Regression"
                 )
@@ -3023,7 +3033,13 @@ class ADAM:
         observed = observed_mask(self._observations)
         if getattr(self, "_om_model", None) is None:
             return n_param_all, n_param_all, int(np.sum(observed))
-        n_occurrence = float(self._n_param.estimated.get("occurrence", 0))
+        # A regression has no parameters table: those of its occurrence model
+        n_param = getattr(self, "_n_param", None)
+        n_occurrence = float(
+            self._om_model.nparam
+            if n_param is None
+            else n_param.estimated.get("occurrence", 0)
+        )
         fitted = np.asarray(self.fitted, dtype=np.float64).ravel()
         return (
             n_param_all,
@@ -3446,7 +3462,7 @@ class ADAM:
         if self._combined_has_no_likelihood("AIC"):
             return float("nan")
         log_lik = self._adam_estimated["log_lik_adam_value"]
-        return AIC(log_lik["value"], log_lik["nobs"], log_lik["df"])
+        return AIC(log_lik["value"], log_lik["nobs"], self._ic_occurrence_terms()[0])
 
     @property
     def aicc(self) -> float:
@@ -3510,7 +3526,7 @@ class ADAM:
         if self._combined_has_no_likelihood("BIC"):
             return float("nan")
         log_lik = self._adam_estimated["log_lik_adam_value"]
-        return BIC(log_lik["value"], log_lik["nobs"], log_lik["df"])
+        return BIC(log_lik["value"], log_lik["nobs"], self._ic_occurrence_terms()[0])
 
     @property
     def bicc(self) -> float:
@@ -3926,6 +3942,9 @@ class ADAM:
                 new_xreg = new_xreg.reshape(-1, 1)
             # Zeros for the dummies of the outliers missing from X, as in R
             names = list(self._explanatory.get("xreg_names") or [])
+            # The ones of the intercept of a dynamic regression, as R's model matrix
+            if names[:1] == ["X.Intercept."] and new_xreg.shape[1] == len(names) - 1:
+                new_xreg = np.column_stack([np.ones(len(new_xreg)), new_xreg])
             others = [i for i, n in enumerate(names) if not OUTLIER_NAMES.match(n)]
             if len(others) < len(names) and new_xreg.shape[1] == len(others):
                 full = np.zeros((new_xreg.shape[0], len(names)))
@@ -4191,11 +4210,9 @@ class ADAM:
                     f"x{i + 1}" for i in range(X_gaps.shape[1])
                 ]
                 X_gaps = X_gaps[:, [names_all.index(nm) for nm in alm._feature_names]]
-            fitted[~fitted_rows] = np.ravel(
-                alm.predict(
-                    np.column_stack([np.ones(len(X_gaps)), X_gaps]), interval="none"
-                ).mean
-            )
+            if alm._intercept_needed:
+                X_gaps = np.column_stack([np.ones(len(X_gaps)), X_gaps])
+            fitted[~fitted_rows] = np.ravel(alm.predict(X_gaps, interval="none").mean)
 
         self._observations = {
             "y_in_sample": y_in_sample,
@@ -4251,6 +4268,10 @@ class ADAM:
                 )
                 p_fitted = np.ravel(np.asarray(self._om_model.fitted, dtype=float))
                 n_param += int(self._om_model.nparam)
+            # The probabilities, for the methods of ADAM
+            self._occurrence.update(occurrence_model=True, p_fitted=p_fitted)
+            if not provided:
+                self._occurrence["oes_model"] = self.occurrence
             residuals[observed & ~fitted_rows] = 0.0
             fitted = fitted * p_fitted
             nonzero = y_in_sample[observed] != 0
@@ -4263,9 +4284,19 @@ class ADAM:
             "residuals": residuals,
             # ALM stores the scale as ADAM does (sigma^2 for dnorm and dlnorm)
             "scale": float(alm.scale),
+            # A zero smoothing parameter for each coefficient, as R
+            "persistence": {
+                f"delta{i + 1}": 0.0 for i in range(len(np.ravel(alm.coefficients)))
+            },
         }
+        # The names of the coefficients, as R: of the intercept and the regressors
+        _, X_all, _, names_all = _validate_x(X, len(values))
+        names_all = names_all or [f"x{i + 1}" for i in range(X_all.shape[1])]
+        names_used = list(alm._feature_names or names_all)
+        coef_names = ["(Intercept)"] * bool(alm._intercept_needed) + names_used
         self._adam_estimated = {
             "B": np.asarray(alm.coefficients),
+            "B_names": coef_names,
             # The value of the loss, as R's lossValue of the regression
             "CF_value": float(alm.loss_value),
             "n_param_estimated": n_param,
@@ -4274,6 +4305,81 @@ class ADAM:
                 "nobs": int(np.sum(observed)),
                 "df": n_param,
             },
+        }
+
+        self.model = "Regression"
+        # The state space form of the regression, for the methods of ADAM, as R: that
+        # of the dynamic regression with the coefficients as its initials and zero
+        # smoothing parameters, whose fitted values are those of ALM. The regression
+        # of the occurrence (OM's, with plogis) has none
+        coefficients = dict(zip(coef_names, np.ravel(alm.coefficients)))
+        if alm.distribution_ == "plogis":
+            self.time_elapsed_ = time.time() - self._start_time
+            return
+        state_space = ADAM(
+            model="NNN",
+            lags=[1],
+            regressors="adapt",
+            constant=bool(alm._intercept_needed),
+            distribution=alm.distribution_,
+            persistence={"xreg": 0.0},
+            initial={"xreg": dict(zip(make_names(coef_names), coefficients.values()))},
+            bounds="none",
+            h=self.h,
+            holdout=self.holdout,
+        ).fit(
+            values,
+            pd.DataFrame(
+                X_all[:, [names_all.index(name) for name in names_used]],
+                columns=names_used,
+            ),
+        )
+        for name in (
+            "_adam_cpp",
+            "_adam_created",
+            "_components",
+            "_constant",
+            "_lags_model",
+            "_persistence",
+            "_phi_internal",
+            "_profile",
+            "_y_in_sample",
+        ):
+            setattr(self, name, getattr(state_space, name))
+        self._initials = {**state_space._initials, "initial_type": "optimal"}
+        if not hasattr(self, "_occurrence"):
+            self._occurrence = state_space._occurrence
+        self._observations = {
+            **state_space._observations,
+            **self._observations,
+            "ot_logical": fitted_rows,
+        }
+        self._model_type = {**state_space._model_type, **self._model_type}
+        # The parameters are those of the regression
+        self._general = {
+            **{k: v for k, v in state_space._general.items() if k != "n_param"},
+            **self._general,
+            "parameters_number": [[n_param]],
+        }
+        self._explanatory = {**state_space._explanatory, **self._explanatory}
+        # Its matrices and states, with the values of the regression
+        estimates = {
+            "B",
+            "FI",
+            "log_lik",
+            "n_param",
+            "loss_value",
+            "model",
+            "loss",
+            "regressors",
+            "time_elapsed",
+            "initial_type",
+            "formula",
+        }
+        self._prepared = {
+            **{k: v for k, v in state_space._prepared.items() if k not in estimates},
+            **self._prepared,
+            "initial": {"xreg": coefficients},
         }
         self.model = "Regression"
         self.time_elapsed_ = time.time() - self._start_time
@@ -4297,7 +4403,8 @@ class ADAM:
         level = 0.95 if level is None else level
         bound_low, bound_up = ensure_level_format(level, side)
         levels = bound_up - bound_low
-        X_alm = np.column_stack([np.ones(h), X_new])
+        # The ones of the intercept, unless constant=False dropped it
+        X_alm = np.column_stack([np.ones(h), X_new]) if alm._intercept_needed else X_new
         result = alm.predict(
             X_alm, interval=alm_interval, level=list(levels), side=side
         )
@@ -6484,7 +6591,12 @@ class ADAM:
                 missing = np.asarray(missing_raw, dtype=int)
             n_to_estimate = int(estimated.sum())
             estimated_idx = np.where(estimated == 1)[0]
-            xreg_names = list(self._explanatory.get("xreg_names") or [])
+            # Named as their initials: with the intercept of a regression, as R
+            xreg_names = list(
+                self._prepared["initial"].get("xreg")
+                or self._explanatory.get("xreg_names")
+                or []
+            )
             for comp_offset in estimated_idx:
                 name = xreg_names[comp_offset]
                 if name in idx:
@@ -6835,6 +6947,12 @@ class ADAM:
                     )
                 if new_xreg.ndim == 1:
                     new_xreg = new_xreg.reshape(-1, 1)
+                # The ones of the intercept of a dynamic regression, as in predict()
+                if (
+                    names[:1] == ["X.Intercept."]
+                    and new_xreg.shape[1] == len(names) - 1
+                ):
+                    new_xreg = np.column_stack([np.ones(len(new_xreg)), new_xreg])
                 if dummies and new_xreg.shape[1] == len(others):
                     full = np.zeros((new_xreg.shape[0], len(names)))
                     full[:, others] = new_xreg
@@ -7382,7 +7500,12 @@ class ADAM:
         n_arima = int(comp.get("components_number_arima", 0))
         for i in range(n_arima):
             names.append(f"ARIMAState{i + 1}")
-        xreg_names = self._explanatory.get("xreg_names") or []
+        # Named as their initials: with the intercept of a regression, as R
+        xreg_names = (
+            (self._prepared.get("initial") or {}).get("xreg")
+            or self._explanatory.get("xreg_names")
+            or []
+        )
         for nm in xreg_names:
             names.append(str(nm))
         if (

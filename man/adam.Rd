@@ -8,7 +8,7 @@
 \title{ADAM is Augmented Dynamic Adaptive Model}
 \usage{
 adam(data, model = "ZXZ", lags = c(frequency(data)), orders = list(ar =
-  c(0), i = c(0), ma = c(0), select = FALSE), constant = FALSE,
+  c(0), i = c(0), ma = c(0), select = FALSE), constant = NULL,
   formula = NULL, regressors = c("use", "select", "adapt"),
   occurrence = c("none", "auto", "fixed", "general", "odds-ratio",
   "inverse-odds-ratio", "direct"), distribution = c("default", "dnorm",
@@ -38,7 +38,7 @@ auto.adam(data, model = "ZXZ", lags = c(frequency(data)),
   parallel = FALSE, ets = c("conventional", "adam"), ...)
 
 \method{sm}{adam}(object, model = "YYY", lags = NULL, orders = list(ar =
-  c(0), i = c(0), ma = c(0), select = FALSE), constant = FALSE,
+  c(0), i = c(0), ma = c(0), select = FALSE), constant = NULL,
   formula = NULL, regressors = c("use", "select", "adapt"), data = NULL,
   persistence = NULL, phi = NULL, initial = c("optimal", "backcasting"),
   arma = NULL, ic = c("AICc", "AIC", "BIC", "BICc"), bounds = c("usual",
@@ -117,8 +117,11 @@ The values \code{list(ar=...,i=...,ma=...)} specify the maximum orders to check 
 this case.}
 
 \item{constant}{Logical, determining, whether the constant is needed in the model or not.
-This is mainly needed for ARIMA part of the model, but can be used for ETS as well. In
-case of pure regression, this is completely ignored (use \code{formula} instead).}
+This is mainly needed for ARIMA part of the model, but can be used for ETS as well. Can
+also be a number (the value of the constant). The default \code{NULL} means no constant
+in ETS and ARIMA, and the intercept in a pure regression, which \code{constant=FALSE}
+drops and \code{constant=TRUE} keeps. In a pure regression, \code{formula} has the
+priority: if it contradicts \code{constant}, the function warns and uses the formula.}
 
 \item{formula}{Formula to use in case of explanatory variables. If \code{NULL},
 then all the variables are used as is. Can also include \code{trend}, which would add
@@ -231,6 +234,12 @@ variables with the built-in losses (as in \link[smooth]{es}, \link[smooth]{msari
 with multiplicative components, the ARIMA and the explanatory variables fall
 back to backcasting. A custom loss function cannot be profiled in C++, so
 with it the initialisation is switched to \code{"backcasting"} with a warning.
+With \code{loss="MAE"}, \code{"HAM"} or the likelihood of \code{"dlaplace"},
+\code{"ds"} or \code{"dgnorm"}, the solve is done by iteratively reweighted least
+squares, which finds the initial states only approximately: the loss is then
+sensitive to the rounding of the data (a relative change of 1e-14 in the data
+can move it by up to 1e-4), which can shift the optimum. Backcasting is
+recommended with these losses.
 
 If a use provides a list of values, it is recommended to use the named one and
 to provide the initial components that are available. For example:

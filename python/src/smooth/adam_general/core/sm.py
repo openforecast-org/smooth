@@ -319,7 +319,7 @@ def sm(
         Scale model specification; ``"YYY"`` (multiplicative selection) as in R.
     lags, orders, constant, regressors, X
         Passed through to :class:`ADAM`; ``lags`` defaults to the location
-        model's and ``constant`` to ``False``.
+        model's and ``constant`` to ``None``, as :class:`ADAM`.
     **kwargs
         Any other :class:`ADAM` argument (``initial``, ``ic``, ``bounds``, ...).
 
@@ -425,7 +425,7 @@ def sm(
     args: Dict[str, Any] = {
         "model": sm_model,
         "lags": location.lags_used if lags is None else lags,
-        "constant": False if constant is None else constant,
+        "constant": constant,
         "regressors": "use" if regressors is None else regressors,
         "distribution": distribution,
         "loss": loss,

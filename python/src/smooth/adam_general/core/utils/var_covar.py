@@ -729,6 +729,11 @@ def covariance_frame(
     if covariance_type == "bootstrap":
         return model.coefbootstrap(**boot_kwargs).vcov
 
+    # A regression is the model of ALM: the covariance of its coefficients, as R
+    alm = getattr(model, "_alm_model", None)
+    if alm is not None:
+        return pd.DataFrame(np.asarray(alm.vcov()), index=names, columns=names)
+
     if covariance_type == "opg":
         covariance = model._opg_covariance(step_size=step_size)
         if covariance is not None:

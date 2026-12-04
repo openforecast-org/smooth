@@ -89,8 +89,9 @@
 #' (see \link[smooth]{adam}). \code{"usual"} are not supported due to restrictions
 #' in \code{adam()}.
 #' @param constant If \code{TRUE}, constant term is included in the model. Can
-#' also be a number (constant value). For \code{auto.msarima}, if \code{NULL},
-#' then the function will check if constant is needed.
+#' also be a number (constant value). The default \code{NULL} means no constant,
+#' or the intercept in a pure regression (see \link[smooth]{adam}). For
+#' \code{auto.msarima}, if \code{NULL}, then the function will check if constant is needed.
 #' @param arma Either the named list or a vector with AR / MA parameters ordered lag-wise.
 #' The number of elements should correspond to the specified orders e.g.
 #' \code{orders=list(ar=c(1,1),ma=c(1,1)), lags=c(1,4), arma=list(ar=c(0.9,0.8),ma=c(-0.3,0.3))}
@@ -196,7 +197,7 @@
 #' @rdname msarima
 #' @export
 msarima <- function(y, orders=list(ar=c(0),i=c(1),ma=c(1)), lags=c(1),
-                    constant=FALSE, arma=NULL, model=NULL,
+                    constant=NULL, arma=NULL, model=NULL,
                     initial=c("backcasting","optimal","two-stage","complete","gradient"),
                     ic=c("AICc","AIC","BIC","BICc"),
                     loss=c("likelihood","MSE","MAE","HAM","MSEh","TMSE","GTMSE","MSCE","GPL"),

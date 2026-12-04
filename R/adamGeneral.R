@@ -1,4 +1,4 @@
-commonParametersChecker <- function(data, model, lags, formulaToUse, orders, constant=FALSE, arma,
+commonParametersChecker <- function(data, model, lags, formulaToUse, orders, constant=NULL, arma,
                                     persistence, phi, initial,
                                     distribution=c("default","dnorm","dlaplace","ds","dgnorm",
                                                    "dlnorm","dinvgauss","dgamma","plogis"),
@@ -69,7 +69,7 @@ commonParametersChecker <- function(data, model, lags, formulaToUse, orders, con
              envir=environment());
 
     #### xreg preparation ####
-    xregChecked <- adam_checkXreg(Etype, arimaModel, bounds, data, distribution, ellipsis, etsModel,
+    xregChecked <- adam_checkXreg(Etype, arimaModel, bounds, constant, data, distribution, ellipsis, etsModel,
                               formula, formulaToUse, h, holdout, ic, initialType, initialXreg,
                               initialXregEstimate, lagsModelAll, loss, lossFunction, obsAll, obsInSample,
                               occurrence, occurrenceMissingOnly, occurrenceModel, occurrenceProbability,
@@ -175,7 +175,9 @@ commonParametersChecker <- function(data, model, lags, formulaToUse, orders, con
              envir=environment());
 
     #### Constant ####
-    list2env(adam_checkConstant(constant, iOrders, etsModel), envir=environment());
+    # The intercept of a regression is its parameter, not a constant
+    list2env(adam_checkConstant(if(xregModel && !etsModel && !arimaModel) NULL else constant, iOrders, etsModel),
+             envir=environment());
 
     # If there is no model, return a constant level
     if(!etsModel && !arimaModel && !xregModel){
@@ -423,7 +425,7 @@ commonParametersChecker <- function(data, model, lags, formulaToUse, orders, con
 }
 
 #### adamSpecificChecker: thin wrapper adding outliers/distribution early-exit ####
-adamSpecificChecker <- function(data, model, lags, formulaToUse, orders, constant=FALSE, arma,
+adamSpecificChecker <- function(data, model, lags, formulaToUse, orders, constant=NULL, arma,
                                 outliers=c("ignore","use","select"), level=0.99,
                                 persistence, phi, initial,
                                 distribution=c("default","dnorm","dlaplace",

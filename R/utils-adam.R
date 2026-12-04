@@ -1668,7 +1668,7 @@ adam_modelsAdditive <- function(model, Etype, Ttype, Stype, modelsPool){
 
 
 #### Regressors: their data, the initials of their coefficients and their smoothing parameters ####
-adam_checkXreg <- function(Etype, arimaModel, bounds, data, distribution, ellipsis, etsModel,
+adam_checkXreg <- function(Etype, arimaModel, bounds, constant, data, distribution, ellipsis, etsModel,
                             formula, formulaToUse, h, holdout, ic, initialType, initialXreg,
                             initialXregEstimate, lagsModelAll, loss, lossFunction, obsAll,
                             obsInSample, occurrence, occurrenceMissingOnly, occurrenceModel,
@@ -1685,6 +1685,30 @@ adam_checkXreg <- function(Etype, arimaModel, bounds, data, distribution, ellips
     else{
         list2env(adam_xregPrepare(data, formulaToUse, initialType, initialXreg, initialXregEstimate,
                                   persistenceXreg, regressors, responseName, xregData), environment());
+    }
+
+    # The intercept of a pure regression: constant=FALSE drops it, the formula has the priority
+    if(xregModel && !etsModel && !arimaModel){
+        if(is.numeric(constant)){
+            warning("The value of constant is not used in a regression: its intercept is estimated.",
+                    call.=FALSE);
+        }
+        else if(is.null(formulaToUse) && isFALSE(constant)){
+            formulaToUse <- reformulate(paste0("`",colnames(xregData)[-1],"`"), response=as.name(responseName),
+                                        intercept=FALSE);
+        }
+        else if(is.logical(constant) && !is.null(formulaToUse) &&
+                constant!=(attr(terms(formulaToUse, data=as.data.frame(xregData)), "intercept")==1)){
+            warning("The formula ", paste0(deparse(formulaToUse), collapse=""),
+                    if(constant) " has no intercept, while constant=TRUE asks for one."
+                    else " has the intercept, while constant=FALSE asks to drop it.",
+                    " I will use formula.", call.=FALSE);
+        }
+        if(regressors=="select" && !is.null(formulaToUse) &&
+           attr(terms(formulaToUse, data=as.data.frame(xregData)), "intercept")==0){
+            warning("stepwise() selects the regressors of a model with the intercept: it is kept.",
+                    call.=FALSE);
+        }
     }
 
     if(xregModel){
@@ -1889,7 +1913,10 @@ adam_xregPrepare <- function(data, formulaToUse, initialType, initialXreg, initi
             initialXregEstimate <- TRUE;
         }
         else{
-            initialXreg <- initialXreg[xregNamesAll];
+            # The intercept, a parameter of a regression without ETS and ARIMA, is kept
+            interceptName <- intersect(names(initialXreg), c("(Intercept)", "X.Intercept."))[1];
+            initialXreg <- c(setNames(initialXreg[interceptName], "(Intercept)")[!is.na(interceptName)],
+                             initialXreg[xregNamesAll]);
         }
     }
     if(regressors=="select"){
@@ -2023,7 +2050,7 @@ adam_xregAlm <- function(Etype, arimaModel, distribution, etsModel, FI, formulaT
             xregModelInitials[[k]]$initialXreg <- almModel$coefficients;
         }
         else{
-            xregModelInitials[[k]]$initialXreg <- almModel$coefficients[-1];
+            xregModelInitials[[k]]$initialXreg <- almModel$coefficients[names(almModel$coefficients)!="(Intercept)"];
         }
         xregModelInitials[[k]]$other <- almModel$other;
         if(Etype!="Z"){
@@ -2038,7 +2065,7 @@ adam_xregAlm <- function(Etype, arimaModel, distribution, etsModel, FI, formulaT
     # The names of the parameters, with the intercept for a regression
     xregNames <- names(coef(almModel));
     if(etsModel || arimaModel){
-        xregNames <- xregNames[-1];
+        xregNames <- xregNames[xregNames!="(Intercept)"];
     }
 
     # Remove variables without variability and amend the formula
@@ -2188,18 +2215,19 @@ adam_xregExpand <- function(xreg, formulaToUse, modelFrame, xregNames, responseN
             xregModelMatrix <- model.matrix(xregData,xregData,
                                             contrasts.arg=lapply(xregData[attr(terms(xregData),"dataClasses")=="factor"],
                                                                  contrasts, contrasts=FALSE));
-            xregNamesModified <- colnames(xregModelMatrix)[-1];
+            xregNamesModified <- colnames(xregModelMatrix);
         }
         else{
             xregModelMatrix <- model.matrix(xregData,data=xregData);
-            xregNamesModified <- if(is.null(xregNames)) setdiff(colnames(xregModelMatrix), "(Intercept)") else xregNames;
+            xregNamesModified <- if(is.null(xregNames)) colnames(xregModelMatrix) else xregNames;
         }
         xregData <- as.matrix(xregModelMatrix);
 
-        # Remove intercept
-        interceptIsPresent <- any(colnames(xregData)=="(Intercept)");
+        # Remove the intercept, unless it is a parameter: of a regression without ETS and ARIMA
+        interceptIsPresent <- any(colnames(xregData)=="(Intercept)") && !any(xregNames=="(Intercept)");
         if(interceptIsPresent){
             xregData <- xregData[,-1,drop=FALSE];
+            xregNamesModified <- setdiff(xregNamesModified, "(Intercept)");
         }
         xregNumber <- ncol(xregData);
 
@@ -2211,7 +2239,9 @@ adam_xregExpand <- function(xreg, formulaToUse, modelFrame, xregNames, responseN
         if(interceptIsPresent){
             xregParametersPersistence <- xregParametersPersistence[-1];
         }
-        xregParametersPersistence <- setNames(xregParametersPersistence,xregNamesModified);
+        # The intercept kept as a parameter has its own smoothing parameter
+        xregParametersPersistence <- setNames(xregParametersPersistence + any(colnames(xregData)=="(Intercept)"),
+                                              xregNamesModified);
         if(length(xregParametersPersistence)==0){
             xregParametersPersistence <- 0;
         }
@@ -2283,7 +2313,12 @@ adam_xregProvided <- function(Etype, arimaModel, distribution, ellipsis, etsMode
     else{
         responseName <- all.vars(formulaToUse)[1];
     }
-    list2env(adam_xregExpand(xregData, formulaToUse, TRUE, NULL, responseName, obsAll, obsInSample,
+    # The intercept of a regression without ETS and ARIMA is a parameter, kept with the names
+    xregNamesKept <- NULL;
+    if(!etsModel && !arimaModel){
+        xregNamesKept <- colnames(model.matrix(formulaToUse, model.frame(formulaToUse, data=as.data.frame(xreg))));
+    }
+    list2env(adam_xregExpand(xregData, formulaToUse, TRUE, xregNamesKept, responseName, obsAll, obsInSample,
                              holdout, y, yInSample, yHoldout),
              environment());
 
@@ -2333,7 +2368,9 @@ adam_xregProvided <- function(Etype, arimaModel, distribution, ellipsis, etsMode
         if(is.null(names(initialXreg))){
             names(initialXreg) <- xregNames[seq_along(initialXreg)];
         }
-        initialXreg <- initialXreg[xregNames];
+        # The names of the intercept, "(Intercept)" or "X.Intercept.", are made syntactic
+        names(initialXreg) <- make.names(names(initialXreg));
+        initialXreg <- initialXreg[make.names(xregNames)];
         xregModelInitials[[1]]$initialXreg <- initialXreg;
         if(any(Etype==c("M","Z"))){
             xregModelInitials[[2]]$initialXreg <- initialXreg;
@@ -2443,8 +2480,9 @@ adam_checkConstant <- function(constant, iOrders, etsModel){
             constantName <- "constant";
         }
     }
-    else if(is.logical(constant)){
-        constantEstimate <- constantRequired <- constant;
+    # NULL: no constant in ETS and ARIMA (an intercept in a pure regression)
+    else if(is.null(constant) || is.logical(constant)){
+        constantEstimate <- constantRequired <- isTRUE(constant);
         constantValue <- NULL;
         if(constantRequired){
             if(any(iOrders!=0) || etsModel){
@@ -4381,11 +4419,11 @@ adam_model_name <- function(etsModel, model, xregModel, arimaModel,
         modelName <- paste0(modelName,"{D}");
     }
     if(!etsModel && !arimaModel){
-        if(model=="NNN"){
-            modelName <- "Constant level";
-        }
-        else if(regressors=="adapt"){
+        if(regressors=="adapt"){
             modelName <- "Dynamic regression";
+        }
+        else if(model=="NNN"){
+            modelName <- "Constant level";
         }
         else{
             modelName <- "Regression";

@@ -98,7 +98,7 @@ class OMG:
         lags: Optional[List[int]] = None,
         orders_a: Optional[Dict[str, Any]] = None,
         orders_b: Optional[Dict[str, Any]] = None,
-        constant_a: bool = False,
+        constant_a: Optional[bool] = None,
         constant_b: Optional[bool] = None,
         regressors_a: Literal["use", "select", "adapt"] = "use",
         regressors_b: Optional[str] = None,

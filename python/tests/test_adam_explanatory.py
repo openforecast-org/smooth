@@ -24,6 +24,7 @@ import pandas as pd
 import pytest
 
 from smooth import ADAM
+from smooth.adam_general.core.utils.utils import make_names
 
 DATA_PATH = Path(__file__).parent / "data" / "etsx_data.csv"
 
@@ -760,3 +761,89 @@ def test_om_select_on_the_occurrence(select_data):
     np.testing.assert_allclose(
         forecast.mean.values, [0.981642, 0.198426, 0.642679], atol=1e-6
     )
+
+
+# --- The constant of a pure regression, and its methods (#448, #450) ---
+
+
+def test_pure_regression_constant(etsx_data):
+    """The intercept by default and with constant=True, none with constant=False;
+    no constant in a dynamic model by default, as R's constant=NULL."""
+    y, X = etsx_data
+    assert ADAM(model="NNN").fit(y, X)._alm_model._intercept_needed
+    assert ADAM(model="NNN", constant=True).fit(y, X)._alm_model._intercept_needed
+    model = ADAM(model="NNN", constant=False).fit(y, X)
+    # R: suppressWarnings(adam(d, "NNN", constant=FALSE))
+    np.testing.assert_allclose(model.coef, [2.035338506, -2.80548137], rtol=1e-8)
+    assert model.loglik == pytest.approx(-446.1706925, rel=1e-9)
+    assert model.sigma == pytest.approx(10.04981403, rel=1e-8)
+    assert not ADAM(model="ANN").fit(y)._constant["constant_required"]
+
+
+@pytest.mark.parametrize("constant", [True, False])
+def test_pure_regression_methods(etsx_data, constant):
+    """Every method of a pure regression works, as in R."""
+    y, X = etsx_data
+    model = ADAM(model="NNN", constant=constant).fit(y, X)
+    assert np.all(np.isfinite(model.vcov().to_numpy()))
+    assert np.all(np.isfinite(model.confint().to_numpy()))
+    assert len(model.point_lik()) == len(y)
+    assert model.simulate(nsim=2, random_state=1).data.shape == (len(y), 2)
+    assert model.reapply(nsim=3).refitted.shape == (len(y), 3)
+    assert set(model.persistence_vector) == {
+        f"delta{i + 1}" for i in range(len(model.coef))
+    }
+    assert model.initial_type == "optimal"
+    assert model.states is not None
+    assert "Regression" in str(model) and "Regression" in str(model.summary())
+
+
+def test_pure_regression_information_criteria_as_r(etsx_data):
+    y, X = etsx_data
+    model = ADAM(model="NNN").fit(y, X)
+    # R: c(AIC(m), AICc(m), BIC(m), BICc(m), sigma(m))
+    np.testing.assert_allclose(
+        [model.aic, model.aicc, model.bic, model.bicc, model.sigma],
+        [333.1121635, 333.4599896, 344.2621305, 345.0947377, 0.9496653547],
+        rtol=1e-9,
+    )
+
+
+@pytest.mark.parametrize(
+    ("model_name", "X", "expected"),
+    [
+        # R: adam(data.frame(y=OCC_Y, x=OCC_X), "NNN", occurrence="odds-ratio")
+        ("NNN", OCC_X, [107.1984154, 108.1214923, 114.2044023, 108.971791]),
+        # R: adam(OCC_Y, "ANN", occurrence="odds-ratio")
+        ("ANN", None, [175.0412717, 175.9643486, 182.0472586, 176.8146473]),
+    ],
+)
+def test_information_criteria_with_occurrence_as_r(model_name, X, expected):
+    """AIC and BIC count the parameters of the occurrence model, as R."""
+    model = ADAM(model=model_name, occurrence="odds-ratio").fit(OCC_Y, X=X)
+    np.testing.assert_allclose(
+        [model.aic, model.aicc, model.bic, model.bicc], expected, rtol=1e-9
+    )
+    printed = str(model)
+    assert "Occurrence model type: Odds ratio" in printed
+    assert "Mixture of Bernoulli and Normal" in printed
+    assert f"{expected[0]:.4f}" in printed
+
+
+def test_dynamic_regression_as_r(etsx_data):
+    """The intercept of a pure dynamic regression is a state, as R's X.Intercept."""
+    y, X = etsx_data
+    model = ADAM(model="NNN", regressors="adapt", initial="optimal").fit(y, X)
+    # R: adam(d, "NNN", regressors="adapt", initial="optimal")
+    assert model.loglik == pytest.approx(-178.8588739, rel=1e-9)
+    np.testing.assert_allclose(
+        model.coef,
+        [0.06920957977, 0.02091027834, 0.0004608819684, 9.369777968, 2.523580905,
+         -2.736746251],
+        rtol=1e-7,
+    )
+    assert np.all(np.isfinite(model.predict(h=3, X=X[:3]).mean))
+
+
+def test_make_names_of_the_intercept():
+    assert make_names(["(Intercept)", "x 1", "1x"]) == ["X.Intercept.", "x.1", "X1x"]

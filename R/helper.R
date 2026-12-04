@@ -388,7 +388,8 @@ sparmaChecker <- function(object){
 #### The function that returns the eigen values for specified parameters ADAM ####
 smoothEigens <- function(persistence, transition, measurement,
                          lagsModelAll, xregModel, obsInSample){
-    persistenceNames <- names(persistence);
+    # The names of the vector, or the row names of the matrix of the cost function
+    persistenceNames <- if(is.null(dim(persistence))) names(persistence) else rownames(persistence);
     hasDelta <- any(substr(persistenceNames,1,5)=="delta");
     xregNumber <- sum(substr(persistenceNames,1,5)=="delta");
     constantRequired <- any(persistenceNames %in% c("constant","drift"));

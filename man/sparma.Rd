@@ -4,7 +4,7 @@
 \alias{sparma}
 \title{Sparse ARMA Model in State Space Form}
 \usage{
-sparma(data, orders = list(ar = c(1), ma = c(1)), constant = FALSE,
+sparma(data, orders = list(ar = c(1), ma = c(1)), constant = NULL,
   loss = c("likelihood", "MSE", "MAE", "HAM", "LASSO", "RIDGE", "MSEh",
   "TMSE", "GTMSE", "MSCE", "GPL"), h = 0, holdout = FALSE, arma = NULL,
   initial = c("backcasting", "optimal", "two-stage", "complete", "gradient"),
@@ -17,7 +17,7 @@ sparma(data, orders = list(ar = c(1), ma = c(1)), constant = FALSE,
 e.g. orders=list(ar=c(1,4), ma=0) will fit ARMA
 \eqn{y_{t} = phi_1 y_{t-1} + phi_4 y_{t-4} + e_t}}
 
-\item{constant}{Logical, whether to include a constant term (default: FALSE)}
+\item{constant}{Logical, whether to include a constant term (default: NULL, no constant)}
 
 \item{loss}{Loss function type.}
 

@@ -40,7 +40,7 @@ def parameters_checker(
     model,
     lags,
     orders=None,
-    constant=False,
+    constant=None,
     outliers="ignore",
     level=0.99,
     persistence=None,
@@ -179,10 +179,11 @@ def parameters_checker(
         ARIMA(0,0,0)(1,1,1)
         - ``orders=[1, 1, 1]``: Non-seasonal ARIMA(1,1,1)
 
-    constant : bool or float, default=False
+    constant : bool, float or None, default=None
         Whether to include a constant (intercept) term in the model.
 
-        - ``False``: No constant
+        - ``None``: No constant, the intercept in a pure regression
+        - ``False``: No constant, and no intercept in a pure regression
         - ``True``: Estimate constant
         - ``float``: Fixed constant value (not estimated)
 
@@ -717,7 +718,9 @@ def parameters_checker(
     #####################
     # 10) Check Constant
     #####################
-    constant_dict = _check_constant(constant, silent)
+    # The intercept of a regression is its parameter, not a constant, as R
+    pure_regression = has_xreg and not ets_model and not arima_model
+    constant_dict = _check_constant(None if pure_regression else constant, silent)
 
     #####################
     # 11) Check Bounds
@@ -957,6 +960,7 @@ def parameters_checker(
     # The regressors (R's adam_checkXreg()): a pure regression returns its ALM
     xreg_dict = _check_xreg(
         X=X,
+        constant=constant,
         xreg_number=xreg_number,
         xreg_names_from_input=xreg_names_from_input,
         has_xreg=has_xreg,
@@ -1146,6 +1150,7 @@ def _map_distribution_for_greybox(distribution):
 
 def _check_xreg(
     X,
+    constant,
     xreg_number,
     xreg_names_from_input,
     has_xreg,
@@ -1179,7 +1184,24 @@ def _check_xreg(
         for orders_list in (ar_orders or [], i_orders or [], ma_orders or [])
         for v in orders_list
     )
-    if not ets_model and not _arima_nonzero and has_xreg and regressors != "adapt":
+    # The intercept of a pure regression, which constant=False drops, as R: the
+    # parameter of ALM, or the first state of the dynamic regression
+    pure_regression = not ets_model and not _arima_nonzero and has_xreg
+    with_intercept = constant is not False
+    if pure_regression:
+        if isinstance(constant, (int, float)) and not isinstance(constant, bool):
+            _warn(
+                "The value of constant is not used in a regression: its intercept "
+                "is estimated."
+            )
+        if regressors == "adapt" and with_intercept:
+            X = np.column_stack([np.ones(len(X)), X])
+            xreg_names_from_input = [
+                "(Intercept)",
+                *(xreg_names_from_input or [f"x{i + 1}" for i in range(xreg_number)]),
+            ]
+            xreg_number += 1
+    if pure_regression and regressors != "adapt":
         from greybox import ALM
 
         n = observations_dict["obs_in_sample"]
@@ -1195,6 +1217,11 @@ def _check_xreg(
         X_is = X[:n][observed]
         dist = _map_distribution_for_greybox(distribution)
         if regressors == "select":
+            if not with_intercept:
+                _warn(
+                    "stepwise() selects the regressors of a model with the "
+                    "intercept: it is kept."
+                )
             names = xreg_names_from_input or [f"x{i + 1}" for i in range(xreg_number)]
             X_df = pd.DataFrame(X_is, columns=names)
             X_df.insert(0, "y", y_is)
@@ -1230,11 +1257,16 @@ def _check_xreg(
                 else:
                     location = np.mean(y_is)
                 intercept = location - np.mean(X_is, axis=0) @ provided
-                alm_kwargs["parameters"] = np.concatenate([[intercept], provided])
+                alm_kwargs["parameters"] = (
+                    np.concatenate([[intercept], provided])
+                    if with_intercept
+                    else provided
+                )
                 if dist == "dgnorm":
                     alm_kwargs["shape"] = gnorm_shape
         alm = ALM(**alm_kwargs)
-        alm.fit(np.column_stack([np.ones(len(y_is)), X_is]), y_is)
+        X_alm = np.column_stack([np.ones(len(y_is)), X_is]) if with_intercept else X_is
+        alm.fit(X_alm, y_is)
         return alm
 
     # Build explanatory variables dictionary
@@ -1261,6 +1293,7 @@ def _check_xreg(
         sign=-1.0
         if occurrence_indicator and occurrence == "inverse-odds-ratio"
         else 1.0,
+        intercept=not pure_regression or with_intercept,
     )
     if has_xreg and regressors == "select":
         # As R, the model is estimated without the regressors, and the estimator
@@ -1367,6 +1400,7 @@ def _process_xreg(
     initial_xreg=None,
     ot_logical=None,
     sign=1.0,
+    intercept=True,
 ):
     """Process explanatory variables and return a populated xreg_dict.
 
@@ -1388,6 +1422,9 @@ def _process_xreg(
     sign : float
         Multiplies the estimated initials: -1 for the inverse odds ratio, which
         falls with the probability of occurrence.
+    intercept : bool
+        Whether the regression of the initials has the intercept: False for a pure
+        regression with ``constant=False``, as R.
 
     Returns
     -------
@@ -1458,7 +1495,14 @@ def _process_xreg(
             trend_collinear = any(
                 abs(np.corrcoef(column, trend)[0, 1]) >= 0.999 for column in X_sub.T
             )
-        X_aug = np.column_stack([np.ones(len(y_sub)), X_sub])
+        # The intercept, a state of a regression without ETS and ARIMA, is its first
+        # column, else it is added and dropped afterwards, unless the regression has
+        # none
+        intercept_state = names_selected[:1] == ["X.Intercept."]
+        intercept_added = intercept and not intercept_state
+        X_aug = (
+            np.column_stack([np.ones(len(y_sub)), X_sub]) if intercept_added else X_sub
+        )
         if "trend" not in names_selected and not trend_collinear:
             X_aug = np.column_stack([X_aug, trend])
         # R log-transforms y for multiplicative models with these distributions
@@ -1486,9 +1530,13 @@ def _process_xreg(
                 alm.fit(
                     X_aug,
                     y_response,
-                    feature_names=[*names_selected, "trend"][: X_aug.shape[1] - 1],
+                    # The names of the columns other than that of the ones
+                    feature_names=[*names_selected, "trend"][int(intercept_state) :][
+                        : X_aug.shape[1] - int(intercept_added or intercept_state)
+                    ],
                 )
-                return sign * np.asarray(alm.coef, dtype=float)[:p]
+                coefficients = alm.coef if intercept_added else alm.coefficients
+                return sign * np.asarray(coefficients, dtype=float)[:p]
             except Exception:
                 return np.zeros(p)
 

@@ -1316,9 +1316,12 @@ def make_names(names: list) -> list:
     regressors, as R gives them to the variables of the model."""
     result: list = []
     for name in names:
-        name = re.sub(r"[^0-9A-Za-z._]", ".", str(name))
+        # The X is prepended by the first character of the name, before the invalid
+        # ones become dots, as R: "(Intercept)" is "X.Intercept."
+        name = str(name)
         if not re.match(r"^([A-Za-z]|\.(?![0-9]))", name):
             name = "X" + name
+        name = re.sub(r"[^0-9A-Za-z._]", ".", name)
         candidate, k = name, 1
         while candidate in result:
             candidate, k = f"{name}.{k}", k + 1

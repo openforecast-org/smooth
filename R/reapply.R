@@ -214,8 +214,9 @@ reapply.adam <- function(object, nsim=1000, type=c("opg","hessian","bootstrap"),
         xregFactors <- (attr(terms(xregData),"dataClasses")=="factor")[-1];
         # Get the names from the standard model.matrix
         xregNames <- colnames(model.matrix(xregData,data=xregData));
+        # The intercept is removed, unless it is a state: of a regression without ETS and ARIMA
         interceptIsPresent <- FALSE;
-        if(any(xregNames=="(Intercept)")){
+        if(any(xregNames=="(Intercept)") && all(make.names(names(object$initial$xreg))!="X.Intercept.")){
             interceptIsPresent[] <- TRUE;
             xregNames <- xregNames[xregNames!="(Intercept)"];
         }
@@ -246,7 +247,10 @@ reapply.adam <- function(object, nsim=1000, type=c("opg","hessian","bootstrap"),
             xregParametersPersistence <- setNames(attr(xregModelMatrix,"assign")[-1],xregNamesModified);
         }
         else{
-            xregParametersPersistence <- setNames(attr(xregModelMatrix,"assign"),xregNamesModified);
+            # The intercept kept as a state has its own smoothing parameter
+            xregParametersPersistence <- setNames(attr(xregModelMatrix,"assign") +
+                                                      any(colnames(xregData)=="(Intercept)"),
+                                                  xregNamesModified);
         }
 
         # If there are factors not in the alm data, create additional initials

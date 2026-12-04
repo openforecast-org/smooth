@@ -5,7 +5,7 @@
 \title{General occurrence model}
 \usage{
 omg(data, modelA = "MNN", modelB = modelA, ordersA = list(ar = c(0), i =
-  c(0), ma = c(0), select = FALSE), ordersB = ordersA, constantA = FALSE,
+  c(0), ma = c(0), select = FALSE), ordersB = ordersA, constantA = NULL,
   constantB = constantA, formulaA = NULL, formulaB = formulaA,
   regressorsA = c("use", "select", "adapt"), regressorsB = regressorsA,
   persistenceA = NULL, persistenceB = persistenceA, phiA = NULL,
@@ -29,9 +29,10 @@ omg(data, modelA = "MNN", modelB = modelA, ordersA = list(ar = c(0), i =
 
 \item{ordersB}{ARIMA orders list for model B.}
 
-\item{constantA}{Logical, include constant in model A.}
+\item{constantA}{Logical, include constant in model A. The default \code{NULL}
+means no constant (see \code{constant} of \link[smooth]{adam}).}
 
-\item{constantB}{Logical, include constant in model B.}
+\item{constantB}{Logical, include constant in model B, as \code{constantA}.}
 
 \item{formulaA}{Formula for exogenous variables in model A.}
 

@@ -44,7 +44,7 @@ class AutoMSARIMA(AutoADAM):
         dict with keys ``"ar"``, ``"i"``, ``"ma"`` (each an int or list).
         When provided, ``ar_order`` / ``i_order`` / ``ma_order`` are ignored.
 
-    constant : Union[bool, float], default=False
+    constant : Optional[Union[bool, float]], default=None
         Whether to include a constant (drift) term.
 
     initial : Union[str, Dict[str, Any]], default="backcasting"
@@ -121,7 +121,7 @@ class AutoMSARIMA(AutoADAM):
         i_order: Union[int, List[int], None] = [2, 1],  # noqa: B006
         ma_order: Union[int, List[int], None] = [3, 3],  # noqa: B006
         orders: Optional[Dict[str, Any]] = None,
-        constant: Union[bool, float] = False,
+        constant: Optional[Union[bool, float]] = None,
         initial: Union[str, Dict[str, Any], None] = "backcasting",
         initial_X: Optional[NDArray] = None,
         ic: Literal["AIC", "AICc", "BIC", "BICc"] = "AICc",

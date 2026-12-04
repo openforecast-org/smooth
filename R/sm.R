@@ -5,7 +5,7 @@
 #' @export
 sm.adam <- function(object, model="YYY", lags=NULL,
                     orders=list(ar=c(0),i=c(0),ma=c(0),select=FALSE),
-                    constant=FALSE, formula=NULL,
+                    constant=NULL, formula=NULL,
                     regressors=c("use","select","adapt"), data=NULL,
                     persistence=NULL, phi=NULL, initial=c("optimal","backcasting"), arma=NULL,
                     ic=c("AICc","AIC","BIC","BICc"), bounds=c("usual","admissible","none"),
@@ -194,9 +194,6 @@ sm.adam <- function(object, model="YYY", lags=NULL,
     # lags from the main model
     if(is.null(newCall$lags)){
         newCall$lags <- lags(object);
-    }
-    if(is.null(newCall$constant)){
-        newCall$constant <- FALSE;
     }
     # If the formula is not provided, ignore explanatory variables
     if(is.null(newCall$formula)){

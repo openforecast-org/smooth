@@ -3,7 +3,20 @@
 Release history of the Python implementation of the **smooth** forecasting package.
 
 
-## v1.3.0 (unreleased)
+## v1.3.1 (unreleased)
+
+Changes:
+* `constant` defaults to `None` in `ADAM`, `AutoADAM`, `MSARIMA`, `AutoMSARIMA`, `OM`, `AutoOM`, `sm()` (and `constant_a` in `OMG`): no constant in the ETS and ARIMA models, as before, and the intercept in a pure regression (`model="NNN"` with `X`), which `constant=False` now drops (it was ignored) and `True` keeps, as R (#448). A numeric `constant` of a regression is ignored with a warning, and `regressors="select"` keeps the intercept.
+* The docstrings of `ADAM` and `TBATS` say that `initial="gradient"` with `loss="MAE"`, `"HAM"` or the likelihood of `dlaplace`, `ds` or `dgnorm` solves for the initial states by iteratively reweighted least squares, only approximately, so that the loss is sensitive to the rounding of the data (up to 1e-4 relative for a change of 1e-14), and recommend backcasting with these losses (#449).
+
+Bugfixes:
+* The methods of a pure regression work as in R: `persistence_vector` raised an `AttributeError` (#450), and `vcov()`, `confint()`, `sigma`, `simulate()`, `reapply()`, `point_lik()`, `states`, `initial_type`, `summary()` and the print failed or differed from R. `vcov()` is that of its `ALM`, and the regression with an occurrence model takes the occurrence model's parameters into its count.
+* A pure dynamic regression (`ADAM(model="NNN", regressors="adapt")`) failed: its intercept is the state `X.Intercept.`, as in R, and `predict()` and `reapply()` keep it.
+* `make_names()` gives `X.Intercept.` for `(Intercept)`, as R's `make.names()`: it prepended the `X` after replacing the invalid characters.
+* `aic` and `bic` of a model with an occurrence model count the parameters of the occurrence model, as R (`aicc` and `bicc` did). The print of such a model shows its occurrence type and the mixture distribution, as R's `print.adam()` and `summary()`.
+
+
+## v1.3.0 (Release date: 2026-12-03)
 
 Changes:
 * `CES` and `AutoCES` take a custom loss, a function of `actual`, `fitted` and `B`, as `ADAM` and R's `ces()`; `loss_` is then `"custom"`.

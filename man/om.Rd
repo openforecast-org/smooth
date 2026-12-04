@@ -5,7 +5,7 @@
 \title{Occurrence Model}
 \usage{
 om(data, model = "ZXZ", lags = c(frequency(data)), orders = list(ar =
-  c(0), i = c(0), ma = c(0), select = FALSE), constant = FALSE,
+  c(0), i = c(0), ma = c(0), select = FALSE), constant = NULL,
   formula = NULL, regressors = c("use", "select", "adapt"),
   occurrence = c("auto", "fixed", "odds-ratio", "inverse-odds-ratio",
   "direct", "general"), loss = c("likelihood", "MSE", "MAE", "HAM", "LASSO",
@@ -28,7 +28,9 @@ automatically binarised: any non-zero value becomes 1.}
 
 \item{orders}{ARIMA orders list: \code{list(ar, i, ma, select)}.}
 
-\item{constant}{Logical; whether to include a constant term.}
+\item{constant}{Logical; whether to include a constant term. The default
+\code{NULL} means no constant, or the intercept in a pure regression, which
+\code{constant=FALSE} drops (see \link[smooth]{adam}).}
 
 \item{formula}{Optional formula for external regressors.}
 

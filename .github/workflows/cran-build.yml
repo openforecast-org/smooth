@@ -12,7 +12,7 @@ name: Build CRAN release
 # uploads the staged tarball to CRAN. CRAN then emails the maintainer
 # a confirmation link, which has to be clicked by hand.
 #
-# The Python releases are tagged ``py-v<version>``
+# The Python releases are tagged ``v<version>-py``
 # (build-release-wheels.yml), so the two never clash.
 on:
   workflow_dispatch:

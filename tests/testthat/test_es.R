@@ -59,3 +59,12 @@ test_that("Select exogenous variables for ETSX combined on BJsales", {
     testModel <- es(y, "CCC", h=18, holdout=TRUE, xreg=x, silent=TRUE, regressors="select")
     expect_match(modelType(testModel), "CCN");
 })
+
+# The model reused on a regressor of another name (as MAPA does) estimates its initial
+test_that("Reuse ETSX on an unnamed matrix of the regressor", {
+    skip_on_cran()
+    testModel <- es(y, "ANN", xreg=as.vector(x), silent=TRUE)
+    reusedModel <- es(y, model=testModel, h=6, xreg=matrix(c(x, x[1:6]), ncol=1), silent=TRUE)
+    expect_equal(names(reusedModel$initial$xreg), "x1");
+    expect_equal(as.numeric(logLik(reusedModel)), as.numeric(logLik(testModel)), tolerance=1e-4);
+})

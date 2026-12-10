@@ -1911,6 +1911,12 @@ adam_xregPrepare <- function(data, formulaToUse, initialType, initialXreg, initi
         }
         if(!all(xregNamesAll %in% names(initialXreg))){
             initialXregEstimate <- TRUE;
+            # The values of the variables that are not in the model (e.g. the model reused
+            # on a regressor of another name) are dropped
+            initialXreg <- initialXreg[names(initialXreg) %in% c(xregNamesAll, "(Intercept)", "X.Intercept.")];
+            if(length(initialXreg)==0){
+                initialXreg <- NULL;
+            }
         }
         else{
             # The intercept, a parameter of a regression without ETS and ARIMA, is kept

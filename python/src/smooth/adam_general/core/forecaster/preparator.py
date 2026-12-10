@@ -413,7 +413,9 @@ def _process_initial_values(
 
     # Write down the xreg initials, named by the regressors
     if explanatory_checked["xreg_model"]:
-        j += 1
+        # After the ETS or ARIMA initials, the first ones without them
+        if model_type_dict["ets_model"] or arima_checked["arima_model"]:
+            j += 1
         row = components_dict["components_number_ets"]
         row += components_dict.get("components_number_arima", 0)
         xreg_values = matrices_dict["mat_vt"][

@@ -185,7 +185,7 @@ class AutoADAM(ADAM):
     loss : LOSS_OPTIONS, default="likelihood"
         Loss function for parameter estimation.
 
-    constant : Union[bool, float], default=False
+    constant : Optional[Union[bool, float]], default=None
         Constant/drift term. Overridden by ARIMA selection when
         ``arima_select=True`` (the selection algorithm tests constant on/off).
 
@@ -256,7 +256,7 @@ class AutoADAM(ADAM):
         distribution: Union[str, List[str], None] = None,
         outliers: Literal["ignore", "use", "select"] = "ignore",
         level: float = 0.99,
-        constant: Union[bool, float] = False,
+        constant: Optional[Union[bool, float]] = None,
         ic: Literal["AIC", "AICc", "BIC", "BICc"] = "AICc",
         loss: LOSS_OPTIONS = "likelihood",
         h: Optional[int] = None,

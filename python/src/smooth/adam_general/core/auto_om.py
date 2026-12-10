@@ -89,7 +89,7 @@ class AutoOM:
         phi: Optional[float] = None,
         initial: Union[str, Dict[str, Any]] = "backcasting",
         n_iterations: Optional[int] = None,
-        constant: bool = False,
+        constant: Optional[bool] = None,
         arma: Optional[Dict[str, Any]] = None,
         regressors: Literal["use", "select", "adapt"] = "use",
         ic: Literal["AIC", "AICc", "BIC", "BICc"] = "AICc",

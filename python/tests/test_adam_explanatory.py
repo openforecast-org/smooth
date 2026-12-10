@@ -24,6 +24,7 @@ import pandas as pd
 import pytest
 
 from smooth import ADAM
+from smooth.adam_general.core.utils.utils import make_names
 
 DATA_PATH = Path(__file__).parent / "data" / "etsx_data.csv"
 
@@ -505,37 +506,44 @@ OCC_X_NEW = np.array([[9.0], [11.5], [13.0]])
 # R's mean, and the lower and upper bounds of levels 0.8 and 0.95 (column-major)
 OCC_R = {
     "fixed": {
-        "mean": [17.32126553, 20.8362183, 22.94518997],
+        "mean": [17.3212655263, 20.8362183049, 22.9451899721],
         "both": (
-            [22.368357, 27.16501939, 30.0148061, 21.47728738, 26.27647369, 29.10768949],
             [
-                24.87145807,
-                29.66103053,
-                32.56298473,
-                25.76252769,
-                30.54957623,
-                33.47010134,
+                22.4018644087,
+                27.1984318912,
+                30.0489169359,
+                21.5378039259,
+                26.336818824,
+                29.169295861,
+            ],
+            [
+                24.8379506629,
+                29.6276180314,
+                32.5288738972,
+                25.7020111458,
+                30.4892310985,
+                33.4084949721,
             ],
         ),
         "upper": (
             None,
             [
-                24.30201435,
-                29.09319973,
-                31.98328607,
-                25.3432504,
-                30.13148653,
-                33.04327342,
+                24.2841391927,
+                29.0753752094,
+                31.9650890113,
+                25.2959094533,
+                30.0842796723,
+                32.9950799226,
             ],
         ),
         "lower": (
             [
-                22.93780072,
-                27.73285019,
-                30.59450476,
-                21.89656467,
-                26.69456339,
-                29.53451741,
+                22.9556758789,
+                27.7506747132,
+                30.6127018218,
+                21.9439056184,
+                26.7417702502,
+                29.5827109105,
             ],
             None,
         ),
@@ -543,74 +551,81 @@ OCC_R = {
         # one at a time
         "confidence": (
             [
-                17.06222664,
-                20.59021595,
-                22.61443515,
-                16.91291794,
-                20.44842144,
-                22.42378974,
+                17.0692396601,
+                20.5968760294,
+                22.6233897521,
+                16.9246001694,
+                20.4595157441,
+                22.4387062485,
             ],
             [
-                17.58030441,
-                21.08222066,
-                23.27594479,
-                17.72961312,
-                21.22401517,
-                23.4665902,
+                17.5732913924,
+                21.0755605805,
+                23.2669901922,
+                17.7179308831,
+                21.2129208657,
+                23.4516736957,
             ],
         ),
     },
     "odds-ratio": {
-        "mean": [17.51802432, 20.78353104, 22.69219945],
+        "mean": [17.5180243209, 20.7835310399, 22.6921994539],
         "both": (
             [
-                22.36006678,
-                27.16687571,
-                30.02311424,
-                21.47075815,
-                26.2779342,
-                29.11422196,
+                22.3938094317,
+                27.2002355704,
+                30.056989578,
+                21.5314872423,
+                26.3382318179,
+                29.1756159056,
             ],
             [
-                24.87974829,
-                29.65917421,
-                32.55467659,
-                25.76905692,
-                30.54811572,
-                33.46356887,
+                24.84600564,
+                29.6258143521,
+                32.5208012551,
+                25.7083278294,
+                30.4878181046,
+                33.4021749275,
             ],
         ),
         "upper": (
             None,
             [
-                24.31254886,
-                29.09083758,
-                31.97270478,
-                25.35042808,
-                30.12988038,
-                33.03608784,
+                24.2943923957,
+                29.0730761036,
+                31.9547900472,
+                25.3028690403,
+                30.0827222859,
+                32.9881124237,
             ],
         ),
         "lower": (
-            [22.92726621, 27.73521234, 30.60508605, 21.889387, 26.69616955, 29.541703],
+            [
+                22.945422676,
+                27.7529738189,
+                30.6230007859,
+                21.9369460313,
+                26.7433276367,
+                29.5896784094,
+            ],
             None,
         ),
         "confidence": (
             [
-                17.25604292,
-                20.53815074,
-                22.36509149,
-                17.10503816,
-                20.39671477,
-                22.17654811,
+                17.2631355978,
+                20.5447939744,
+                22.373947359,
+                17.1168530925,
+                20.4077810237,
+                22.1913001504,
             ],
             [
-                17.78000572,
-                21.02891134,
-                23.01930741,
-                17.93101048,
-                21.17034731,
-                23.20785079,
+                17.772913044,
+                21.0222681054,
+                23.0104515489,
+                17.9191955493,
+                21.1592810561,
+                23.1930987574,
             ],
         ),
     },
@@ -665,12 +680,12 @@ def test_pure_regression_with_occurrence_confidence_of_one_level_as_r():
     # R: forecast(m, h=3, newdata=..., interval="confidence", level=0.9)
     np.testing.assert_allclose(
         forecast.lower.values.ravel(),
-        [16.98391287, 20.51584345, 22.51443991],
+        [16.993294306, 20.5247527423, 22.5264186274],
         rtol=1e-8,
     )
     np.testing.assert_allclose(
         forecast.upper.values.ravel(),
-        [17.65861818, 21.15659316, 23.37594003],
+        [17.6492367466, 21.1476838676, 23.3639613169],
         rtol=1e-8,
     )
 
@@ -760,3 +775,111 @@ def test_om_select_on_the_occurrence(select_data):
     np.testing.assert_allclose(
         forecast.mean.values, [0.981642, 0.198426, 0.642679], atol=1e-6
     )
+
+
+# --- The constant of a pure regression, and its methods (#448, #450) ---
+
+
+def test_pure_regression_constant(etsx_data):
+    """The intercept by default and with constant=True, none with constant=False;
+    no constant in a dynamic model by default, as R's constant=NULL."""
+    y, X = etsx_data
+    assert ADAM(model="NNN").fit(y, X)._alm_model._intercept_needed
+    assert ADAM(model="NNN", constant=True).fit(y, X)._alm_model._intercept_needed
+    model = ADAM(model="NNN", constant=False).fit(y, X)
+    # R: suppressWarnings(adam(d, "NNN", constant=FALSE))
+    np.testing.assert_allclose(model.coef, [2.035338506, -2.80548137], rtol=1e-8)
+    assert model.loglik == pytest.approx(-446.1706925, rel=1e-9)
+    assert model.sigma == pytest.approx(10.04981403, rel=1e-8)
+    assert not ADAM(model="ANN").fit(y)._constant["constant_required"]
+
+
+@pytest.mark.parametrize("constant", [True, False])
+def test_pure_regression_methods(etsx_data, constant):
+    """Every method of a pure regression works, as in R."""
+    y, X = etsx_data
+    model = ADAM(model="NNN", constant=constant).fit(y, X)
+    assert np.all(np.isfinite(model.vcov().to_numpy()))
+    assert np.all(np.isfinite(model.confint().to_numpy()))
+    assert len(model.point_lik()) == len(y)
+    assert model.simulate(nsim=2, random_state=1).data.shape == (len(y), 2)
+    assert model.reapply(nsim=3).refitted.shape == (len(y), 3)
+    assert set(model.persistence_vector) == {
+        f"delta{i + 1}" for i in range(len(model.coef))
+    }
+    assert model.initial_type == "optimal"
+    assert model.states is not None
+    assert "Regression" in str(model) and "Regression" in str(model.summary())
+
+
+def test_pure_regression_confint_as_r(etsx_data):
+    """Both tails take the degrees of freedom of the de-biased scale, as R."""
+    y, X = etsx_data
+    ci = ADAM(model="NNN").fit(y, X).confint()
+    # R: confint(adam(d, "NNN"))[, 2:3]
+    np.testing.assert_allclose(
+        ci.iloc[:, 1:].to_numpy(),
+        [
+            [9.8210430828, 10.1669305497],
+            [1.7499270679, 2.0858082431],
+            [-1.6820068395, -1.2911755869],
+        ],
+        rtol=1e-9,
+    )
+
+
+def test_pure_regression_information_criteria_as_r(etsx_data):
+    y, X = etsx_data
+    model = ADAM(model="NNN").fit(y, X)
+    # R: c(AIC(m), AICc(m), BIC(m), BICc(m), sigma(m))
+    np.testing.assert_allclose(
+        [model.aic, model.aicc, model.bic, model.bicc, model.sigma],
+        [333.1121635, 333.4599896, 344.2621305, 345.0947377, 0.9496653547],
+        rtol=1e-9,
+    )
+
+
+@pytest.mark.parametrize(
+    ("model_name", "X", "expected"),
+    [
+        # R: adam(data.frame(y=OCC_Y, x=OCC_X), "NNN", occurrence="odds-ratio")
+        ("NNN", OCC_X, [107.1984154, 108.1214923, 114.2044023, 108.971791]),
+        # R: adam(OCC_Y, "ANN", occurrence="odds-ratio")
+        ("ANN", None, [175.0412717, 175.9643486, 182.0472586, 176.8146473]),
+    ],
+)
+def test_information_criteria_with_occurrence_as_r(model_name, X, expected):
+    """AIC and BIC count the parameters of the occurrence model, as R."""
+    model = ADAM(model=model_name, occurrence="odds-ratio").fit(OCC_Y, X=X)
+    np.testing.assert_allclose(
+        [model.aic, model.aicc, model.bic, model.bicc], expected, rtol=1e-9
+    )
+    printed = str(model)
+    assert "Occurrence model type: Odds ratio" in printed
+    assert "Mixture of Bernoulli and Normal" in printed
+    assert f"{expected[0]:.4f}" in printed
+
+
+def test_dynamic_regression_as_r(etsx_data):
+    """The intercept of a pure dynamic regression is a state, as R's X.Intercept."""
+    y, X = etsx_data
+    model = ADAM(model="NNN", regressors="adapt", initial="optimal").fit(y, X)
+    # R: adam(d, "NNN", regressors="adapt", initial="optimal")
+    assert model.loglik == pytest.approx(-178.8588739, rel=1e-9)
+    np.testing.assert_allclose(
+        model.coef,
+        [
+            0.06920957977,
+            0.02091027834,
+            0.0004608819684,
+            9.369777968,
+            2.523580905,
+            -2.736746251,
+        ],
+        rtol=1e-7,
+    )
+    assert np.all(np.isfinite(model.predict(h=3, X=X[:3]).mean))
+
+
+def test_make_names_of_the_intercept():
+    assert make_names(["(Intercept)", "x 1", "1x"]) == ["X.Intercept.", "x.1", "X1x"]

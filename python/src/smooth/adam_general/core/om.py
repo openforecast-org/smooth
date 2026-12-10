@@ -507,7 +507,7 @@ class OM(ADAM):
         i_order: Union[int, List[int]] = 0,
         ma_order: Union[int, List[int]] = 0,
         orders: Optional[Dict[str, Any]] = None,
-        constant: bool = False,
+        constant: Optional[bool] = None,
         regressors: Literal["use", "select", "adapt"] = "use",
         # ``str`` (not just the OM_OCCURRENCE_OPTIONS literals) because ``__new__``
         # also routes "general"/"auto", and wrappers pass runtime-validated strings.

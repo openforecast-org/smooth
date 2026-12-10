@@ -51,7 +51,7 @@ class MSARIMA(ADAM):
         Whether to perform automatic ARIMA order selection. Equivalent to
         including ``"select": True`` in the ``orders`` dict.
 
-    constant : Union[bool, float], default=False
+    constant : Optional[Union[bool, float]], default=None
         Whether to include a constant (drift) term. ``True`` estimates it;
         a numeric value fixes it. The model name will show "with drift"
         when ``i_order > 0``, or "with constant" otherwise.
@@ -136,7 +136,7 @@ class MSARIMA(ADAM):
         i_order: Union[int, List[int]] = 1,
         ma_order: Union[int, List[int]] = 1,
         arima_select: bool = False,
-        constant: Union[bool, float] = False,
+        constant: Optional[Union[bool, float]] = None,
         arma: Optional[Dict[str, Any]] = None,
         initial: Union[str, Dict[str, Any], None] = "backcasting",
         initial_X: Optional[NDArray] = None,

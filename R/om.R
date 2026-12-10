@@ -18,7 +18,9 @@
 #'   \code{"Y"} wildcards is supported.
 #' @param lags Vector of seasonal lags. Defaults to \code{frequency(data)}.
 #' @param orders ARIMA orders list: \code{list(ar, i, ma, select)}.
-#' @param constant Logical; whether to include a constant term.
+#' @param constant Logical; whether to include a constant term. The default
+#'   \code{NULL} means no constant, or the intercept in a pure regression, which
+#'   \code{constant=FALSE} drops (see \link[smooth]{adam}).
 #' @param formula Optional formula for external regressors.
 #' @param regressors How to handle regressors: \code{"use"},
 #'   \code{"select"}, or \code{"adapt"}. \code{"select"} chooses them with
@@ -65,7 +67,7 @@ om <- function(data,
                model = "ZXZ",
                lags  = c(frequency(data)),
                orders = list(ar=c(0), i=c(0), ma=c(0), select=FALSE),
-               constant = FALSE,
+               constant = NULL,
                formula  = NULL,
                regressors = c("use","select","adapt"),
                occurrence = c("auto","fixed","odds-ratio","inverse-odds-ratio","direct","general"),
@@ -108,7 +110,7 @@ om <- function(data,
         ellipsis$B   <- model$B;
         lags         <- model$lags;
         orders       <- model$orders;
-        constant     <- if(is.null(model$constant)) FALSE else model$constant;
+        constant     <- model$constant;
         arma         <- model$arma;
         if(is.null(formula)){
             formula <- formula(model);
@@ -350,8 +352,12 @@ om <- function(data,
         names(modelReturned$persistence) <- paste0("delta", c(1:nParam));
         modelReturned$phi <- 1;
         modelReturned$transition <- diag(nParam);
+        # The regressors, after the ones of the intercept when the model has it
         modelReturned$measurement <- checkerReturn$data;
         modelReturned$measurement[,1] <- 1;
+        if(all(names(coef(checkerReturn))!="(Intercept)")){
+            modelReturned$measurement <- modelReturned$measurement[,-1,drop=FALSE];
+        }
         colnames(modelReturned$measurement) <- colnames(modelReturned$states);
         modelReturned$initial <- list(xreg=coef(checkerReturn));
         modelReturned$initialType <- "optimal";

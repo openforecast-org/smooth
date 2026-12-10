@@ -156,6 +156,12 @@ so this is a linear solve (with weighted least squares sweeps for the robust and
 multistep losses). The coefficients of the regressors are estimated with the
 other parameters. With a custom loss, it is switched to \code{"backcasting"} with a
 warning.
+With \code{loss="MAE"}, \code{"HAM"} or the likelihood of \code{"dlaplace"},
+\code{"ds"} or \code{"dgnorm"}, the solve is done by iteratively reweighted least
+squares, which finds the initial states only approximately: the loss is then
+sensitive to the rounding of the data (a relative change of 1e-14 in the data
+can move it by up to 1e-4), which can shift the optimum. Backcasting is
+recommended with these losses.
 The initial states can also be provided, in the space of the Box-Cox transformed data
 (so they are meaningful with a provided \code{lambda}), as in \link[smooth]{adam}: a
 vector (level, trend, then for each period the sine coefficients of its harmonics

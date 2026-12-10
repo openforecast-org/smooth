@@ -72,7 +72,7 @@ rmultistep.adam <- function(object, h=10,
     constantRequired <- componentsDefined$constantRequired;
 
     if(ncol(object$data)>1){
-        xregNumber <- ncol(object$data)-1;
+        xregNumber <- length(object$initial$xreg);
     }
     else{
         xregNumber <- 0;

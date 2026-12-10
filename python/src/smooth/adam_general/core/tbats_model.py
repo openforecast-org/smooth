@@ -343,16 +343,22 @@ class TBATS:
         The damping parameter, used with ``trend="damped"``. With ``trend="auto"``,
         it is estimated with a warning, as in ``ADAM``.
     initial : str, dict or array, default="backcasting"
-        The initialisation, as in R's ``tbats()``, or the initial states in the space
-        of the Box-Cox transformed data (meaningful with a provided ``lambda_bc``): a
+        The initialisation, as in R's ``tbats()``, or the initial states in the space of
+        the Box-Cox transformed data (meaningful with a provided ``lambda_bc``): a
         vector (level, trend, then for each period the sine coefficients of its
         harmonics followed by their cosine coefficients, the ARMA states, the
-        coefficients of the regressors), used only when the structure is not
-        selected, or a dict with ``"level"``, ``"trend"``, ``"seasonal"`` (a list
-        with one array of the sine and then the cosine coefficients per period, which
-        needs ``harmonics``), ``"arma"`` and ``"xreg"`` (an array, or a dict by
-        name). The states not provided are estimated, with ``"optimal"``
-        initialisation, and ``initial_type`` is ``"provided"``.
+        coefficients of the regressors), used only when the structure is not selected,
+        or a dict with ``"level"``, ``"trend"``, ``"seasonal"`` (a list with one array
+        of the sine and then the cosine coefficients per period, which needs
+        ``harmonics``), ``"arma"`` and ``"xreg"`` (an array, or a dict by name). The
+        states not provided are estimated, with ``"optimal"`` initialisation, and
+        ``initial_type`` is ``"provided"``. With ``initial="gradient"`` and
+        ``loss="MAE"``, ``"HAM"`` or the likelihood of ``"dlaplace"``, ``"ds"`` or
+        ``"dgnorm"``, the initial states are solved by iteratively reweighted least
+        squares, which finds them only approximately: the loss is then sensitive to the
+        rounding of the data (a relative change of 1e-14 in the data can move it by up
+        to 1e-4), which can shift the optimum. Backcasting is recommended with these
+        losses.
     arma : dict, array or None
         The parameters of the ARMA, as in ``ADAM``: a dict with ``"ar"`` and
         ``"ma"`` (either can be left out to estimate it), or a vector with the AR and

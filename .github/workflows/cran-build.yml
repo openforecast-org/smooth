@@ -2,8 +2,9 @@ name: Build CRAN release
 
 # Builds the R source tarball, checks it with ``R CMD check --as-cran``
 # and stages it on a **draft** GitHub release. Run manually; nothing is
-# sent to CRAN and no git tag is created. Re-running with the same
-# ``tag`` input replaces the draft's assets in place.
+# sent to CRAN and no git tag is created. The tag is the Version of
+# DESCRIPTION (e.g. ``4.6.0``); re-running for the same version replaces
+# the draft's assets in place.
 #
 # The draft's body is ``cran-comments.md``. Edit it in the GitHub UI
 # (it is sent to CRAN as the submission comment), then click "Publish
@@ -11,15 +12,10 @@ name: Build CRAN release
 # uploads the staged tarball to CRAN. CRAN then emails the maintainer
 # a confirmation link, which has to be clicked by hand.
 #
-# Use a tag that no Python release uses (Python and R versions differ;
-# where they could clash, prefix the R tag, e.g. ``r-v0.1.2``).
+# The Python releases are tagged ``v<version>-py``
+# (build-release-wheels.yml), so the two never clash.
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Tag name for the draft release (e.g. v4.4.2). Re-runs with the same tag replace the existing draft.'
-        required: true
-        type: string
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -166,20 +162,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Never stage onto a published release or onto a Python one.
-      - name: Check the tag is free
+      # The tag is the version of the package. Never stage onto a published release.
+      - name: Tag from DESCRIPTION
+        id: tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ inputs.tag }}
         run: |
-          if info=$(gh release view "$TAG" --json isDraft,assets 2>/dev/null); then
-            if [ "$(jq .isDraft <<< "$info")" != "true" ]; then
-              echo "::error::Release $TAG is already published"; exit 1
-            fi
-            if jq -e '.assets[].name | select(endswith(".whl"))' <<< "$info" > /dev/null; then
-              echo "::error::Release $TAG holds Python wheels; use another tag"; exit 1
-            fi
+          TAG=$(sed -n 's/^Version: *//p' DESCRIPTION)
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then
+            echo "::error::Release $TAG is already published"; exit 1
           fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
         with:
@@ -189,7 +182,7 @@ jobs:
       - name: Create or update draft release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ inputs.tag }}
+          tag_name: ${{ steps.tag.outputs.tag }}
           target_commitish: ${{ github.sha }}
           draft: true
           prerelease: false

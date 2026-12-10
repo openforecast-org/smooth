@@ -5,8 +5,8 @@ name: Publish release to PyPI
 #
 # The flow:
 #   1. ``build-release-wheels.yml`` (manual) builds the wheels +
-#      sdist and attaches them to a *draft* release with the tag the
-#      user supplied. Re-running replaces the assets in place.
+#      sdist and attaches them to a *draft* release tagged
+#      ``v<version>-py``. Re-running replaces the assets in place.
 #   2. User reviews the draft in the GitHub UI, edits release notes
 #      as desired, then clicks "Publish release".
 #   3. That click creates the git tag at ``target_commitish`` AND

@@ -979,7 +979,10 @@ class ADAM:
             - **Minimum length**: Depends on model complexity. Rule of thumb:
               T ≥ 3 × (number of parameters)
             - **Multiplicative models**: Require strictly positive data (y > 0)
-            - **Missing values**: Currently not supported in Python version
+            - **Missing values**: NaN values are allowed, as in R's ``adam()``.
+              They raise a warning, are filled for the initialisation only and
+              are skipped by the fit and the likelihood; ``residuals`` and
+              ``actuals`` stay NaN at those observations.
             - **Frequency**: Auto-detected from pandas Series with DatetimeIndex
 
         X : array-like, shape (T, n_features), optional

@@ -2046,13 +2046,17 @@ test_that("three observations or fewer fix the persistence and then the initial"
 
 test_that("the occurrence model of a tiny sample takes the initial the user asked for", {
     # One sale among zeros and missing values: the level of the sizes is the sale, and
-    # the occurrence model initialises as it decides on its sample (#456 and #457)
+    # the occurrence model initialises as it decides on its sample (#456 and #457).
+    # The likelihood of "general" is flat along a ridge of its two smoothing parameters,
+    # where the last bits of the platform move the optimum (by 3.5e-5 on Windows)
     y <- c(rep(NA,3), rep(0,5), 4, rep(0,5));
     expected <- c("auto"=4/11, "odds-ratio"=4/11, "general"=0.3439360913);
+    tolerance <- c("auto"=1e-8, "odds-ratio"=1e-8, "general"=1e-4);
     for(occurrence in names(expected)){
         testModel <- suppressWarnings(adam(y, "MNN", occurrence=occurrence));
         expect_equal(unname(testModel$initial$level), 4);
-        expect_equal(forecast(testModel, h=1)$mean[1], expected[[occurrence]], tolerance=1e-8);
+        expect_equal(forecast(testModel, h=1)$mean[1], expected[[occurrence]],
+                     tolerance=tolerance[[occurrence]]);
     }
 })
 

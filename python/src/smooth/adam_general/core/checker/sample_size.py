@@ -463,13 +463,15 @@ def _check_sample_size(
         init_info["initial_estimate"] = False
         init_info["initial_level_estimate"] = False
     # The level of the samples too small to estimate anything, as R: the mean of the
-    # values the occurrence marks (all of them without one), zero without any
+    # observed values the occurrence marks (all of them without one), zero without
+    # any. The data hold the fill of the missing values, which y_na_values marks
     if pool_restriction["model_do"] == "use" and obs_nonzero <= 2:
         y_is = np.asarray(data, dtype=float).ravel()[:obs_in_sample]
         no_occurrence = (
             isinstance(occ_info["occurrence"], str) and occ_info["occurrence"] == "none"
         )
-        marked = ~np.isnan(y_is) & ((y_is != 0) | no_occurrence)
+        observed = ~np.asarray(y_na_values, dtype=bool).ravel()[:obs_in_sample]
+        marked = observed & ((y_is != 0) | no_occurrence)
         init_info["initial_level"] = (
             float(np.mean(y_is[marked])) if obs_nonzero > 0 else 0.0
         )

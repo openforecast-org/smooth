@@ -2044,6 +2044,18 @@ test_that("three observations or fewer fix the persistence and then the initial"
     expect_equal(unname(testModel$initial$level), 0);
 })
 
+test_that("the occurrence model of a tiny sample takes the initial the user asked for", {
+    # One sale among zeros and missing values: the level of the sizes is the sale, and
+    # the occurrence model initialises as it decides on its sample (#456 and #457)
+    y <- c(rep(NA,3), rep(0,5), 4, rep(0,5));
+    expected <- c("auto"=4/11, "odds-ratio"=4/11, "general"=0.3439360913);
+    for(occurrence in names(expected)){
+        testModel <- suppressWarnings(adam(y, "MNN", occurrence=occurrence));
+        expect_equal(unname(testModel$initial$level), 4);
+        expect_equal(forecast(testModel, h=1)$mean[1], expected[[occurrence]], tolerance=1e-8);
+    }
+})
+
 #### The regressors: the missing values, the provided initials and the occurrence ####
 set.seed(41);
 xregX1 <- rnorm(60, 10, 2);

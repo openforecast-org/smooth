@@ -1,3 +1,10 @@
+smooth v4.6.1 (Release date: 2026-12-17)
+=======
+
+Bugfixes:
+* `adam()` with an occurrence model stopped with an error of `match.arg(initial)` on a sample with one or two non-zero values (#456): the initial of the demand sizes, preset on such a sample, was passed as `initial="provided"` to `om()`. The occurrence model now takes the `initial` the user asked for, and decides on its own sample; with the values of the initials of the sizes, it takes its default.
+
+
 smooth v4.6.0 (Release date: 2026-12-10)
 =======
 

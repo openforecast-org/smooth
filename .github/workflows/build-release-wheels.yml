@@ -67,13 +67,16 @@ jobs:
       # The reference (netlib) BLAS / LAPACK, as R's default: see
       # python/CMakeLists.txt and python_ci.yml. On Windows, MSYS2's build,
       # whose MinGW import libs MSVC links.
+      # ``update: true`` syncs the package database before the install: the
+      # database bundled in the MSYS2 installer the runner caches can lack the
+      # package (the installer of 2026-12-16 did not find it).
       - name: Install the reference BLAS / LAPACK (Windows)
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
           location: D:\
-          update: false
+          update: true
           install: mingw-w64-x86_64-lapack
 
       # Cache Homebrew's bottle download tree on macOS. ``brew install

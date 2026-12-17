@@ -1,10 +1,3 @@
-smooth v4.6.1 (Release date: 2026-12-17)
-=======
-
-Bugfixes:
-* `adam()` with an occurrence model stopped with an error of `match.arg(initial)` on a sample with one or two non-zero values (#456): the initial of the demand sizes, preset on such a sample, was passed as `initial="provided"` to `om()`. The occurrence model now takes the `initial` the user asked for, and decides on its own sample; with the values of the initials of the sizes, it takes its default.
-
-
 smooth v4.6.0 (Release date: 2026-12-10)
 =======
 
@@ -54,6 +47,7 @@ Changes:
 * `constant` defaults to `NULL` in `adam()`, `msarima()`, `ssarima()`, `sparma()`, `om()`, `omg()` and `sm()`: no constant in the ETS and ARIMA models, as before, and the intercept in a pure regression (`model="NNN"` with regressors), which `constant=FALSE` now drops (it was ignored) and `TRUE` keeps (#448). The formula has the priority: when it contradicts `constant`, a warning says so and the formula is used. A numeric `constant` of a regression is ignored with a warning, and `regressors="select"` keeps the intercept, with a warning when it was dropped.
 * The documentation of `adam()` and `tbats()` says that `initial="gradient"` with `loss="MAE"`, `"HAM"` or the likelihood of `dlaplace`, `ds` or `dgnorm` solves for the initial states by iteratively reweighted least squares, only approximately, so that the loss is sensitive to the rounding of the data (up to 1e-4 relative for a change of 1e-14), and recommends backcasting with these losses (#449).
 Bugfixes:
+* `adam()` with an occurrence model stopped with an error of `match.arg(initial)` on a sample with one or two non-zero values (#456): the initial of the demand sizes, preset on such a sample, was passed as `initial="provided"` to `om()`. The occurrence model now takes the `initial` the user asked for, and decides on its own sample; with the values of the initials of the sizes, it takes its default.
 * `auto.adam()` stops with an error when all the provided distributions are dropped (the positive ones on non-positive data): it went on without a distribution.
 * `auto.adam(parallel=TRUE)` with the clusters of `doParallel` (on Windows, or without `doMC`) failed with "object 'etsModel' not found": its variables and `adam_arimaSelector()` are exported to the workers.
 * A seasonal `ces()` without a seasonal lag (`lags=1`, data without a frequency, or a lag above the sample size) is CES(none), with a warning: it failed with "data is too long" or "missing value where TRUE/FALSE needed".

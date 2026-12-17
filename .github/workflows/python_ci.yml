@@ -89,14 +89,17 @@ jobs:
       # a BLAS sums matrix products sets the last bits of the fits, so with
       # OpenBLAS Python did not match R (see python/CMakeLists.txt). On Windows,
       # MSYS2's build, whose MinGW import libs MSVC links.
+      # UCRT64, as MSYS2 no longer builds LAPACK for MINGW64; ``pacboy``
+      # prefixes the package of the chosen environment, and ``update: true``
+      # syncs the package database, which the runner's cached installer bundles.
       - name: Install the reference BLAS / LAPACK (Windows)
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           location: D:\
-          update: false
-          install: mingw-w64-x86_64-lapack
+          update: true
+          pacboy: lapack:p
 
       # Cache Homebrew's bottle download tree on macOS. ``brew install
       # openblas`` still runs (so symlinks / dependency-resolution stay
@@ -140,9 +143,9 @@ jobs:
           # ``libquadmath-0.dll``, ``libwinpthread-1.dll``) into the wheel.
           CIBW_BEFORE_BUILD_WINDOWS: pip install delvewheel
           CIBW_ENVIRONMENT_WINDOWS: >
-            CMAKE_ARGS="-DBLAS_LIBRARIES=D:/msys64/mingw64/lib/libblas.dll.a
-            -DLAPACK_LIBRARIES=D:/msys64/mingw64/lib/liblapack.dll.a"
-          CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: delvewheel repair -w {dest_dir} {wheel} --add-path D:/msys64/mingw64/bin
+            CMAKE_ARGS="-DBLAS_LIBRARIES=D:/msys64/ucrt64/lib/libblas.dll.a
+            -DLAPACK_LIBRARIES=D:/msys64/ucrt64/lib/liblapack.dll.a"
+          CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: delvewheel repair -w {dest_dir} {wheel} --add-path D:/msys64/ucrt64/bin
           CIBW_TEST_REQUIRES: pytest numpy
           CIBW_TEST_COMMAND: pytest {project}/python/tests -v --tb=short
 

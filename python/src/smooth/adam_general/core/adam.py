@@ -4488,7 +4488,10 @@ class ADAM:
             holdout=self._general.get("holdout", False),
             ic=self._general.get("ic", "AICc"),
             bounds=self._general.get("bounds", "usual"),
-            initial=self._initials.get("initial_type", "backcasting"),
+            # The initialisation the user asked for, not the one the sample size
+            # imposed on the demand sizes, as R: the occurrence model decides for its
+            # own sample, and with the values of the sizes' initials uses its default
+            initial=self.initial if isinstance(self.initial, str) else "backcasting",
             ets=self.ets,
         )
         if occ == "general":

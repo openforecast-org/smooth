@@ -16,6 +16,8 @@ Bugfixes:
 * A pure dynamic regression (`ADAM(model="NNN", regressors="adapt")`) failed: its intercept is the state `X.Intercept.`, as in R, and `predict()` and `reapply()` keep it.
 * `make_names()` gives `X.Intercept.` for `(Intercept)`, as R's `make.names()`: it prepended the `X` after replacing the invalid characters.
 * `aic` and `bic` of a model with an occurrence model count the parameters of the occurrence model, as R (`aicc` and `bicc` did). The print of such a model shows its occurrence type and the mixture distribution, as R's `print.adam()` and `summary()`.
+* On a sample with one or two non-zero values and missing values, the preset level of the demand sizes of `ADAM` was the mean of the non-zero values and of the fill of the missing ones (a forecast of -66.6 for a single sale of 4 after three missing values): it is the mean of the observed non-zero values, as R (#457).
+* The occurrence model of `ADAM` took `initial="provided"` on such a sample, and estimated its initial instead of backcasting it: it takes the `initial` the user asked for, as R now does (#456), and the forecasts of the occurrence models agree with R's.
 * The intervals of `confint()` (`ADAM`, `OM`, `OMG`, `TBATS`) took the upper quantile of Student's t with n+k degrees of freedom and the lower one with n-k, as R did: both take the degrees of freedom of the de-biased scale, as `sigma`, and in R.
 
 

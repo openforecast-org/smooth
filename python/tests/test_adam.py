@@ -2039,6 +2039,37 @@ def test_adam_tiny_samples_as_r(y, forecast, loglik):
         assert model.loglik == pytest.approx(loglik, abs=1e-6)
 
 
+# One sale among zeros and missing values: the level of the sizes is the sale, not the
+# mean with the fill of the gaps, and the occurrence model takes the initial the user
+# asked for (#456 and #457). R: adam(y, "MNN", occurrence=occurrence) with NA for NaN.
+# The likelihood of "general" is flat along a ridge of its two smoothing parameters
+# (alphas of 0.069 / 0.144 and 0.128 / 0.085 differ by 1.5e-8 in it, 1.3e-5 in the
+# forecast), where the last bits of the platform move the optimum (by 3.5e-5 on
+# Windows); the forecast it had with initial="provided" was 0.3637
+@pytest.mark.parametrize(
+    "occurrence, forecast, loglik, tolerance",
+    [
+        ("auto", 4 / 11, -3.350997071, 1e-8),
+        ("odds-ratio", 4 / 11, -3.350997071, 1e-8),
+        ("general", 0.3439360913, -3.769163109, 1e-4),
+    ],
+)
+def test_the_occurrence_of_a_tiny_sample_with_missing_values_as_r(
+    occurrence, forecast, loglik, tolerance
+):
+    import warnings
+
+    y = np.array([np.nan] * 3 + [0] * 5 + [4] + [0] * 5)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        model = ADAM(model="MNN", occurrence=occurrence).fit(y)
+    assert np.asarray(model.states, float).ravel()[0] == pytest.approx(4)
+    assert float(model.predict(h=1).mean.iloc[0]) == pytest.approx(
+        forecast, abs=tolerance
+    )
+    assert model.loglik == pytest.approx(loglik, abs=1e-6)
+
+
 _AIR_10 = np.array([112, 118, 132, 129, 121, 135, 148, 148, 136, 119], dtype=float)
 
 

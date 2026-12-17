@@ -2145,12 +2145,16 @@ adam <- function(data, model="ZXZ", lags=c(frequency(data)), orders=list(ar=c(0)
     }
 
     #### Deal with occurrence model ####
+    # The occurrence model takes the initialisation the user asked for, not the one the
+    # sample size imposed on the demand sizes, and decides for its own sample; the
+    # values of the sizes' initials are not its own, so it uses its default with them
     if(occurrenceModel && !occurrenceModelProvided && occurrence!="provided"){
         omModel <- suppressWarnings(om(data=data, model=model, lags=lags,
                                         orders=orders, occurrence=occurrence, formula=formula,
                                         ic=ic, h=horizon,
                                         holdout=holdout, bounds=bounds, regressors=regressors,
-                                        initial=initialType, ets=ets, silent=TRUE));
+                                        initial=if(is.character(initial)){initial}else{NULL},
+                                        ets=ets, silent=TRUE));
         # At a missing observation, neither a demand nor its absence, the probability is
         # the prediction of the occurrence model: the likelihoods leave the gap out
         pFitted[] <- fitted(omModel);

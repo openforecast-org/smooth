@@ -288,10 +288,14 @@ def _generate_point_forecasts(
     return y_forecast
 
 
-def _forecast_measurement(model_prepared, explanatory_checked, components_dict, h):
-    """The measurement matrix of the horizon, with the new values of the regressors
-    in their columns, shared by the point forecasts and the intervals (the in-sample
-    one would carry the last h values of the in-sample X)."""
+def _forecast_measurement(
+    model_prepared, explanatory_checked, components_dict, h, obs_in_sample
+):
+    """The measurement matrix of the horizon, with the values of the regressors in
+    their columns, shared by the point forecasts and the intervals: the new values,
+    else those of the holdout followed by the last in-sample ones, as R's
+    adam_xregNewdata() with a data frame (with a matrix, R forecasts the regressors
+    beyond the holdout)."""
     new_xreg = explanatory_checked.get("new_xreg") if explanatory_checked else None
     if not explanatory_checked or not explanatory_checked.get("xreg_model"):
         return model_prepared
@@ -302,13 +306,13 @@ def _forecast_measurement(model_prepared, explanatory_checked, components_dict, 
     # Without new values, the dummies of the outliers are zero in the future, as in R
     names = explanatory_checked.get("xreg_names") or []
     dummies = [xreg_start + i for i, n in enumerate(names) if OUTLIER_NAMES.match(n)]
-    if new_xreg is None and not dummies:
-        return model_prepared
     measurement = model_prepared["measurement"]
     if measurement.shape[0] < h:
         mat_wt = np.tile(measurement[-1], (h, 1))
     else:
-        mat_wt = measurement[-h:].copy()
+        holdout = measurement[obs_in_sample : obs_in_sample + h]
+        last = measurement[obs_in_sample - (h - len(holdout)) : obs_in_sample]
+        mat_wt = np.vstack([holdout, last])
     if new_xreg is None:
         mat_wt[:, dummies] = 0
     else:
@@ -749,7 +753,11 @@ def forecaster(
     lookup = _prepare_lookup_table(lags_dict, observations_dict, general_dict)
     if not general_dict.get("_gap_shift"):
         model_prepared = _forecast_measurement(
-            model_prepared, explanatory_checked, components_dict, general_dict["h"]
+            model_prepared,
+            explanatory_checked,
+            components_dict,
+            general_dict["h"],
+            observations_dict["obs_in_sample"],
         )
 
     # 6. Set interval from caller and resolve "prediction" → "simulated"/"approximate"

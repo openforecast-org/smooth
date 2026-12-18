@@ -12,6 +12,8 @@ Changes:
 * The docstring of `ADAM.fit()` (and `ES.fit()`) says that missing values (NaN) are supported, as in R: they are filled for the initialisation only and skipped by the fit and the likelihood; it said that they were not supported in Python.
 
 Bugfixes:
+* With `holdout=True`, the checks before the fit of `ADAM`, `ES` and `AutoADAM` (the occurrence of data without zeros, the multiplicative models, the pool and the level of small samples) included the holdout, so the model could differ from that of the in-sample part, and an in-sample of zeros raised a `ValueError` (#459). They see the in-sample values only, as in R.
+* Without new values of the regressors, a holdout model of `ADAM`, `ES` or `MSARIMA` forecast with the wrong regressor rows (ones in the point forecasts and their intervals, the last rows of the data in `reforecast()` and the `"confidence"` and `"complete"` intervals). It takes those of the holdout, then the last in-sample ones, as R does with a data frame.
 * The methods of a pure regression work as in R: `persistence_vector` raised an `AttributeError` (#450), and `vcov()`, `confint()`, `sigma`, `simulate()`, `reapply()`, `point_lik()`, `states`, `initial_type`, `summary()` and the print failed or differed from R. `vcov()` is that of its `ALM`, and the regression with an occurrence model takes the occurrence model's parameters into its count.
 * A pure dynamic regression (`ADAM(model="NNN", regressors="adapt")`) failed: its intercept is the state `X.Intercept.`, as in R, and `predict()` and `reapply()` keep it.
 * `make_names()` gives `X.Intercept.` for `(Intercept)`, as R's `make.names()`: it prepended the `X` after replacing the invalid characters.

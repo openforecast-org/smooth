@@ -2070,6 +2070,85 @@ def test_the_occurrence_of_a_tiny_sample_with_missing_values_as_r(
     assert model.loglik == pytest.approx(loglik, abs=1e-6)
 
 
+# The checks before the fit see the in-sample values only, as R takes the holdout from
+# the data first: the fit with a holdout is that of the in-sample part. The holdout
+# entered the pool of a small sample, the multiplicative models, the occurrence of data
+# without zeros and the level of one sale, and a sample of zeros failed
+@pytest.mark.parametrize(
+    "y, h, model, occurrence",
+    [
+        (
+            [24.338, 23.183, 21.597, 22.871, 24.69, 26.437, 27.093, 27.546],
+            5,
+            "ZXZ",
+            "none",
+        ),
+        (
+            [18.991, 17.491, 19.243, 15.917, 20.224, 20.713, 24.074, -4.92],
+            1,
+            "ZXZ",
+            "none",
+        ),
+        ([5, 6, 7, 5, 6, 7, 5, 6, 7, 5, 0, 6], 2, "MNN", "auto"),
+        ([0] * 8 + [6, 4, 2], 2, "MNN", "fixed"),
+        ([0] * 12 + [2, 0, 4, 0, 3, 0], 6, "ZZN", "fixed"),
+    ],
+)
+def test_the_checks_leave_the_holdout_out(y, h, model, occurrence):
+    y = np.array(y, dtype=float)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        held = ADAM(model=model, occurrence=occurrence, holdout=True, h=h).fit(y)
+        cut = ADAM(model=model, occurrence=occurrence).fit(y[:-h])
+    assert held.model_name == cut.model_name
+    assert np.allclose(held.predict(h=h).mean, cut.predict(h=h).mean)
+
+
+# Without new values the forecast of a holdout model takes the regressors of the
+# holdout, then the last in-sample ones, as R's adam_xregNewdata() with a data frame:
+# it took them as ones, as the model counted h observations more than the data, and
+# from the end of the holdout. R: m <- adam(data.frame(y, x), "ANN", regressors="use",
+# h=5, holdout=TRUE), forecast(m, h=k)$mean, with the same x and y
+_HOLDOUT_REGRESSORS_R = [
+    22.8219991042,
+    18.7651352379,
+    15.8528564728,
+    16.7626984749,
+    20.6581567034,
+    21.8269260158,
+    24.2935861422,
+]
+
+
+@pytest.mark.parametrize("k", [3, 5, 7])
+def test_the_forecast_of_the_holdout_takes_the_regressors(k):
+    t = np.arange(20)
+    X = (10 + 3 * np.sin(t)).reshape(-1, 1)
+    y = 5 + 1.5 * X.ravel() + np.cos(1.7 * t)
+    model = ADAM(model="ANN", regressors="use", holdout=True, h=5).fit(y, X=X)
+    forecast = np.asarray(model.predict(h=k).mean, dtype=float)
+    assert forecast == pytest.approx(_HOLDOUT_REGRESSORS_R[:k], rel=1e-6)
+
+
+# The intervals by reforecast() take the same rows: they took the last k rows of X,
+# from the end of the holdout
+@pytest.mark.parametrize("interval", ["confidence", "complete"])
+@pytest.mark.parametrize("k", [3, 7])
+def test_the_reforecast_of_the_holdout_takes_the_regressors(interval, k):
+    t = np.arange(20)
+    X = (10 + 3 * np.sin(t)).reshape(-1, 1)
+    y = 5 + 1.5 * X.ravel() + np.cos(1.7 * t)
+    held = ADAM(model="ANN", regressors="use", holdout=True, h=5).fit(y, X=X)
+    cut = ADAM(model="ANN", regressors="use").fit(y[:15], X=X[:15])
+    options = {"interval": interval, "level": 0.9, "nsim": 300, "seed": 7}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        a = held.predict(h=k, **options)
+        b = cut.predict(h=k, X=np.vstack([X[15:], X[13:15]])[:k], **options)
+    for bound in ("mean", "lower", "upper"):
+        assert np.allclose(getattr(a, bound), getattr(b, bound))
+
+
 _AIR_10 = np.array([112, 118, 132, 129, 121, 135, 148, 148, 136, 119], dtype=float)
 
 

@@ -6931,9 +6931,14 @@ class ADAM:
             dummies = [i for i, n in enumerate(names) if OUTLIER_NAMES.match(n)]
             others = [i for i in range(len(names)) if i not in dummies]
             if X is None:
+                # Those of the holdout, then the last in-sample ones, as R's
+                # adam_xregNewdata() with a data frame
                 xreg_in = np.asarray(self._explanatory["xreg_data"], dtype=float)
                 if xreg_in.shape[0] >= h:
-                    new_xreg = xreg_in[-h:, :].copy()
+                    n_in = int(self._observations["obs_in_sample"])
+                    holdout = xreg_in[n_in : n_in + h]
+                    last = xreg_in[n_in - (h - len(holdout)) : n_in]
+                    new_xreg = np.vstack([holdout, last])
                 else:
                     new_xreg = np.tile(xreg_in[-1:], (h, 1))
                 new_xreg[:, dummies] = 0

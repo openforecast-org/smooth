@@ -16,7 +16,7 @@ def _check_occurrence(data, occurrence, silent=False, holdout=False, h=0):
     Parameters
     ----------
     data : array-like
-        Input time series data
+        The in-sample values of the time series
     occurrence : str, OM, OMG or array-like
         Occurrence type ('none', 'auto', 'fixed', etc.), a fitted occurrence model,
         or the provided occurrence (zeros and ones) or probabilities of occurrence
@@ -86,7 +86,7 @@ def _check_occurrence(data, occurrence, silent=False, holdout=False, h=0):
             )
             values = (values != 0) * 1.0
         h = h or 0
-        p_fitted = values[: obs_in_sample - (h if holdout else 0)]
+        p_fitted = values[:obs_in_sample]
         p_forecast = values[len(p_fitted) :][:h] if h > 0 else None
         if p_forecast is not None and len(p_forecast) < h:
             if len(p_forecast) == 0:

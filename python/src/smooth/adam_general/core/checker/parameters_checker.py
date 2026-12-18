@@ -536,14 +536,21 @@ def parameters_checker(
         except Exception:
             raise ValueError("Data must be numeric or convertible to numeric values")
 
-    occ_info = _check_occurrence(data_values, occurrence, silent, holdout, h)
+    # The checks see the in-sample values only, as R: the holdout is taken first, on
+    # the condition of the split in _calculate_ot_logical()
+    obs_in_sample = len(data_values)
+    if holdout and (h or 0) > 0 and obs_in_sample > h:
+        obs_in_sample -= h
+    occ_info = _check_occurrence(
+        data_values[:obs_in_sample], occurrence, silent, holdout, h
+    )
     observed_values = data_values
     # The missing values: filled for the initialisation and skipped by the fit, as R
     data, data_values, y_na_values = _fill_missing(
         data,
         data_values,
         lags,
-        len(data_values) - (h if holdout else 0),
+        obs_in_sample,
     )
     # Without zeros in the (filled) in-sample data the occurrence was switched on
     # unintentionally: R's adam() turns it off (R/adamGeneral.R, otLogical)
@@ -552,10 +559,11 @@ def parameters_checker(
     if (
         occ_info["occurrence_model"]
         and occ_name != "provided"
-        and np.all(np.asarray(data_values)[: occ_info["obs_in_sample"]] != 0)
+        and np.all(np.asarray(data_values)[:obs_in_sample] != 0)
     ):
-        occ_info = _check_occurrence(observed_values, "none", silent, holdout, h)
-    obs_in_sample = occ_info["obs_in_sample"]
+        occ_info = _check_occurrence(
+            observed_values[:obs_in_sample], "none", silent, holdout, h
+        )
     obs_nonzero = occ_info["obs_nonzero"]
     occurrence_model = occ_info["occurrence_model"]
 
@@ -563,7 +571,7 @@ def parameters_checker(
     # X validation
     #####################
     has_xreg, X, xreg_number, xreg_names_from_input = _validate_x(
-        X, obs_all=occ_info["obs_in_sample"]
+        X, obs_all=len(data_values)
     )
 
     #####################

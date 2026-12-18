@@ -310,7 +310,11 @@ test_that("the regressors are estimated and their future values used in the fore
     expect_equal(as.numeric(forecast(fit, h=12)$mean), as.numeric(fit$forecast), tolerance=1e-10);
     expect_equal(as.numeric(forecast(fit, h=12, newdata=unname(xregTest[121:132,]))$mean),
                  as.numeric(fit$forecast), tolerance=1e-10);
-    expect_warning(forecast(fit, h=24), "newdata");
+    # Without newdata, the latest values available: the holdout, then the last in-sample
+    expect_warning(testForecast <- forecast(fit, h=24), "newdata");
+    expect_equal(as.numeric(testForecast$mean),
+                 as.numeric(forecast(fit, h=24, newdata=unname(xregTest[c(121:132,109:120),]))$mean),
+                 tolerance=1e-10);
     expect_equal(sum(pointLik(fit)), as.numeric(logLik(fit)), tolerance=1e-8);
     refit <- tbats(yXreg, model=fit, h=12, holdout=TRUE);
     expect_equal(as.numeric(logLik(refit)), as.numeric(logLik(fit)), tolerance=1e-10);

@@ -235,7 +235,8 @@ def _select_arma_orders(
                 for k in range(1, max_ma[idx] + 1)
                 if k * lag - 1 < len(acf_vals)
             ]
-            if not multiples:
+            # Constant residuals have no autocorrelations: nothing to select, as R
+            if not multiples or np.all(np.isnan([acf_vals[m] for m in multiples])):
                 break
 
             best_k = int(np.argmax([abs(acf_vals[m]) for m in multiples])) + 1
@@ -279,7 +280,8 @@ def _select_arma_orders(
                 for k in range(1, max_ar[idx] + 1)
                 if k * lag - 1 < len(pacf_vals)
             ]
-            if not multiples:
+            # Constant residuals have no autocorrelations: nothing to select, as R
+            if not multiples or np.all(np.isnan([pacf_vals[m] for m in multiples])):
                 break
 
             best_k = int(np.argmax([abs(pacf_vals[m]) for m in multiples])) + 1

@@ -121,6 +121,12 @@ auto.om <- function(data,
         responseName <- paste0(deparse(substitute(data)), collapse="");
         responseName <- make.names(responseName, unique=TRUE);
     }
+    # A constant occurrence (no zeros or zeros only) is the fixed model, as in om()
+    if(any(occurrence!="fixed") && length(unique(yInSample[!is.na(yInSample)]!=0))==1){
+        warning("The occurrence in the data is constant (no zeros or only zeros). ",
+                "Switching to occurrence=\"fixed\".", call.=FALSE);
+        occurrence <- "fixed";
+    }
 
     #### Model flags ####
     etsModel  <- all(model != "NNN");

@@ -184,6 +184,15 @@ omg <- function(data,
 
     dataChecked <- adam_checkData(data, lags, h, holdout, yName, modelDo, formulaA)
     list2env(dataChecked, envir=environment())
+    # A constant occurrence (no zeros or zeros only) is the fixed model, as in om()
+    if(is.null(modelDo_user) && length(unique(yInSample[!yNAValues[1:obsInSample]]!=0))==1) {
+        warning("The occurrence in the data is constant (no zeros or only zeros). ",
+                "Switching to occurrence=\"fixed\".", call.=FALSE);
+        result <- om(data=data, lags=lags, h=h, holdout=holdout, occurrence="fixed",
+                     silent=silent)
+        result$call <- match.call()
+        return(result)
+    }
 
     lossArg <- if(loss == "likelihood") "likelihood" else loss
 

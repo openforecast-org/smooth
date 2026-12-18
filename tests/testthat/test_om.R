@@ -662,3 +662,19 @@ test_that("the inverse odds ratio with the additive error is the odds ratio of t
     expect_equal(as.numeric(logLik(testModel)), as.numeric(logLik(nonOccurrenceModel)), tolerance=1e-6);
     expect_equal(as.vector(fitted(testModel)), 1 - as.vector(fitted(nonOccurrenceModel)), tolerance=1e-6);
 })
+
+test_that("a constant occurrence (no zeros or zeros only) switches to the fixed model with a warning", {
+    for(y in list(c(5,6,7,5,6,7,5,6,7,5,4,6), rep(0,12))){
+        probability <- 1*(y[1]!=0);
+        for(testModel in list(expect_warning(om(y, "MNN", occurrence="odds-ratio"), "constant"),
+                              expect_warning(om(y, "MNN", occurrence="general"), "constant"),
+                              expect_warning(auto.om(y, "MNN"), "constant"),
+                              expect_warning(omg(y), "constant"))){
+            expect_s3_class(testModel, "om");
+            expect_equal(testModel$model, "oETS(ANN)[F]");
+            expect_equal(as.numeric(logLik(testModel)), 0);
+            expect_equal(as.vector(forecast(testModel, h=2)$mean), rep(probability, 2));
+        }
+    }
+    expect_no_warning(om(rep(1,12), occurrence="fixed"));
+})

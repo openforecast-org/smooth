@@ -45,7 +45,9 @@ standard deviation of parameters. If \code{NULL}, it is not used.}
 
 \item{h}{Forecast horizon.}
 
-\item{newdata}{The new data needed in order to produce forecasts.}
+\item{newdata}{The new data needed in order to produce forecasts. Without it, the
+explanatory variables take their latest values available: those of the holdout,
+then the last in-sample ones, with a warning.}
 
 \item{occurrence}{The vector containing the future occurrence variable
 (values in [0,1]), if it is known.}

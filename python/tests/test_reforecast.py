@@ -316,6 +316,6 @@ def test_reforecast_xreg_warns_when_x_missing():
         [np.arange(n, dtype=float) / n, np.cos(2 * np.pi * np.arange(n) / 12)]
     )
     m = ADAM(model="ANN", lags=[12]).fit(AIRPASSENGERS, X=X)
-    with pytest.warns(UserWarning, match="newdata.*fallback"):
+    with pytest.warns(UserWarning, match="X is not provided"):
         fc = m.reforecast(h=6, nsim=10, interval="prediction", seed=0)
     assert fc.mean.shape == (6,)

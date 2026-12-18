@@ -1920,9 +1920,9 @@ class TBATS:
 
     def _future_x(self, h: int, X: Optional[Any]) -> Optional[NDArray]:
         """The future values of the regressors (R's ``adam_xregNewdata``): ``X``,
-        else the holdout, else the regressors forecast by ADAM with a warning. The
-        dummies of the outliers are zero: not forecast, and added to ``X`` when it
-        lacks them."""
+        else the latest values available, those of the holdout and then the last
+        in-sample ones, with a warning. The dummies of the outliers are zero: not
+        taken from the data, and added to ``X`` when it lacks them."""
         xreg = self._best["struct"]["xreg"]
         if xreg is None or h <= 0:
             return None
@@ -1963,22 +1963,15 @@ class TBATS:
         holdout = xreg["future"] if self.holdout else None
         if holdout is not None and holdout.shape[0] >= h:
             return holdout[:h].copy()
-        from smooth.adam_general.core.adam import ADAM
-
         if others:
             warnings.warn(
-                "X is not provided. Predicting the explanatory variables based on "
-                "what I have in-sample.",
+                "X is not provided. Using last h in-sample observations instead.",
                 stacklevel=3,
             )
         known = np.zeros((0, len(names))) if holdout is None else holdout
-        h_needed = h - known.shape[0]
-        forecasts = np.zeros((h_needed, len(names)))
-        for i in others:
-            forecasts[:, i] = np.asarray(
-                ADAM().fit(xreg["data"][:, i]).predict(h=h_needed).mean, dtype=float
-            )
-        return np.vstack([known, forecasts])
+        last = xreg["data"][known.shape[0] - h :].copy()
+        last[:, dummies] = 0
+        return np.vstack([known, last])
 
     def _pull_back(self, parameters: NDArray, point: NDArray) -> NDArray:
         """The point of the segment from the estimates to ``point`` that is the

@@ -294,8 +294,7 @@ def _forecast_measurement(
     """The measurement matrix of the horizon, with the values of the regressors in
     their columns, shared by the point forecasts and the intervals: the new values,
     else those of the holdout followed by the last in-sample ones, as R's
-    adam_xregNewdata() with a data frame (with a matrix, R forecasts the regressors
-    beyond the holdout)."""
+    adam_xregNewdata()."""
     new_xreg = explanatory_checked.get("new_xreg") if explanatory_checked else None
     if not explanatory_checked or not explanatory_checked.get("xreg_model"):
         return model_prepared

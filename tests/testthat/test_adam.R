@@ -956,19 +956,21 @@ test_that("reforecast keeps the paths of a draw on its own profile and persisten
     expect_equal(paths[,,2], matrix(201:203, h, 2));
 });
 
-# Without newdata, each regressor is forecast by adam() into its own column
-test_that("the regressors forecast without newdata land in their own columns", {
+# Without newdata, the regressors take their latest values, those of the holdout and then
+# the last in-sample ones, whatever the class of the data, with a warning beyond the holdout
+test_that("the regressors without newdata take their latest values", {
     set.seed(41);
     x1 <- rnorm(120, 10, 2);
     x2 <- 50+cumsum(rnorm(120));
     data <- cbind(y=100+3*x1+cumsum(rnorm(120)), x1=x1, x2=x2);
-    fit <- adam(data, "ANN", formula=y~x1+x2);
-    forecasted <- suppressWarnings(forecast(fit, h=5));
-    x1Forecast <- adam(data[,"x1"], h=5, silent=TRUE)$forecast;
-    x2Forecast <- adam(data[,"x2"], h=5, silent=TRUE)$forecast;
-    expect_equal(as.numeric(forecasted$mean),
-                 as.numeric(fit$states[nrow(fit$states),"level"] + fit$initial$xreg[["x1"]]*x1Forecast +
-                                fit$initial$xreg[["x2"]]*x2Forecast), tolerance=1e-10);
+    for(dataUsed in list(data, as.data.frame(data))){
+        fit <- adam(dataUsed, "ANN", formula=y~x1+x2, h=5, holdout=TRUE);
+        expect_no_warning(forecast(fit, h=5));
+        expect_warning(forecasted <- forecast(fit, h=7), "newdata is not provided");
+        expect_equal(as.numeric(forecasted$mean),
+                     as.numeric(forecast(fit, h=7, newdata=data[c(116:120,114:115),])$mean),
+                     tolerance=1e-10);
+    }
 });
 
 test_that("a named B is matched by name, not by position", {

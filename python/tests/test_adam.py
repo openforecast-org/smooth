@@ -2105,7 +2105,8 @@ def test_the_checks_leave_the_holdout_out(y, h, model, occurrence):
 
 
 # Without new values the forecast of a holdout model takes the regressors of the
-# holdout, then the last in-sample ones, as R's adam_xregNewdata() with a data frame:
+# holdout, then the last in-sample ones, as R's adam_xregNewdata(), with a warning
+# beyond the holdout:
 # it took them as ones, as the model counted h observations more than the data, and
 # from the end of the holdout. R: m <- adam(data.frame(y, x), "ANN", regressors="use",
 # h=5, holdout=TRUE), forecast(m, h=k)$mean, with the same x and y
@@ -2126,8 +2127,12 @@ def test_the_forecast_of_the_holdout_takes_the_regressors(k):
     X = (10 + 3 * np.sin(t)).reshape(-1, 1)
     y = 5 + 1.5 * X.ravel() + np.cos(1.7 * t)
     model = ADAM(model="ANN", regressors="use", holdout=True, h=5).fit(y, X=X)
-    forecast = np.asarray(model.predict(h=k).mean, dtype=float)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        forecast = np.asarray(model.predict(h=k).mean, dtype=float)
     assert forecast == pytest.approx(_HOLDOUT_REGRESSORS_R[:k], rel=1e-6)
+    warned = [w for w in caught if "X is not provided" in str(w.message)]
+    assert len(warned) == (k > 5)
 
 
 # The intervals by reforecast() take the same rows: they took the last k rows of X,

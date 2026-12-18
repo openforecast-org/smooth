@@ -3953,6 +3953,18 @@ class ADAM:
                 full = np.zeros((new_xreg.shape[0], len(names)))
                 full[:, others] = new_xreg
                 new_xreg = full
+        elif self._explanatory.get("xreg_model"):
+            # The latest values beyond the holdout, with a warning, as R
+            names = list(self._explanatory.get("xreg_names") or [])
+            known = (
+                len(self._explanatory["xreg_data"])
+                - self._observations["obs_in_sample"]
+            )
+            if known < h and any(not OUTLIER_NAMES.match(n) for n in names):
+                warnings.warn(
+                    "X is not provided. Using last h in-sample observations instead.",
+                    stacklevel=2,
+                )
         self._set_new_xreg(new_xreg)
 
         # Validate prediction inputs and prepare data for forecasting. A scale model
@@ -6932,21 +6944,20 @@ class ADAM:
             others = [i for i in range(len(names)) if i not in dummies]
             if X is None:
                 # Those of the holdout, then the last in-sample ones, as R's
-                # adam_xregNewdata() with a data frame
+                # adam_xregNewdata()
                 xreg_in = np.asarray(self._explanatory["xreg_data"], dtype=float)
+                n_in = int(self._observations["obs_in_sample"])
+                holdout = xreg_in[n_in : n_in + h]
                 if xreg_in.shape[0] >= h:
-                    n_in = int(self._observations["obs_in_sample"])
-                    holdout = xreg_in[n_in : n_in + h]
                     last = xreg_in[n_in - (h - len(holdout)) : n_in]
                     new_xreg = np.vstack([holdout, last])
                 else:
                     new_xreg = np.tile(xreg_in[-1:], (h, 1))
                 new_xreg[:, dummies] = 0
-                if others:
+                if others and len(holdout) < h:
                     warnings.warn(
-                        "newdata (X) not provided to reforecast for an xreg "
-                        "model; using the last h in-sample xreg rows as a "
-                        "fallback (matches R's behaviour).",
+                        "X is not provided. Using last h in-sample observations "
+                        "instead.",
                         stacklevel=2,
                     )
             else:

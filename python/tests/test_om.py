@@ -660,3 +660,24 @@ def test_the_regressors_start_from_the_indicator_on_all_observations(occurrence,
         side["explanatory"]["xreg_model_initials"][0]["initial_xreg"].ravel(),
         expected / 2,
     )
+
+
+@pytest.mark.parametrize("y", [[5, 6, 7, 5, 6, 7, 5, 6, 7, 5, 4, 6], [0] * 12])
+def test_constant_occurrence_switches_to_fixed(y):
+    """No zeros or zeros only: the fixed OM with a warning, as R."""
+    from smooth import OMG, AutoOM
+
+    y = np.array(y, dtype=float)
+    for model in (
+        OM("MNN", occurrence="odds-ratio"),
+        AutoOM("MNN"),
+        OMG(),
+    ):
+        with pytest.warns(UserWarning, match="constant"):
+            fitted = model.fit(y)
+        assert isinstance(fitted, OM)
+        assert fitted.model_name == "oETS(ANN)[F]"
+        assert float(fitted.loglik) == 0
+        np.testing.assert_array_equal(
+            np.asarray(fitted.predict(h=2).mean).ravel(), [float(y[0] != 0)] * 2
+        )

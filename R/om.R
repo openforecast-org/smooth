@@ -154,6 +154,15 @@ om <- function(data,
     # multi-element formal default at that point, downstream match.arg
     # calls (notably omg.R's `match.arg(regressorsB)`) will fail.
     regressors <- match.arg(regressors);
+    # Without zeros or with zeros only the probability of occurrence is constant: the
+    # fixed model, as adam() switches its occurrence model off
+    if(occurrence!="fixed" && is.null(modelDo_user) &&
+       with(suppressWarnings(adam_checkData(data, lags, h, holdout, "y", "estimate", formula)),
+            length(unique(yInSample[!yNAValues[1:obsInSample]]!=0))==1)){
+        warning("The occurrence in the data is constant (no zeros or only zeros). ",
+                "Switching to occurrence=\"fixed\".", call.=FALSE);
+        occurrence <- "fixed";
+    }
     if(occurrence == "auto") {
         result <- auto.om(data=data, model=model, lags=lags, orders=orders,
                           formula=formula, regressors=regressors,

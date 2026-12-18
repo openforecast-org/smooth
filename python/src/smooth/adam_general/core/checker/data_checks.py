@@ -395,3 +395,21 @@ def _calculate_ot_logical(
                 result["y_forecast_index"] = None
 
     return result
+
+
+def _occurrence_is_constant(y, h=0, holdout=False):
+    """Whether the observed in-sample values have no zeros or zeros only, with a
+    warning: the occurrence is constant, and the occurrence models switch to the
+    fixed one, as R's om(), omg() and auto.om()."""
+    values = np.asarray(y, dtype=float).ravel()
+    if holdout and h and len(values) > h:
+        values = values[:-h]
+    occurred = values[~np.isnan(values)] != 0
+    constant = occurred.size > 0 and bool(occurred.all() or not occurred.any())
+    if constant:
+        warnings.warn(
+            "The occurrence in the data is constant (no zeros or only zeros). "
+            'Switching to occurrence="fixed".',
+            stacklevel=3,
+        )
+    return constant

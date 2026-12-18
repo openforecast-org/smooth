@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
 
+from smooth.adam_general.core.checker.data_checks import _occurrence_is_constant
 from smooth.adam_general.core.creator import initialiser
 from smooth.adam_general.core.estimator.optimization import (
     _configure_optimizer,
@@ -184,7 +185,13 @@ class OMG:
     # Public API
     # ---------------------------------------------------------------------
 
-    def fit(self, y: NDArray, X: Optional[NDArray] = None) -> "OMG":
+    def fit(self, y: NDArray, X: Optional[NDArray] = None) -> Union["OMG", OM]:
+        # A constant occurrence (no zeros or zeros only) is the fixed OM, as R's omg()
+        if _occurrence_is_constant(y, self.h, self.holdout):
+            fixed = OM(
+                occurrence="fixed", lags=self.lags, h=self.h, holdout=self.holdout
+            )
+            return fixed.fit(y)
         self._start_time = time.time()
         self._fi_cache = None
 

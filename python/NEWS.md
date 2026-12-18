@@ -11,6 +11,8 @@ Changes:
 * The docstrings of `ADAM` and `TBATS` say that `initial="gradient"` with `loss="MAE"`, `"HAM"` or the likelihood of `dlaplace`, `ds` or `dgnorm` solves for the initial states by iteratively reweighted least squares, only approximately, so that the loss is sensitive to the rounding of the data (up to 1e-4 relative for a change of 1e-14), and recommend backcasting with these losses (#449).
 * The docstring of `ADAM.fit()` (and `ES.fit()`) says that missing values (NaN) are supported, as in R: they are filled for the initialisation only and skipped by the fit and the likelihood; it said that they were not supported in Python.
 
+* Without `X`, the regressors of `TBATS.predict()` take their latest values available, those of the holdout and then the last in-sample ones, with a warning, as `ADAM` and R: they were forecast by `ADAM`.
+* `OM`, `AutoOM` and `OMG` switch to `occurrence="fixed"` with a warning on data without zeros or with zeros only, where the probability of occurrence is constant, as R: `OMG.fit()` returns the fixed `OM` there.
 Bugfixes:
 * With `holdout=True`, the checks before the fit of `ADAM`, `ES` and `AutoADAM` (the occurrence of data without zeros, the multiplicative models, the pool and the level of small samples) included the holdout, so the model could differ from that of the in-sample part, and an in-sample of zeros raised a `ValueError` (#459). They see the in-sample values only, as in R.
 * Without new values of the regressors, a holdout model of `ADAM`, `ES` or `MSARIMA` forecast with the wrong regressor rows (ones in the point forecasts and their intervals, the last rows of the data in `reforecast()` and the `"confidence"` and `"complete"` intervals). It takes those of the holdout, then the last in-sample ones, as R does with a data frame.
@@ -18,6 +20,8 @@ Bugfixes:
 * A pure dynamic regression (`ADAM(model="NNN", regressors="adapt")`) failed: its intercept is the state `X.Intercept.`, as in R, and `predict()` and `reapply()` keep it.
 * `make_names()` gives `X.Intercept.` for `(Intercept)`, as R's `make.names()`: it prepended the `X` after replacing the invalid characters.
 * `aic` and `bic` of a model with an occurrence model count the parameters of the occurrence model, as R (`aicc` and `bicc` did). The print of such a model shows its occurrence type and the mixture distribution, as R's `print.adam()` and `summary()`.
+* The log-likelihood of the fixed `OM` was NaN on data without zeros (0*log(0)), and the fixed `OM` on zeros only had the probability 1: it is 0, as R.
+* The ARIMA order screen failed on constant residuals, which have no autocorrelations: it stops there, as R.
 * On a sample with one or two non-zero values and missing values, the preset level of the demand sizes of `ADAM` was the mean of the non-zero values and of the fill of the missing ones (a forecast of -66.6 for a single sale of 4 after three missing values): it is the mean of the observed non-zero values, as R (#457).
 * The occurrence model of `ADAM` took `initial="provided"` on such a sample, and estimated its initial instead of backcasting it: it takes the `initial` the user asked for, as R now does (#456), and the forecasts of the occurrence models agree with R's.
 * The intervals of `confint()` (`ADAM`, `OM`, `OMG`, `TBATS`) took the upper quantile of Student's t with n+k degrees of freedom and the lower one with n-k, as R did: both take the degrees of freedom of the de-biased scale, as `sigma`, and in R.

@@ -17,6 +17,7 @@ from smooth.adam_general.core.checker.arima_checks import (
     _R_ORDERS,
     resolve_arima_orders,
 )
+from smooth.adam_general.core.checker.data_checks import _occurrence_is_constant
 from smooth.adam_general.core.estimator.arima_selector import arima_selector
 from smooth.adam_general.core.om import OM, _check_om_loss
 from smooth.adam_general.core.omg import OMG
@@ -253,6 +254,11 @@ class AutoOM:
             the total selection time in seconds.
         """
         start = time.time()
+        # A constant occurrence (no zeros or zeros only) is the fixed model, as OM
+        if any(occ != "fixed" for occ in self.occurrence) and _occurrence_is_constant(
+            y, self.h, self.holdout
+        ):
+            self.occurrence = ["fixed"]
         best_ic = float("inf")
         best_model: Optional[Union[OM, OMG]] = None
 

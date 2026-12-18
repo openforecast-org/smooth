@@ -35,6 +35,7 @@ from numpy.typing import NDArray
 
 from smooth.adam_general.core.adam import ADAM
 from smooth.adam_general.core.checker.arima_checks import resolve_arima_orders
+from smooth.adam_general.core.checker.data_checks import _occurrence_is_constant
 from smooth.adam_general.core.creator import (
     architector,
     creator,
@@ -682,6 +683,14 @@ class OM(ADAM):
     # ------------------------------------------------------------------
 
     def fit(self, y: NDArray, X: Optional[NDArray] = None):
+        # Without zeros or with zeros only the probability of occurrence is
+        # constant: the fixed model, as ADAM switches its occurrence model off
+        h, holdout = getattr(self, "h", 0), getattr(self, "holdout", False)
+        if self._om_occurrence != "fixed" and _occurrence_is_constant(y, h, holdout):
+            fixed = OM(occurrence="fixed", lags=self.lags, h=h, holdout=holdout).fit(y)
+            vars(self).clear()
+            vars(self).update(vars(fixed))
+            return self
         if getattr(self, "arima_select", False):
             from smooth.adam_general.core.auto_om import AutoOM
 
@@ -1743,10 +1752,15 @@ class OM(ADAM):
         initialisation, which needs a value there, takes the occurrence rate of the
         observed ones (as R's om()).
         """
-        ot = np.asarray(self._observations["ot"], dtype=np.float64)
         missing = self._observations.get("y_na_values")
+        y = np.asarray(self._observations["y_in_sample"], dtype=np.float64)
         if missing is None:
-            missing = np.zeros(len(ot), dtype=bool)
+            missing = np.zeros(len(y), dtype=bool)
+        missing = np.asarray(missing[: len(y)], dtype=bool)
+        # The indicator of the data, as R's om(): the checker sets it to ones on
+        # zeros only, when ADAM has no occurrence to model
+        self._observations["ot_logical"] = (y != 0) & ~missing
+        ot = self._observations["ot_logical"].astype(np.float64)
         ot_fit = ot.copy()
         if np.any(missing):
             ot = ot.copy()

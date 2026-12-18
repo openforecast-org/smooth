@@ -87,7 +87,8 @@
 #' rows beyond it give the future values for the forecast stored in the model (\code{h}).
 #' They enter the model in the space of the Box-Cox transformed data, as in the ETSX of
 #' \link[smooth]{adam}. Factors should be converted into dummy variables. The future
-#' values for \code{forecast()} are taken from its \code{newdata}. The observations
+#' values for \code{forecast()} are taken from its \code{newdata}, else the latest
+#' values available, as in \link[smooth]{forecast.adam}. The observations
 #' with a missing value of a regressor are dropped (gaps of \code{y}, with a
 #' warning), and their fitted values are \code{NA}; the future values cannot be missing.
 #' @param regressors How to treat the explanatory variables: \code{"use"} them as

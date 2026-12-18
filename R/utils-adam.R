@@ -5092,7 +5092,12 @@ adam_arimaSelector <- function(data, model, lags, arMax, iMax, maMax,
                     cat("\b");
                     cat(mSymbols[m]);
                 }
-                acfValues <- acf(residuals(bestModel), lag.max=max((maMax*lags)[i]*2,obsInSample/2)+1, plot=FALSE)$acf[-1];
+                acfValues <- acf(residuals(bestModel), lag.max=max((maMax*lags)[i]*2,obsInSample/2)+1, plot=FALSE,
+                                 na.action=na.pass)$acf[-1];
+                # Constant or missing residuals have no autocorrelations: nothing to select
+                if(all(is.na(acfValues[c(1:maMax[i])*lags[i]]))){
+                    break;
+                }
                 maTest[i] <- which.max(abs(acfValues[c(1:maMax[i])*lags[i]]));
 
                 testModel <- try(do.call(fitter,
@@ -5126,7 +5131,12 @@ adam_arimaSelector <- function(data, model, lags, arMax, iMax, maMax,
                     cat("\b");
                     cat(mSymbols[m]);
                 }
-                pacfValues <- pacf(residuals(bestModel), lag.max=max((arMax*lags)[i]*2,obsInSample/2)+1, plot=FALSE)$acf;
+                pacfValues <- pacf(residuals(bestModel), lag.max=max((arMax*lags)[i]*2,obsInSample/2)+1, plot=FALSE,
+                                   na.action=na.pass)$acf;
+                # Constant or missing residuals have no autocorrelations: nothing to select
+                if(all(is.na(pacfValues[c(1:arMax[i])*lags[i]]))){
+                    break;
+                }
                 arTest[i] <- which.max(abs(pacfValues[c(1:arMax[i])*lags[i]]));
 
                 testModel <- try(do.call(fitter,

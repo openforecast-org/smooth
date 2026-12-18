@@ -985,7 +985,8 @@ om <- function(data,
         if(is.null(res$logLikADAMValue) || loss != "likelihood"){
             ot_vec   <- otFit[otObserved];
             yfit_vec <- as.numeric(yFitted)[otObserved];
-            ll <- sum(ot_vec * log(yfit_vec) + (1 - ot_vec) * log(1 - yfit_vec));
+            # The probability of what was observed: 0 * log(0) would be NaN on all ones
+            ll <- sum(log(ifelse(ot_vec==1, yfit_vec, 1 - yfit_vec)));
             res$logLikADAMValue <- ll;
         }
 

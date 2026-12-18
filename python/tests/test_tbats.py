@@ -444,8 +444,18 @@ def test_the_regressors_are_estimated_and_used_in_the_forecasts(xreg_fit, xreg_d
     np.testing.assert_allclose(
         np.asarray(xreg_fit.predict(h=12, X=future).mean), forecast, rtol=1e-12
     )
+    # Without X, the latest values available: the holdout, then the last in-sample
     with pytest.warns(UserWarning, match="X is not provided"):
-        xreg_fit.predict(h=24)
+        latest = xreg_fit.predict(h=24)
+    np.testing.assert_allclose(
+        np.asarray(latest.mean),
+        np.asarray(
+            xreg_fit.predict(
+                h=24, X=X.to_numpy()[[*range(120, 132), *range(108, 120)]]
+            ).mean
+        ),
+        rtol=1e-12,
+    )
     assert np.sum(xreg_fit.point_lik()) == pytest.approx(xreg_fit.loglik, rel=1e-8)
     assert np.all(np.isfinite(xreg_fit.vcov().to_numpy()))
     bootstrap = xreg_fit.coefbootstrap(nsim=3, seed=41)
@@ -772,7 +782,8 @@ def test_the_values_taken_from_a_fit_and_provided_reproduce_its_loss(air):
             "level": model.initial_value["level"],
             "trend": model.initial_value["trend"],
             "seasonal": [
-                np.r_[rows["sin"], rows["cos"]] for _, rows in seasonal.groupby("period")
+                np.r_[rows["sin"], rows["cos"]]
+                for _, rows in seasonal.groupby("period")
             ],
             "arma": model.initial_value["arma"],
         },
@@ -1023,7 +1034,9 @@ def test_the_scale_model_of_tbats():
     )
     assert widths.max() / widths.min() > 2
     # With an occurrence model: the scale model shares it, the zeros take the entropy
-    sizes = np.exp(2 + 0.4 * np.sin(2 * np.pi * times / 24) + rng.normal(0, 0.05 * sigma))
+    sizes = np.exp(
+        2 + 0.4 * np.sin(2 * np.pi * times / 24) + rng.normal(0, 0.05 * sigma)
+    )
     intermittent = sizes * rng.binomial(1, 0.7, len(times))
     fit = TBATS(lags=[1, 24], occurrence="odds-ratio", orders=ORDERS0).fit(intermittent)
     loglik = fit.loglik

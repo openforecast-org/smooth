@@ -52,6 +52,7 @@ from smooth.adam_general.core.utils.om_cost import om_cf, om_link_function
 from smooth.adam_general.core.utils.printing import (
     _build_model_name,
     _compute_forecast_errors,
+    decorate_occurrence_name,
 )
 from smooth.adam_general.core.utils.utils import (
     SMOOTHER_DEFAULT,
@@ -312,7 +313,7 @@ def om_preparator(
     if loss != "likelihood":
         with np.errstate(invalid="ignore", divide="ignore"):
             bernoulli_ll = float(
-                np.sum(ot_arr * np.log(p_fitted) + (1 - ot_arr) * np.log(1 - p_fitted))
+                np.sum(np.log(np.where(ot_arr == 1, p_fitted, 1 - p_fitted)))
             )
         adam_estimated["log_lik_adam_value"]["value"] = bernoulli_ll
 
@@ -1366,10 +1367,12 @@ class OM(ADAM):
         p = self._initials["initial_level"]
         ot_logical = self._observations["ot_logical"]
         observed = ~np.isnan(self._observations["ot_fit"])
+        # The probability of what was observed: 0 * log(0) would be NaN on all ones
+        ones, zeros = ot_logical.sum(), (~ot_logical & observed).sum()
         with np.errstate(divide="ignore"):
             ll = float(
-                np.log(p) * ot_logical.sum()
-                + np.log(1.0 - p) * (~ot_logical & observed).sum()
+                (np.log(p) * ones if ones else 0.0)
+                + (np.log(1.0 - p) * zeros if zeros else 0.0)
             )
 
         n_param_estimated = 1  # The level
@@ -1436,6 +1439,12 @@ class OM(ADAM):
                 f"{self._model_type['error_type']}{t}{self._model_type['season_type']}"
             )
         self.model = _build_model_name(self, prefix="o")
+        # Without zeros the fit switches the occurrence off; the name keeps the type of
+        # the model, as R's om()
+        if self._occurrence.get("occurrence") in ("n", "none"):
+            self.model = decorate_occurrence_name(
+                self.model, {"occurrence": self._om_occurrence}, prefix="o"
+            )
 
     def _auto_predict_om(self):
         h = getattr(self, "h", None)

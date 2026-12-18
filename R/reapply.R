@@ -17,7 +17,9 @@
 #' @param object Model estimated using one of the functions of smooth package.
 #' @param nsim Number of paths to generate (number of simulations to do).
 #' @param h Forecast horizon.
-#' @param newdata The new data needed in order to produce forecasts.
+#' @param newdata The new data needed in order to produce forecasts. Without it, the
+#' explanatory variables take their latest values available: those of the holdout,
+#' then the last in-sample ones, with a warning.
 #' @param type The type of covariance matrix of parameters to use for the
 #' refitting. One of \code{"opg"} (the default, the OPG / BHHH estimator
 #' \eqn{J=\sum_t s_t s_t'} built from the per-observation scores, positive

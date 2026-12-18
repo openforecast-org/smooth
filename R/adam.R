@@ -5616,8 +5616,9 @@ adam_forecastRegression <- function(object, h, newdata, occurrence, interval, le
 
 
 # The future values of the explanatory variables of an adam model for h steps ahead,
-# as a matrix with a column per variable: newdata, else the holdout, else the
-# variables forecast by adam() (adam_xregForecast) with a warning
+# as a matrix with a column per variable: newdata, else the latest values available,
+# those of the holdout and then the last in-sample ones, with a warning, whatever the
+# class of the data (the variables are not forecast)
 # The names of the dummies of the outliers: outlier1, outlier1Lag1, outlier1Lead1, ...
 adam_outlierPattern <- "^outlier[0-9]+(Lag1|Lead1)?$";
 
@@ -5630,27 +5631,14 @@ adam_xregNewdata <- function(object, h, newdata){
     # The newdata is not provided
     if(is.null(newdata) && ((!is.null(object$holdout) && nrow(object$holdout)<h) ||
                             is.null(object$holdout))){
-        # Salvage what data we can (if there is something)
+        # The latest values available: those of the holdout, then the last in-sample ones
+        xreg <- tail(object$data,h);
+        hNeeded <- h;
         if(!is.null(object$holdout)){
             hNeeded <- h-nrow(object$holdout);
-            xreg <- tail(object$data,h);
             xreg[1:nrow(object$holdout),] <- object$holdout;
         }
-        else{
-            hNeeded <- h;
-            xreg <- tail(object$data,h);
-        }
-
-        forecastNeeded <- any(!(xregNames %in% outlierNames));
-        if(is.matrix(xreg)){
-            if(forecastNeeded){
-                warning("The newdata is not provided.",
-                        "Predicting the explanatory variables based on what I have in-sample.",
-                        call.=FALSE);
-            }
-            xreg <- adam_xregForecast(object, xreg, hNeeded, outlierNames);
-        }
-        else if(forecastNeeded){
+        if(any(!(xregNames %in% outlierNames))){
             warning("The newdata is not provided. Using last h in-sample observations instead.",
                     call.=FALSE);
         }
@@ -5743,18 +5731,6 @@ adam_xregNewdata <- function(object, h, newdata){
     return(newdata);
 }
 
-# The future values of the explanatory variables in a matrix xreg (the columns of the
-# data), when newdata is missing: each variable but the response and the dummies of the
-# outliers forecast by adam() into the last hNeeded rows
-adam_xregForecast <- function(object, xreg, hNeeded, outlierNames=NULL){
-    responseName <- all.vars(formula(object))[1];
-    rows <- nrow(xreg)-hNeeded+seq_len(hNeeded);
-    for(variable in setdiff(colnames(xreg), c(responseName, outlierNames))){
-        xreg[rows,variable] <- adam(object$data[,variable], h=hNeeded, silent=TRUE)$forecast;
-    }
-    return(xreg);
-}
-
 #' Forecasting time series using smooth functions
 #'
 #' Function produces conditional expectation (point forecasts) and prediction
@@ -5772,7 +5748,9 @@ adam_xregForecast <- function(object, xreg, hNeeded, outlierNames=NULL){
 #' interval or only \code{"upper"}, or \code{"lower"}.
 #' @param ...  Other arguments passed to \code{reforecast()}, or \code{predict()}
 #' functions.
-#' @param newdata The new data needed in order to produce forecasts.
+#' @param newdata The new data needed in order to produce forecasts. Without it, the
+#' explanatory variables take their latest values available: those of the holdout,
+#' then the last in-sample ones, with a warning.
 #' @param nsim Number of iterations to do in cases of \code{interval="simulated"},
 #' \code{interval="prediction"} (for mixed and multiplicative model),
 #' \code{interval="confidence"} and \code{interval="complete"}.

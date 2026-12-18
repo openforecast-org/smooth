@@ -627,8 +627,8 @@ the fits, zero over the horizon, and `regressors` becomes `outliers`, as `auto.a
 does: `"use"`, or `"select"` for the regressors of `xreg`, whose selection keeps the
 dummies (an adaptive dummy makes no sense). A model reused with `model=` has them among
 its regressors. The forecasts need their future values, as for any regressor: the
-holdout, `newdata`, or else they are forecast by `adam()` with a warning (as in
-`auto.adam()`).
+holdout, `newdata`, or else the latest values available, the holdout then the last
+in-sample ones, with a warning (as in `adam()`).
 
 ## S. The scale model: `sm()` (October 2026)
 

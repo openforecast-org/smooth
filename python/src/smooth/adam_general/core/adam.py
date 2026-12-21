@@ -3799,8 +3799,9 @@ class ADAM:
         h : int
             Forecast horizon (number of steps to forecast).
         X : Optional[NDArray], default=None
-            Exogenous variables for the forecast period.
-            Ensure that X covers the entire forecast horizon ``h``.
+            Exogenous variables for the forecast period. With fewer rows than
+            ``h``, the last values are repeated, and with more, the last ``h``
+            rows are taken, with a warning, as R.
         interval : str, default="none"
             Type of prediction interval to construct:
 
@@ -6796,8 +6797,8 @@ class ADAM:
             Forecast horizon. ``h<=0`` returns fitted-period CIs from
             :meth:`reapply`.
         X : array-like, optional
-            Future exogenous regressors (xreg). Phase 2 raises
-            ``NotImplementedError`` if the fitted model has xreg.
+            Future exogenous regressors (xreg), with their rows taken as in
+            :meth:`predict`.
         occurrence : array-like, optional
             Future occurrence probabilities. Phase 2 raises
             ``NotImplementedError`` if the fitted model has an
@@ -6982,11 +6983,23 @@ class ADAM:
                 columns = self._explanatory.get("xreg_columns")
                 if columns is not None and new_xreg.shape[1] != xreg_number:
                     new_xreg = new_xreg[:, columns]
+                # The last values repeated, or the last h of them, with a warning,
+                # as R's adam_xregNewdata()
                 if new_xreg.shape[0] < h:
+                    warnings.warn(
+                        f"X has {new_xreg.shape[0]} observations, while {h} are "
+                        "needed. Using the last available values as future ones.",
+                        stacklevel=2,
+                    )
                     pad = np.tile(new_xreg[-1:], (h - new_xreg.shape[0], 1))
                     new_xreg = np.vstack([new_xreg, pad])
                 elif new_xreg.shape[0] > h:
-                    new_xreg = new_xreg[:h, :]
+                    warnings.warn(
+                        f"X has {new_xreg.shape[0]} observations, while only {h} "
+                        f"are needed. Using the last {h} of them.",
+                        stacklevel=2,
+                    )
+                    new_xreg = new_xreg[-h:, :]
             arr_wt[:, xreg_col_lo:xreg_col_hi, :] = new_xreg[:, :, np.newaxis]
 
         # Forecast-step index lookup (R: ``adamProfileCreator(..., obsInSample+h)``)

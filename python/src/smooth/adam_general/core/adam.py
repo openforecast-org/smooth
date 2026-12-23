@@ -31,6 +31,7 @@ from smooth.adam_general.core.utils.utils import (
     SMOOTHER_DEFAULT,
     SmootherType,
     _log_r,
+    _xreg_rows,
     make_names,
     observed_mask,
     resolve_smoother,
@@ -6983,23 +6984,7 @@ class ADAM:
                 columns = self._explanatory.get("xreg_columns")
                 if columns is not None and new_xreg.shape[1] != xreg_number:
                     new_xreg = new_xreg[:, columns]
-                # The last values repeated, or the last h of them, with a warning,
-                # as R's adam_xregNewdata()
-                if new_xreg.shape[0] < h:
-                    warnings.warn(
-                        f"X has {new_xreg.shape[0]} observations, while {h} are "
-                        "needed. Using the last available values as future ones.",
-                        stacklevel=2,
-                    )
-                    pad = np.tile(new_xreg[-1:], (h - new_xreg.shape[0], 1))
-                    new_xreg = np.vstack([new_xreg, pad])
-                elif new_xreg.shape[0] > h:
-                    warnings.warn(
-                        f"X has {new_xreg.shape[0]} observations, while only {h} "
-                        f"are needed. Using the last {h} of them.",
-                        stacklevel=2,
-                    )
-                    new_xreg = new_xreg[-h:, :]
+                new_xreg = _xreg_rows(new_xreg, h, stacklevel=3)
             arr_wt[:, xreg_col_lo:xreg_col_hi, :] = new_xreg[:, :, np.newaxis]
 
         # Forecast-step index lookup (R: ``adamProfileCreator(..., obsInSample+h)``)

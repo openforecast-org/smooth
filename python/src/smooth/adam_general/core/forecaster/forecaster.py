@@ -5,7 +5,11 @@ import pandas as pd
 
 # Note: adam_cpp instance is passed to functions that need C++ integration
 # The adamCore object is created in architector() and passed through the pipeline
-from smooth.adam_general.core.utils.utils import OUTLIER_NAMES, observed_mask
+from smooth.adam_general.core.utils.utils import (
+    OUTLIER_NAMES,
+    _xreg_rows,
+    observed_mask,
+)
 
 from ._helpers import (
     _prepare_lookup_table,
@@ -315,22 +319,7 @@ def _forecast_measurement(
     if new_xreg is None:
         mat_wt[:, dummies] = 0
     else:
-        # The last values repeated, or the last h of them, as R's adam_xregNewdata()
-        if new_xreg.shape[0] < h:
-            warnings.warn(
-                f"X has {new_xreg.shape[0]} observations, while {h} are needed. "
-                "Using the last available values as future ones.",
-                stacklevel=5,
-            )
-            pad = np.repeat(new_xreg[-1:], h - new_xreg.shape[0], axis=0)
-            new_xreg = np.vstack([new_xreg, pad])
-        elif new_xreg.shape[0] > h:
-            warnings.warn(
-                f"X has {new_xreg.shape[0]} observations, while only {h} are "
-                f"needed. Using the last {h} of them.",
-                stacklevel=5,
-            )
-            new_xreg = new_xreg[-h:]
+        new_xreg = _xreg_rows(new_xreg, h, stacklevel=6)
         xreg_end = xreg_start + explanatory_checked["xreg_number"]
         mat_wt[:, xreg_start:xreg_end] = new_xreg
     return {**model_prepared, "measurement_forecast": mat_wt}

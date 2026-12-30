@@ -99,7 +99,7 @@ Generate forecasts. Returns `ForecastResult`.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `h` | `int` | — | Forecast horizon |
-| `X` | `NDArray \| None` | `None` | Future regressors, shape `(h, n_features)` |
+| `X` | `NDArray \| None` | `None` | Future regressors, shape `(h, n_features)`; with other rows, the last values are repeated or the last `h` rows taken, with a warning |
 | `interval` | `str` | `"none"` | Interval type: `"none"`, `"prediction"`, `"simulated"`, `"approximate"` |
 | `level` | `float \| list[float]` | `0.95` | Confidence level(s) for intervals |
 | `side` | `str` | `"both"` | `"both"`, `"upper"`, or `"lower"` |

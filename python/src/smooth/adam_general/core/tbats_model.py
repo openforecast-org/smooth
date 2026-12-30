@@ -27,6 +27,7 @@ from smooth.adam_general.core.utils.utils import (
     _exp_r,
     _log_r,
     _sum_r,
+    _xreg_rows,
     scale_debias,
     xreg_selector,
 )
@@ -1944,22 +1945,7 @@ class TBATS:
                     full = np.zeros((values.shape[0], len(names)))
                     full[:, others] = values
                     values = full
-            if values.shape[0] < h:
-                warnings.warn(
-                    f"X has {values.shape[0]} observations, while {h} are needed. "
-                    "Using the last available values as future ones.",
-                    stacklevel=3,
-                )
-                pad = np.repeat(values[-1:], h - values.shape[0], axis=0)
-                values = np.vstack([values, pad])
-            elif values.shape[0] > h:
-                warnings.warn(
-                    f"X has {values.shape[0]} observations, while only {h} are "
-                    f"needed. Using the last {h} of them.",
-                    stacklevel=3,
-                )
-                values = values[-h:]
-            return values
+            return _xreg_rows(values, h, stacklevel=4)
         holdout = xreg["future"] if self.holdout else None
         if holdout is not None and holdout.shape[0] >= h:
             return holdout[:h].copy()

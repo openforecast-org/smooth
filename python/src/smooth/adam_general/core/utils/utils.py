@@ -1,5 +1,6 @@
 import math
 import re
+import warnings
 from typing import Literal
 
 import greybox as gb
@@ -1309,6 +1310,28 @@ def xreg_selector(errors, xreg_data, names, ic, df, distribution, other=None):
 # The dummies of the outliers (outlier1, outlier1Lag1, outlier1Lead1, ...), as R names
 # them: zero in the future, as in R's adam_xregNewdata
 OUTLIER_NAMES = re.compile(r"^outlier[0-9]+(Lag1|Lead1)?$")
+
+
+def _xreg_rows(values: np.ndarray, h: int, stacklevel: int = 2) -> np.ndarray:
+    """The ``h`` rows of the new regressors, as R's ``adam_xregNewdata()``: a
+    shorter ``X`` has its last row repeated, and a longer one keeps its last
+    ``h`` rows, each with a warning."""
+    if values.shape[0] < h:
+        warnings.warn(
+            f"X has {values.shape[0]} observations, while {h} are needed. "
+            "Using the last available values as future ones.",
+            stacklevel=stacklevel,
+        )
+        pad = np.repeat(values[-1:], h - values.shape[0], axis=0)
+        return np.vstack([values, pad])
+    if values.shape[0] > h:
+        warnings.warn(
+            f"X has {values.shape[0]} observations, while only {h} are "
+            f"needed. Using the last {h} of them.",
+            stacklevel=stacklevel,
+        )
+        return values[-h:]
+    return values
 
 
 def make_names(names: list) -> list:

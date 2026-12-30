@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from smooth import ADAM, ES, MSARIMA, SMA, AutoADAM
+from smooth import ADAM, ES, MSARIMA, OM, SMA, AutoADAM
 
 
 class TestADAMInitialization:
@@ -2152,6 +2152,80 @@ def test_the_reforecast_of_the_holdout_takes_the_regressors(interval, k):
         b = cut.predict(h=k, X=np.vstack([X[15:], X[13:15]])[:k], **options)
     for bound in ("mean", "lower", "upper"):
         assert np.allclose(getattr(a, bound), getattr(b, bound))
+
+
+# X of another length than h: the last values repeated, or the last h rows, as R's
+# adam_xregNewdata(), with its warning (a ValueError before). R:
+# m <- adam(data.frame(y, X), "ANN", regressors="use"),
+# forecast(m, h=5, newdata=data.frame(X + 1))$mean, with the same X and y; the h=33
+# tail is the last two rows of X then R's flat level of h=40 past the 30 rows
+_X_ROWS_R = {
+    5: [19.8601396265, 24.3592925299, 25.5838298523, 22.7013574436, 18.4963457409],
+    33: [22.7013574436, 18.4963457409, 18.4963457409, 18.4963457409, 18.4963457409],
+}
+
+
+def _x_rows_data():
+    t = np.arange(30)
+    X = np.column_stack([10 + 3 * np.sin(t), np.cos(t / 3)])
+    y = 5 + 1.5 * X[:, 0] - 2 * X[:, 1] + np.cos(1.7 * t)
+    return X, y
+
+
+@pytest.mark.parametrize("h", [5, 33])
+def test_x_of_another_length_than_h_takes_the_rows_of_r(h):
+    X, y = _x_rows_data()
+    model = ADAM(model="ANN", regressors="use").fit(y, X=X)
+    with pytest.warns(UserWarning, match="X has 30 observations") as caught:
+        forecast = np.asarray(model.predict(h=h, X=X + 1).mean, dtype=float)
+    assert forecast[-5:] == pytest.approx(_X_ROWS_R[h], rel=1e-6)
+    assert sum(str(w.message).startswith("X has") for w in caught) == 1
+
+
+@pytest.mark.parametrize(
+    "make, occurrence",
+    [
+        (lambda: ES(regressors="use"), False),
+        (lambda: MSARIMA(orders={"ar": [1]}, regressors="use"), False),
+        (lambda: OM(model="MNN", occurrence="odds-ratio", regressors="use"), True),
+    ],
+)
+def test_x_of_another_length_than_h_in_the_other_models(make, occurrence):
+    X, y = _x_rows_data()
+    if occurrence:
+        y = (np.sin(np.arange(30)) > 0) * 1.0
+    model = make().fit(y, X=X)
+    padded = np.vstack([X, np.repeat(X[-1:], 3, axis=0)])
+    with pytest.warns(UserWarning, match="X has 30 observations"):
+        long = model.predict(h=5, X=X).mean
+        short = model.predict(h=33, X=X).mean
+    assert np.allclose(long, model.predict(h=5, X=X[-5:]).mean)
+    assert np.allclose(short, model.predict(h=33, X=padded).mean)
+
+
+# reforecast() takes the last h rows too (it took the first h ones, silently), and warns
+# as R: twice with the skeleton, whose forecast() warns again, once with the mean
+@pytest.mark.parametrize("point, warned", [("skeleton", 2), ("mean", 1)])
+def test_the_reforecast_takes_the_last_rows_of_a_long_x(point, warned):
+    X, y = _x_rows_data()
+    model = ADAM(model="ANN", regressors="use").fit(y, X=X)
+    options = {"h": 5, "nsim": 50, "seed": 41, "point": point}
+    with pytest.warns(UserWarning, match="X has 30 observations") as caught:
+        long = model.reforecast(X=X + 1, **options).mean
+    assert sum(str(w.message).startswith("X has") for w in caught) == warned
+    assert np.allclose(long, model.reforecast(X=X[-5:] + 1, **options).mean)
+    assert not np.allclose(long, model.reforecast(X=X[:5] + 1, **options).mean)
+
+
+# A shorter X in reforecast(): the last values repeated, with one warning of its own
+def test_the_reforecast_repeats_the_last_values_of_a_short_x():
+    X, y = _x_rows_data()
+    model = ADAM(model="ANN", regressors="use").fit(y, X=X)
+    options = {"h": 5, "nsim": 50, "seed": 41, "point": "mean"}
+    with pytest.warns(UserWarning, match="X has 3 observations") as caught:
+        short = model.reforecast(X=X[:3], **options).mean
+    assert sum(str(w.message).startswith("X has") for w in caught) == 1
+    assert np.allclose(short, model.reforecast(X=X[[0, 1, 2, 2, 2]], **options).mean)
 
 
 _AIR_10 = np.array([112, 118, 132, 129, 121, 135, 148, 148, 136, 119], dtype=float)

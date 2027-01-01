@@ -9,6 +9,7 @@
   <title>smooth documentation &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -45,12 +46,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -77,6 +81,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -101,16 +114,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -143,14 +176,20 @@
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.ADAM.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
 <td><p>ADAM: Augmented Dynamic Adaptive Model for Time Series Forecasting.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="autoadam.html#smooth.AutoADAM" title="smooth.AutoADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
 <td><p>Automatic ADAM model selection.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.ES.html#smooth.ES" title="smooth.ES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ES</span></code></a>([model, lags, persistence, phi, initial, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="es.html#smooth.ES" title="smooth.ES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ES</span></code></a>([model, lags, persistence, phi, initial, ...])</p></td>
 <td><p>Exponential Smoothing in Single Source of Error (SSOE) state space model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ces.html#smooth.CES" title="smooth.CES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES</span></code></a>([seasonality, lags, initial, a, b, ...])</p></td>
+<td><p>Complex Exponential Smoothing in state space form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ces.html#smooth.AutoCES" title="smooth.AutoCES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoCES</span></code></a>([seasonality, lags, initial, ic, ...])</p></td>
+<td><p>Automatic CES model selection across seasonality types.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="sma.html#smooth.SMA" title="smooth.SMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMA</span></code></a>([order, ic, h, holdout, fast, verbose])</p></td>
 <td><p>Simple Moving Average in Single Source of Error state space form.</p></td>
@@ -161,7 +200,7 @@
 <tr class="row-even"><td><p><a class="reference internal" href="msarima.html#smooth.AutoMSARIMA" title="smooth.AutoMSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoMSARIMA</span></code></a>([lags, ar_order, i_order, ...])</p></td>
 <td><p>Automatic Multiple Seasonal ARIMA with order selection.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.OM" title="smooth.OM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.OM" title="smooth.OM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OM</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Occurrence model — state-space model for the probability of demand occurrence.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="om.html#smooth.OMG" title="smooth.OMG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OMG</span></code></a>([model_a, model_b, lags, orders_a, ...])</p></td>
@@ -169,6 +208,9 @@
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.AutoOM" title="smooth.AutoOM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoOM</span></code></a>([model, lags, orders, occurrence, h, ...])</p></td>
 <td><p>Automatic occurrence-model selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tbats.html#smooth.TBATS" title="smooth.TBATS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TBATS</span></code></a>([lags, harmonics, trend, lambda_bc, ...])</p></td>
+<td><p>Trigonometric Box-Cox ARMA Trend Seasonal model (De Livera et al., 2011) in the Single Source of Error framework of ADAM: the level and trend of ETS, a trigonometric seasonality for each period (fractional periods are allowed) and an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.</p></td>
 </tr>
 </tbody>
 </table>
@@ -254,11 +296,40 @@
 </tbody>
 </table>
 </section>
+<section id="ces-methods">
+<h2>CES Methods<a class="headerlink" href="#ces-methods" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.CES.fit.html#smooth.CES.fit" title="smooth.CES.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES.fit</span></code></a>(y[, X])</p></td>
+<td><p>Fit the CES model to time series data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.CES.predict.html#smooth.CES.predict" title="smooth.CES.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES.predict</span></code></a>(h[, X, interval, level, side, ...])</p></td>
+<td><p>Generate forecasts using the fitted ADAM model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.CES.summary.html#smooth.CES.summary" title="smooth.CES.summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES.summary</span></code></a>()</p></td>
+<td><p>Return a summary of the fitted model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.CES.simulate.html#smooth.CES.simulate" title="smooth.CES.simulate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES.simulate</span></code></a>([nsim, seed, obs, randomizer])</p></td>
+<td><p>Re-simulate <code class="docutils literal notranslate"><span class="pre">obs</span></code> observations from the fitted model.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="autoces-methods">
+<h2>AutoCES Methods<a class="headerlink" href="#autoces-methods" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html#smooth.AutoCES.fit" title="smooth.AutoCES.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoCES.fit</span></code></a>(y[, X])</p></td>
+<td><p>Fit CES models for each seasonality type and return the best, as R's <code class="docutils literal notranslate"><span class="pre">auto.ces()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">ces</span></code> object.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="sma-methods">
 <h2>SMA Methods<a class="headerlink" href="#sma-methods" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.SMA.fit.html#smooth.SMA.fit" title="smooth.SMA.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMA.fit</span></code></a>(y[, X])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.SMA.fit.html#smooth.SMA.fit" title="smooth.SMA.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMA.fit</span></code></a>(y)</p></td>
 <td><p>Fit the SMA model to time series data.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.SMA.predict.html#smooth.SMA.predict" title="smooth.SMA.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMA.predict</span></code></a>(h[, X, interval, level, side, ...])</p></td>
@@ -335,12 +406,62 @@
 </tbody>
 </table>
 </section>
+<section id="tbats-methods">
+<h2>TBATS Methods<a class="headerlink" href="#tbats-methods" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html#smooth.TBATS.fit" title="smooth.TBATS.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TBATS.fit</span></code></a>(y[, X])</p></td>
+<td><p>Fit the model to the series <code class="docutils literal notranslate"><span class="pre">y</span></code>, with the explanatory variables <code class="docutils literal notranslate"><span class="pre">X</span></code> (a numeric array or data frame with the rows of <code class="docutils literal notranslate"><span class="pre">y</span></code>, and of the horizon <code class="docutils literal notranslate"><span class="pre">h</span></code> for its forecasts) in the space of the transformed data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html#smooth.TBATS.predict" title="smooth.TBATS.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TBATS.predict</span></code></a>([h, X, interval, level, side, ...])</p></td>
+<td><p>The forecasts of ADAM's forecaster in the space of the transformed data, transformed back: the quantiles map onto those of the data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html#smooth.TBATS.summary" title="smooth.TBATS.summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TBATS.summary</span></code></a>()</p></td>
+<td><p>The main elements of the fitted model.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sm.html#smooth.sm" title="smooth.sm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sm</span></code></a>(location[, model, lags, orders, ...])</p></td>
+<td><p>Fit a scale model for an already-estimated ADAM (R: <code class="docutils literal notranslate"><span class="pre">sm.adam</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.msdecompose.html#smooth.msdecompose" title="smooth.msdecompose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msdecompose</span></code></a>(y[, lags, type, smoother])</p></td>
+<td><p>Multiple seasonal decomposition of time series with multiple frequencies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_es.html#smooth.sim_es" title="smooth.sim_es"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_es</span></code></a>([model, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more ETS series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html#smooth.sim_ssarima" title="smooth.sim_ssarima"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_ssarima</span></code></a>([orders, lags, obs, nsim, ...])</p></td>
+<td><p>Simulate one or more SARIMA series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_ces.html#smooth.sim_ces" title="smooth.sim_ces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_ces</span></code></a>([seasonality, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more CES series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_gum.html#smooth.sim_gum" title="smooth.sim_gum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_gum</span></code></a>([orders, lags, obs, nsim, ...])</p></td>
+<td><p>Simulate one or more GUM series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_sma.html#smooth.sim_sma" title="smooth.sim_sma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_sma</span></code></a>([order, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more SMA series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_oes.html#smooth.sim_oes" title="smooth.sim_oes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_oes</span></code></a>([model, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more occurrence ETS series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.show_versions.html#smooth.show_versions" title="smooth.show_versions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">show_versions</span></code></a>()</p></td>
+<td><p>Print system info and installed dependency versions for debugging.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="utility-functions">
 <h2>Utility Functions<a class="headerlink" href="#utility-functions" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="sm.html"><span class="doc">Scale Model (sm)</span></a> - Scale model: a time-varying error scale for a fitted ADAM</p></li>
 <li><p><a class="reference internal" href="msdecompose.html"><span class="doc">msdecompose</span></a> - Multiple seasonal decomposition for time series</p></li>
-<li><p><a class="reference internal" href="lowess.html"><span class="doc">lowess</span></a> - LOWESS (Locally Weighted Scatterplot Smoothing)</p></li>
+<li><p><a class="reference internal" href="simulate.html"><span class="doc">Simulation functions</span></a> - Simulation functions: data generated from the models</p></li>
 </ul>
 </section>
 <section id="optimization-settings">
@@ -350,11 +471,11 @@ customize the optimization behavior via the <code class="docutils literal notran
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADAM</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;AAN&quot;</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"AAN"</span><span class="p">,</span>
     <span class="n">nlopt_kwargs</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;print_level&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>        <span class="c1"># Print optimization progress</span>
-        <span class="s2">&quot;xtol_rel&quot;</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>        <span class="c1"># Relative parameter tolerance</span>
-        <span class="s2">&quot;algorithm&quot;</span><span class="p">:</span> <span class="s2">&quot;NLOPT_LN_SBPLX&quot;</span>  <span class="c1"># Use Subplex algorithm</span>
+        <span class="s2">"print_level"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>        <span class="c1"># Print optimization progress</span>
+        <span class="s2">"xtol_rel"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>        <span class="c1"># Relative parameter tolerance</span>
+        <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"NLOPT_LN_SBPLX"</span>  <span class="c1"># Use Subplex algorithm</span>
     <span class="p">}</span>
 <span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>

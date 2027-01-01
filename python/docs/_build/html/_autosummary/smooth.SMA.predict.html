@@ -9,6 +9,7 @@
   <title>smooth.SMA.predict &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -46,12 +47,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -76,6 +80,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.predict_intervals.html">smooth.ES.predict_intervals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.select_best_model.html">smooth.ES.select_best_model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
 </ul>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
@@ -105,16 +118,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -146,29 +179,36 @@
 <h1>smooth.SMA.predict<a class="headerlink" href="#smooth-sma-predict" title="Link to this heading"></a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="smooth.SMA.predict">
-<span class="sig-prename descclassname"><span class="pre">SMA.</span></span><span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cumulative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nsim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenarios</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.SMA.predict" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">SMA.</span></span><span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cumulative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nsim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenarios</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'skeleton'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.SMA.predict" title="Link to this definition"></a></dt>
 <dd><p>Generate forecasts using the fitted ADAM model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>h</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Forecast horizon (number of steps to forecast).</p></li>
-<li><p><strong>X</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code>(<code class="docutils literal notranslate"><span class="pre">_ScalarT</span></code>, bound= <code class="xref py py-class docutils literal notranslate"><span class="pre">generic</span></code>)]] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Exogenous variables for the forecast period.
-Ensure that X covers the entire forecast horizon <code class="docutils literal notranslate"><span class="pre">h</span></code>.</p></li>
-<li><p><strong>interval</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<code class="docutils literal notranslate"><span class="pre">'none'</span></code>, <code class="docutils literal notranslate"><span class="pre">'prediction'</span></code>, <code class="docutils literal notranslate"><span class="pre">'simulated'</span></code>, <code class="docutils literal notranslate"><span class="pre">'approximate'</span></code>, <code class="docutils literal notranslate"><span class="pre">'semiparametric'</span></code>, <code class="docutils literal notranslate"><span class="pre">'nonparametric'</span></code>, <code class="docutils literal notranslate"><span class="pre">'empirical'</span></code>, <code class="docutils literal notranslate"><span class="pre">'confidence'</span></code>, <code class="docutils literal notranslate"><span class="pre">'complete'</span></code>]</span>) – <p>Type of prediction interval to construct:</p>
+<li><p><strong>X</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>]</span>) – Exogenous variables for the forecast period. With fewer rows than
+<code class="docutils literal notranslate"><span class="pre">h</span></code>, the last values are repeated, and with more, the last <code class="docutils literal notranslate"><span class="pre">h</span></code>
+rows are taken, with a warning, as R.</p></li>
+<li><p><strong>interval</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'none'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'prediction'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'simulated'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'approximate'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'semiparametric'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'nonparametric'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'empirical'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'confidence'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'complete'</span></span></code></span>]</span>) – <p>Type of prediction interval to construct:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>: No intervals, point forecasts only.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;prediction&quot;</span></code>: Automatically selects <code class="docutils literal notranslate"><span class="pre">&quot;simulated&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;approximate&quot;</span></code> depending on the model type.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;simulated&quot;</span></code>: Simulation-based intervals (Monte Carlo).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;approximate&quot;</span></code>: Analytical (parametric) intervals.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;semiparametric&quot;</span></code>: Not yet implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;nonparametric&quot;</span></code>: Not yet implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;empirical&quot;</span></code>: Not yet implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code>: Not yet implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code>: Not yet implemented.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;semiparametric&quot;</span></code>: From the multiple steps ahead forecast
+errors (see <a class="reference internal" href="smooth.SMA.rmultistep.html#smooth.SMA.rmultistep" title="smooth.SMA.rmultistep"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rmultistep()</span></code></a>) and the assumed distribution of
+the error term.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;nonparametric&quot;</span></code>: Taylor &amp; Bunn (1999), quantile regressions
+of the multiple steps ahead forecast errors.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;empirical&quot;</span></code>: Empirical quantiles of the multiple steps ahead
+forecast errors.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code>: Confidence interval of the point forecast, from
+the uncertainty of the parameters (via <a class="reference internal" href="smooth.SMA.reforecast.html#smooth.SMA.reforecast" title="smooth.SMA.reforecast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reforecast()</span></code></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code>: Prediction interval with the uncertainty of the
+parameters (via <a class="reference internal" href="smooth.SMA.reforecast.html#smooth.SMA.reforecast" title="smooth.SMA.reforecast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reforecast()</span></code></a>).</p></li>
 </ul>
 </p></li>
-<li><p><strong>level</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – <p>Confidence level(s) for prediction intervals. Accepts a single
+<li><p><strong>level</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>]</span>) – <p>Confidence level(s) for prediction intervals. Accepts a single
 value (e.g. <code class="docutils literal notranslate"><span class="pre">0.95</span></code>) or a list for multiple simultaneous levels
 (e.g. <code class="docutils literal notranslate"><span class="pre">[0.9,</span> <span class="pre">0.95,</span> <span class="pre">0.99]</span></code>). Values above 1 are treated as
 percentages and divided by 100.</p>
@@ -177,7 +217,7 @@ in the output, where X is the corresponding quantile. For example,
 <code class="docutils literal notranslate"><span class="pre">level=0.95</span></code> with <code class="docutils literal notranslate"><span class="pre">side=&quot;both&quot;</span></code> yields columns
 <code class="docutils literal notranslate"><span class="pre">&quot;lower_0.025&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;upper_0.975&quot;</span></code>.</p>
 </p></li>
-<li><p><strong>side</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<code class="docutils literal notranslate"><span class="pre">'both'</span></code>, <code class="docutils literal notranslate"><span class="pre">'upper'</span></code>, <code class="docutils literal notranslate"><span class="pre">'lower'</span></code>]</span>) – <p>Which side(s) of the intervals to compute:</p>
+<li><p><strong>side</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'both'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'upper'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'lower'</span></span></code></span>]</span>) – <p>Which side(s) of the intervals to compute:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code>: Both lower and upper bounds (default).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;upper&quot;</span></code>: Upper bound only. Column named <code class="docutils literal notranslate"><span class="pre">&quot;upper_&lt;level&gt;&quot;</span></code>.</p></li>
@@ -186,14 +226,26 @@ in the output, where X is the corresponding quantile. For example,
 </p></li>
 <li><p><strong>cumulative</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If True, return cumulative (summed) forecasts over the horizon.</p></li>
 <li><p><strong>nsim</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Number of simulations for simulation-based intervals.</p></li>
-<li><p><strong>occurrence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code>(<code class="docutils literal notranslate"><span class="pre">_ScalarT</span></code>, bound= <code class="xref py py-class docutils literal notranslate"><span class="pre">generic</span></code>)]] | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – External occurrence probabilities for the forecast period.
+<li><p><strong>occurrence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>]</span>) – External occurrence probabilities for the forecast period.
 Overrides the fitted model’s occurrence for forecasting.</p></li>
 <li><p><strong>scenarios</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If True and <code class="docutils literal notranslate"><span class="pre">interval=&quot;simulated&quot;</span></code>, store the raw simulation
 matrix in <code class="docutils literal notranslate"><span class="pre">self._general[&quot;_scenarios_matrix&quot;]</span></code>.</p></li>
-<li><p><strong>seed</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Seed forwarded to <a class="reference internal" href="smooth.SMA.reforecast.html#smooth.SMA.reforecast" title="smooth.SMA.reforecast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reforecast()</span></code></a> when <code class="docutils literal notranslate"><span class="pre">interval</span></code> is
-<code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code>. Pins the Monte-Carlo
-paths so the interval is reproducible across runs and
-platforms. Ignored for the other <code class="docutils literal notranslate"><span class="pre">interval</span></code> modes.</p></li>
+<li><p><strong>seed</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – Seed of the Monte-Carlo paths: those of <a class="reference internal" href="smooth.SMA.reforecast.html#smooth.SMA.reforecast" title="smooth.SMA.reforecast"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reforecast()</span></code></a> when
+<code class="docutils literal notranslate"><span class="pre">interval</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code>, of the simulated
+intervals and of the simulated mean or median, which are then
+reproducible.</p></li>
+<li><p><strong>point</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'skeleton'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'mean'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'median'</span></span></code></span>]</span>) – What the point forecast is (R’s <code class="docutils literal notranslate"><span class="pre">point</span></code>). <code class="docutils literal notranslate"><span class="pre">&quot;skeleton&quot;</span></code> is the model
+run forward with all the future errors at their neutral values (zero
+for the additive and one for the multiplicative ones), the “point
+forecast” of Hyndman et al. (2008): the conditional mean of the additive
+models and of those with a multiplicative error and additive
+components, close to it otherwise; with an occurrence model it is
+multiplied by the probability of occurrence. <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> is the
+conditional mean: the skeleton where they coincide, the mean of
+<code class="docutils literal notranslate"><span class="pre">nsim</span></code> simulated paths otherwise. <code class="docutils literal notranslate"><span class="pre">&quot;median&quot;</span></code> is the 50% quantile of
+the method of the interval (of <code class="docutils literal notranslate"><span class="pre">&quot;prediction&quot;</span></code> when
+<code class="docutils literal notranslate"><span class="pre">interval=&quot;none&quot;</span></code>), from simulated paths for the occurrence models.
+The fitted values do not change.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -203,7 +255,7 @@ platforms. Ignored for the other <code class="docutils literal notranslate"><spa
 pd.DataFrame.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code>(<code class="docutils literal notranslate"><span class="pre">_ScalarT</span></code>, bound= <code class="xref py py-class docutils literal notranslate"><span class="pre">generic</span></code>)]]</span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ForecastResult</span></code></span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> – If the model has not been fitted yet or <code class="docutils literal notranslate"><span class="pre">h</span></code> is not set.</p>

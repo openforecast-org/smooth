@@ -9,6 +9,7 @@
   <title>smooth.OM.scale_model &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -46,6 +47,8 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
@@ -72,9 +75,11 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.sm.html">smooth.OM.sm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.summary.html">smooth.OM.summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.vcov.html">smooth.OM.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.ICs.html">smooth.OM.ICs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.actuals.html">smooth.OM.actuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.aic.html">smooth.OM.aic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.aicc.html">smooth.OM.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.arma_parameters_.html">smooth.OM.arma_parameters_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.b_value.html">smooth.OM.b_value</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.bic.html">smooth.OM.bic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.bicc.html">smooth.OM.bicc</a></li>
@@ -106,9 +111,14 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.occurrence_char.html">smooth.OM.occurrence_char</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.om_model.html">smooth.OM.om_model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.orders.html">smooth.OM.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.persistence_level_.html">smooth.OM.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.persistence_seasonal_.html">smooth.OM.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.persistence_trend_.html">smooth.OM.persistence_trend_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.persistence_vector.html">smooth.OM.persistence_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.persistence_xreg_.html">smooth.OM.persistence_xreg_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.phi_.html">smooth.OM.phi_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.profile.html">smooth.OM.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.OM.profile_observed.html">smooth.OM.profile_observed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.residuals.html">smooth.OM.residuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.OM.scale.html">smooth.OM.scale</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">smooth.OM.scale_model</a><ul>
@@ -123,6 +133,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -149,6 +160,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -173,16 +193,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>

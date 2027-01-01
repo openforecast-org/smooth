@@ -1,0 +1,629 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>smooth.TBATS &mdash; smooth  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="smooth.TBATS.coefbootstrap" href="smooth.TBATS.coefbootstrap.html" />
+    <link rel="prev" title="smooth.AutoOM.fit" href="smooth.AutoOM.fit.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            smooth
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">smooth.TBATS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#smooth.TBATS"><code class="docutils literal notranslate"><span class="pre">TBATS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.coefbootstrap.html">smooth.TBATS.coefbootstrap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.confint.html">smooth.TBATS.confint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.extract_scale.html">smooth.TBATS.extract_scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.extract_sigma.html">smooth.TBATS.extract_sigma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.multicov.html">smooth.TBATS.multicov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.outlierdummy.html">smooth.TBATS.outlierdummy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.plot.html">smooth.TBATS.plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.point_lik.html">smooth.TBATS.point_lik</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.reapply.html">smooth.TBATS.reapply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.reforecast.html">smooth.TBATS.reforecast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.rmultistep.html">smooth.TBATS.rmultistep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.rstandard.html">smooth.TBATS.rstandard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.rstudent.html">smooth.TBATS.rstudent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.simulate.html">smooth.TBATS.simulate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.sm.html">smooth.TBATS.sm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.vcov.html">smooth.TBATS.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.actuals.html">smooth.TBATS.actuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.aic.html">smooth.TBATS.aic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.aicc.html">smooth.TBATS.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.arma_parameters_.html">smooth.TBATS.arma_parameters_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.b_value.html">smooth.TBATS.b_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.bic.html">smooth.TBATS.bic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.bicc.html">smooth.TBATS.bicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.coef.html">smooth.TBATS.coef</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.coef_names.html">smooth.TBATS.coef_names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.data.html">smooth.TBATS.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.distribution_.html">smooth.TBATS.distribution_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.error_type.html">smooth.TBATS.error_type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.fisher_information_.html">smooth.TBATS.fisher_information_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.fitted.html">smooth.TBATS.fitted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.holdout_data.html">smooth.TBATS.holdout_data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.initial_type.html">smooth.TBATS.initial_type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.initial_value.html">smooth.TBATS.initial_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.is_combined.html">smooth.TBATS.is_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.lags_used.html">smooth.TBATS.lags_used</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.loglik.html">smooth.TBATS.loglik</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.loss_.html">smooth.TBATS.loss_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.loss_value.html">smooth.TBATS.loss_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.measurement.html">smooth.TBATS.measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.model_name.html">smooth.TBATS.model_name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.n_param.html">smooth.TBATS.n_param</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.nobs.html">smooth.TBATS.nobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.nparam.html">smooth.TBATS.nparam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.om_model.html">smooth.TBATS.om_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.orders.html">smooth.TBATS.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.persistence_level_.html">smooth.TBATS.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.persistence_seasonal_.html">smooth.TBATS.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.persistence_trend_.html">smooth.TBATS.persistence_trend_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.persistence_vector.html">smooth.TBATS.persistence_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.persistence_xreg_.html">smooth.TBATS.persistence_xreg_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.phi_.html">smooth.TBATS.phi_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.profile.html">smooth.TBATS.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.profile_observed.html">smooth.TBATS.profile_observed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.residuals.html">smooth.TBATS.residuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.scale.html">smooth.TBATS.scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.scale_model.html">smooth.TBATS.scale_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.sigma.html">smooth.TBATS.sigma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.states.html">smooth.TBATS.states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.time_elapsed.html">smooth.TBATS.time_elapsed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.transition.html">smooth.TBATS.transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.is_scale_.html">smooth.TBATS.is_scale_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.loglik_sm_.html">smooth.TBATS.loglik_sm_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.df_sm_.html">smooth.TBATS.df_sm_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.location_.html">smooth.TBATS.location_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.harmonics_.html">smooth.TBATS.harmonics_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.trend_type_.html">smooth.TBATS.trend_type_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.TBATS.lambda_.html">smooth.TBATS.lambda_</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.predict.html">smooth.ADAM.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.predict_intervals.html">smooth.ADAM.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.select_best_model.html">smooth.ADAM.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.summary.html">smooth.ADAM.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.plot.html">smooth.ADAM.plot</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.rstandard.html">smooth.ADAM.rstandard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.rstudent.html">smooth.ADAM.rstudent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.outlierdummy.html">smooth.ADAM.outlierdummy</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.fit.html">smooth.AutoADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.predict.html">smooth.AutoADAM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.fit.html">smooth.ES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.predict.html">smooth.ES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.predict_intervals.html">smooth.ES.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.select_best_model.html">smooth.ES.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.SMA.summary.html">smooth.SMA.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.fit.html">smooth.MSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.predict.html">smooth.MSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.fit.html">smooth.AutoMSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.predict.html">smooth.AutoMSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OM.fit.html">smooth.OM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OM.predict.html">smooth.OM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OMG.fit.html">smooth.OMG.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.OMG.predict.html">smooth.OMG.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">smooth</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">smooth.TBATS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/smooth.TBATS.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="smooth-tbats">
+<h1>smooth.TBATS<a class="headerlink" href="#smooth-tbats" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="smooth.TBATS">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">TBATS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harmonics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_bc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'use'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'likelihood'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'backcasting'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'admissible'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnorm_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.TBATS" title="Link to this definition"></a></dt>
+<dd><p>Trigonometric Box-Cox ARMA Trend Seasonal model (De Livera et al., 2011) in the
+Single Source of Error framework of ADAM: the level and trend of ETS, a
+trigonometric seasonality for each period (fractional periods are allowed) and
+an ARMA in ADAM’s form, all in the space of the Box-Cox transformed data.</p>
+<p>The transform is the Box-Cox transform shifted by lambda,
+<code class="docutils literal notranslate"><span class="pre">(y**lambda</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">lambda</span> <span class="pre">+</span> <span class="pre">lambda</span></code> for <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">lambda</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">log(y)</span></code> for
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">=</span> <span class="pre">0</span></code>, which is the identity at <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">=</span> <span class="pre">1</span></code>, so that data with zeros or
+negative values are modelled as they are. The level absorbs the shift: the fit is
+that of the Box-Cox transform, with the level moved by lambda.</p>
+<p>The point forecasts are the medians: the inverse Box-Cox transform of the point
+forecasts of the transformed data. See R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code> for the details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lags</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]]</span>) – The lags of the model: 1 and the seasonal periods, which can be fractional
+(e.g. <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">7,</span> <span class="pre">365.25]</span></code>). The harmonics are fitted for every lag above 1.
+None means <code class="docutils literal notranslate"><span class="pre">[1]</span></code>.</p></li>
+<li><p><strong>harmonics</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]]</span>) – The number of harmonics for each lag above 1. None selects them by the
+information criterion on the global model.</p></li>
+<li><p><strong>trend</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;additive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;damped&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (selected by IC).</p></li>
+<li><p><strong>lambda_bc</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The Box-Cox parameter (R’s <code class="docutils literal notranslate"><span class="pre">lambda</span></code>). None estimates it in [0, 1] with
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;likelihood&quot;</span></code> and sets it to 1 otherwise. Any data can be modelled
+with 1. A value below 1 needs non-negative data, and it is set to 1 with a
+warning otherwise. With zeros it needs a loss other than the likelihood and
+a value above 0: the likelihood is then not computed (<code class="docutils literal notranslate"><span class="pre">loglik</span></code>, the
+information criteria and <code class="docutils literal notranslate"><span class="pre">ICs</span></code> are NaN, and so is <code class="docutils literal notranslate"><span class="pre">point_lik()</span></code> at the
+zeros), as the Jacobian of the transform is infinite at zero. Use
+<code class="docutils literal notranslate"><span class="pre">occurrence</span></code> to model the zeros with the likelihood.</p></li>
+<li><p><strong>orders</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>) – <code class="docutils literal notranslate"><span class="pre">{&quot;ar&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;ma&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;select&quot;:</span> <span class="pre">...}</span></code> aligned with <code class="docutils literal notranslate"><span class="pre">lags</span></code>; a single
+value refers to the lag 1. None means <code class="docutils literal notranslate"><span class="pre">{&quot;ar&quot;:</span> <span class="pre">3,</span> <span class="pre">&quot;ma&quot;:</span> <span class="pre">3,</span> <span class="pre">&quot;select&quot;:</span> <span class="pre">True}</span></code>:
+the orders up to these are screened with Hannan-Rissanen on the residuals of
+the global model and the winner is kept if it improves the IC.</p></li>
+<li><p><strong>regressors</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – How to treat the explanatory variables <code class="docutils literal notranslate"><span class="pre">X</span></code> of <a class="reference internal" href="smooth.TBATS.fit.html#smooth.TBATS.fit" title="smooth.TBATS.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> them
+as they are (constant coefficients), <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> them as ADAM does
+(<code class="docutils literal notranslate"><span class="pre">stepwise()</span></code> on the errors of the model chosen without them, which is
+refitted with the selected ones and kept if it improves the IC), or
+<code class="docutils literal notranslate"><span class="pre">&quot;adapt&quot;</span></code> their coefficients over time (<code class="docutils literal notranslate"><span class="pre">delta1</span></code>, …).</p></li>
+<li><p><strong>occurrence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></span>) – The occurrence of an intermittent demand. <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> fits the zeros as values,
+with a warning. A fitted <code class="docutils literal notranslate"><span class="pre">OM</span></code> / <code class="docutils literal notranslate"><span class="pre">OMG</span></code> is used as it is, and an array gives
+the probabilities of occurrence (or 0/1) of the in-sample observations, and
+possibly of the horizon. <code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;odds-ratio&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;inverse-odds-ratio&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;general&quot;</span></code> fit
+<code class="docutils literal notranslate"><span class="pre">OM(model=&quot;ZXN&quot;,</span> <span class="pre">lags=[1])</span></code> of that type: a level-only occurrence with the
+trend selected, as the seasonal pattern of the probability is hard to find in
+zeros and ones (a seasonal one can be provided as a fitted <code class="docutils literal notranslate"><span class="pre">OM</span></code>). The sizes
+are then modelled on the non-zero observations: the Box-Cox transform, its
+Jacobian and the global model use them only, and the states evolve through
+the zeros. The log-likelihood and the number of parameters include those of
+the occurrence model, and the fitted values and forecasts are the probability
+times those of the sizes (see <code class="docutils literal notranslate"><span class="pre">point</span></code> in <a class="reference internal" href="smooth.TBATS.predict.html#smooth.TBATS.predict" title="smooth.TBATS.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>).</p></li>
+<li><p><strong>distribution</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, in the
+space of the transformed data. With <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, the model is selected with
+<code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, whose shape nests the others (2 is the normal, 1 the Laplace and
+0.5 the S distribution), and the named distribution closest to the estimated
+shape on the log scale is then fitted on the selected structure (from the
+default starting values and from the estimates of <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, the higher
+likelihood kept); its information criterion is added to <code class="docutils literal notranslate"><span class="pre">ICs</span></code>. With a loss
+other than the likelihood, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;MAE&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;HAM&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code> otherwise, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>. The
+distribution used is <code class="docutils literal notranslate"><span class="pre">distribution_</span></code>.</p></li>
+<li><p><strong>outliers</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – What to do with the outliers, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;ignore&quot;</span></code> them, <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> a
+dummy variable for each, or <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> among the dummies and their leads and
+lags. They are found on the residuals of the global model (the regression on
+the trend, the harmonics and the regressors, at the starting value of lambda
+and on the non-zero observations), outside the <code class="docutils literal notranslate"><span class="pre">outliers_level</span></code> quantiles of
+the distribution (of <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code> with the shape estimated on the residuals for
+<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>), so no fit is added. With <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">stepwise()</span></code> chooses the
+dummies on these residuals. The dummies join the regressors in all the fits,
+with zeros over the horizon, and <code class="docutils literal notranslate"><span class="pre">regressors</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> (for the regressors of <code class="docutils literal notranslate"><span class="pre">X</span></code>), as in R’s <code class="docutils literal notranslate"><span class="pre">auto.adam()</span></code>.</p></li>
+<li><p><strong>outliers_level</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – The confidence level of the detection of the outliers (R’s <code class="docutils literal notranslate"><span class="pre">level</span></code>).</p></li>
+<li><p><strong>loss</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code>[<code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]]</span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>ic</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>h</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>holdout</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>bounds</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>persistence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>, <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>]</span>) – The smoothing parameters, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: a vector (level, trend, a pair
+gamma1, gamma2 per period of <code class="docutils literal notranslate"><span class="pre">lags</span></code> above 1, the smoothing parameters of the
+regressors with <code class="docutils literal notranslate"><span class="pre">regressors=&quot;adapt&quot;</span></code>), used only when the structure is not
+selected, or a dict with <code class="docutils literal notranslate"><span class="pre">&quot;level&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;trend&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;seasonal&quot;</span></code> (a list
+with one pair <code class="docutils literal notranslate"><span class="pre">[gamma1,</span> <span class="pre">gamma2]</span></code> per period) and <code class="docutils literal notranslate"><span class="pre">&quot;xreg&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;alpha&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;beta&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gamma&quot;</span></code>), where only the provided elements are fixed. The
+values for the components that the model does not have are ignored.</p></li>
+<li><p><strong>phi</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The damping parameter, used with <code class="docutils literal notranslate"><span class="pre">trend=&quot;damped&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">trend=&quot;auto&quot;</span></code>,
+it is estimated with a warning, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>initial</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>]</span>) – The initialisation, as in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>, or the initial states in the space of
+the Box-Cox transformed data (meaningful with a provided <code class="docutils literal notranslate"><span class="pre">lambda_bc</span></code>): a
+vector (level, trend, then for each period the sine coefficients of its
+harmonics followed by their cosine coefficients, the ARMA states, the
+coefficients of the regressors), used only when the structure is not selected,
+or a dict with <code class="docutils literal notranslate"><span class="pre">&quot;level&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;trend&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;seasonal&quot;</span></code> (a list with one array
+of the sine and then the cosine coefficients per period, which needs
+<code class="docutils literal notranslate"><span class="pre">harmonics</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;arma&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;xreg&quot;</span></code> (an array, or a dict by name). The
+states not provided are estimated, with <code class="docutils literal notranslate"><span class="pre">&quot;optimal&quot;</span></code> initialisation, and
+<code class="docutils literal notranslate"><span class="pre">initial_type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;provided&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">initial=&quot;gradient&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;MAE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;HAM&quot;</span></code> or the likelihood of <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, the initial states are solved by iteratively reweighted least
+squares, which finds them only approximately: the loss is then sensitive to the
+rounding of the data (a relative change of 1e-14 in the data can move it by up
+to 1e-4), which can shift the optimum. Backcasting is recommended with these
+losses.</p></li>
+<li><p><strong>arma</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>, <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>]</span>) – The parameters of the ARMA, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: a dict with <code class="docutils literal notranslate"><span class="pre">&quot;ar&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;ma&quot;</span></code> (either can be left out to estimate it), or a vector with the AR and
+then the MA parameters of each lag, lag by lag. If provided, the orders are
+not selected.</p></li>
+<li><p><strong>verbose</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Not used yet (R’s <code class="docutils literal notranslate"><span class="pre">silent</span></code>).</p></li>
+<li><p><strong>nlopt_kwargs</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>) – The settings of the optimiser, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>’s: <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ub&quot;</span></code>
+(the starting values and bounds of the parameters, as R’s ellipsis),
+<code class="docutils literal notranslate"><span class="pre">&quot;maxeval&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;maxtime&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;algorithm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xtol_rel&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;xtol_abs&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ftol_rel&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ftol_abs&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;print_level&quot;</span></code>.</p></li>
+<li><p><strong>n_iterations</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>head_length</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>fi</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>step_size</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>gnorm_shape</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The shape of <code class="docutils literal notranslate"><span class="pre">dgnorm</span></code>, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>; estimated if None.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.coefbootstrap.html#smooth.TBATS.coefbootstrap" title="smooth.TBATS.coefbootstrap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coefbootstrap</span></code></a>([nsim, parallel, seed, verbose])</p></td>
+<td><p>The bootstrap of the parameters (R's <code class="docutils literal notranslate"><span class="pre">coefbootstrap.adam</span></code>): refits of the model with its structure on contiguous subsamples of random length, starting at random origins with backcasting.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.confint.html#smooth.TBATS.confint" title="smooth.TBATS.confint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">confint</span></code></a>([parm, level, type, step_size])</p></td>
+<td><p>The confidence intervals of the parameters (R's <code class="docutils literal notranslate"><span class="pre">confint.adam</span></code>): the bounds from <code class="xref py py-meth docutils literal notranslate"><span class="pre">vcov()</span></code> moved inside the bounds of the model, one parameter at a time; the quantiles of <code class="xref py py-meth docutils literal notranslate"><span class="pre">coefbootstrap()</span></code> with <code class="docutils literal notranslate"><span class="pre">type=&quot;bootstrap&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.extract_scale.html#smooth.TBATS.extract_scale" title="smooth.TBATS.extract_scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extract_scale</span></code></a>()</p></td>
+<td><p>The distribution's scale (R: <code class="docutils literal notranslate"><span class="pre">extractScale</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.extract_sigma.html#smooth.TBATS.extract_sigma" title="smooth.TBATS.extract_sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extract_sigma</span></code></a>()</p></td>
+<td><p>The standard deviation of the residuals (R's <code class="docutils literal notranslate"><span class="pre">extractSigma</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.fit.html#smooth.TBATS.fit" title="smooth.TBATS.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a>(y[, X])</p></td>
+<td><p>Fit the model to the series <code class="docutils literal notranslate"><span class="pre">y</span></code>, with the explanatory variables <code class="docutils literal notranslate"><span class="pre">X</span></code> (a numeric array or data frame with the rows of <code class="docutils literal notranslate"><span class="pre">y</span></code>, and of the horizon <code class="docutils literal notranslate"><span class="pre">h</span></code> for its forecasts) in the space of the transformed data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.multicov.html#smooth.TBATS.multicov" title="smooth.TBATS.multicov"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multicov</span></code></a>([type, h, nsim])</p></td>
+<td><p>Covariance matrix of multi-step-ahead forecast errors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.outlierdummy.html#smooth.TBATS.outlierdummy" title="smooth.TBATS.outlierdummy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outlierdummy</span></code></a>([level, type])</p></td>
+<td><p>Detect outliers and return a matrix of indicator dummy variables.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.plot.html#smooth.TBATS.plot" title="smooth.TBATS.plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot</span></code></a>([which, level, legend, lowess])</p></td>
+<td><p>Diagnostic plots for the fitted ADAM model (R: <code class="docutils literal notranslate"><span class="pre">plot.adam</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.point_lik.html#smooth.TBATS.point_lik" title="smooth.TBATS.point_lik"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_lik</span></code></a>([log])</p></td>
+<td><p>The log-densities of the data: those of the transformed data and the Jacobian, which sum to the log-likelihood.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.predict.html#smooth.TBATS.predict" title="smooth.TBATS.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code></a>([h, X, interval, level, side, ...])</p></td>
+<td><p>The forecasts of ADAM's forecaster in the space of the transformed data, transformed back: the quantiles map onto those of the data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.reapply.html#smooth.TBATS.reapply" title="smooth.TBATS.reapply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reapply</span></code></a>([nsim, type, heuristics, seed])</p></td>
+<td><p>The refits at parameters drawn from their distribution (R's <code class="docutils literal notranslate"><span class="pre">reapply.adamTBATS</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.reforecast.html#smooth.TBATS.reforecast" title="smooth.TBATS.reforecast"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reforecast</span></code></a>([h, X, interval, level, side, ...])</p></td>
+<td><p>The forecasts with the uncertainty of the parameters (R's <code class="docutils literal notranslate"><span class="pre">reforecast.adamTBATS</span></code>): for each draw of <code class="xref py py-meth docutils literal notranslate"><span class="pre">reapply()</span></code>, its point forecasts (<code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code>) or its paths simulated with the scale of its own errors (<code class="docutils literal notranslate"><span class="pre">&quot;prediction&quot;</span></code>), in the space of its own transform and transformed back.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.rmultistep.html#smooth.TBATS.rmultistep" title="smooth.TBATS.rmultistep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rmultistep</span></code></a>([h])</p></td>
+<td><p>The in-sample multistep forecast errors of the transformed data (R's <code class="docutils literal notranslate"><span class="pre">rmultistep</span></code>), a row per origin and a column per horizon.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.rstandard.html#smooth.TBATS.rstandard" title="smooth.TBATS.rstandard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rstandard</span></code></a>()</p></td>
+<td><p>Return standardised residuals.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.rstudent.html#smooth.TBATS.rstudent" title="smooth.TBATS.rstudent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rstudent</span></code></a>()</p></td>
+<td><p>Return studentised (leave-one-out) residuals.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.simulate.html#smooth.TBATS.simulate" title="smooth.TBATS.simulate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code></a>([nsim, seed, obs])</p></td>
+<td><p>Series simulated from the model in the space of the transformed data, transformed back (R's <code class="docutils literal notranslate"><span class="pre">simulate.adamTBATS</span></code>), starting from its initials.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.sm.html#smooth.TBATS.sm" title="smooth.TBATS.sm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sm</span></code></a>([X])</p></td>
+<td><p>The model of the scale of the error term (R's <code class="docutils literal notranslate"><span class="pre">sm()</span></code>): TBATS on the transformed errors in the space of the Box-Cox transformed data (the squares for <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code>, the absolute values for <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, ...), with lambda 0, estimated by the joint likelihood of this model's data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.summary.html#smooth.TBATS.summary" title="smooth.TBATS.summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">summary</span></code></a>()</p></td>
+<td><p>The main elements of the fitted model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.vcov.html#smooth.TBATS.vcov" title="smooth.TBATS.vcov"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vcov</span></code></a>([type, heuristics, step_size])</p></td>
+<td><p>The covariance matrix of the parameters, as R's <code class="docutils literal notranslate"><span class="pre">vcov.adam</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;opg&quot;</span></code> (the default) from the scores of the log-densities, <code class="docutils literal notranslate"><span class="pre">&quot;hessian&quot;</span></code> from the observed Fisher Information, or <code class="docutils literal notranslate"><span class="pre">&quot;bootstrap&quot;</span></code> from <code class="xref py py-meth docutils literal notranslate"><span class="pre">coefbootstrap()</span></code> (<code class="docutils literal notranslate"><span class="pre">boot_kwargs</span></code> go there).</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.actuals.html#smooth.TBATS.actuals" title="smooth.TBATS.actuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actuals</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.aic.html#smooth.TBATS.aic" title="smooth.TBATS.aic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aic</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.aicc.html#smooth.TBATS.aicc" title="smooth.TBATS.aicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aicc</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.arma_parameters_.html#smooth.TBATS.arma_parameters_" title="smooth.TBATS.arma_parameters_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arma_parameters_</span></code></a></p></td>
+<td><p>The AR and MA parameters, estimated or provided, as ADAM's (R's <code class="docutils literal notranslate"><span class="pre">$arma</span></code>): the parts the model has, or None without ARMA.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.b_value.html#smooth.TBATS.b_value" title="smooth.TBATS.b_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">b_value</span></code></a></p></td>
+<td><p>The parameter vector B (R's <code class="docutils literal notranslate"><span class="pre">$B</span></code>), as <code class="docutils literal notranslate"><span class="pre">coef</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.bic.html#smooth.TBATS.bic" title="smooth.TBATS.bic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bic</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.bicc.html#smooth.TBATS.bicc" title="smooth.TBATS.bicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bicc</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.coef.html#smooth.TBATS.coef" title="smooth.TBATS.coef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coef</span></code></a></p></td>
+<td><p>The parameter vector B.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.coef_names.html#smooth.TBATS.coef_names" title="smooth.TBATS.coef_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coef_names</span></code></a></p></td>
+<td><p>The names of the parameters in B.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.data.html#smooth.TBATS.data" title="smooth.TBATS.data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">data</span></code></a></p></td>
+<td><p>The in-sample data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.distribution_.html#smooth.TBATS.distribution_" title="smooth.TBATS.distribution_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">distribution_</span></code></a></p></td>
+<td><p>The distribution of the model, the one chosen with <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.error_type.html#smooth.TBATS.error_type" title="smooth.TBATS.error_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">error_type</span></code></a></p></td>
+<td><p>The type of the error, additive in the transformed space.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.fisher_information_.html#smooth.TBATS.fisher_information_" title="smooth.TBATS.fisher_information_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fisher_information_</span></code></a></p></td>
+<td><p>The observed Fisher Information (with <code class="docutils literal notranslate"><span class="pre">fi=True</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.fitted.html#smooth.TBATS.fitted" title="smooth.TBATS.fitted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitted</span></code></a></p></td>
+<td><p>The fitted values in the space of the data (the medians), times the probabilities of occurrence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.holdout_data.html#smooth.TBATS.holdout_data" title="smooth.TBATS.holdout_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">holdout_data</span></code></a></p></td>
+<td><p>The holdout, when it was requested.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.initial_type.html#smooth.TBATS.initial_type" title="smooth.TBATS.initial_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_type</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;provided&quot;</span></code> when some initial states are.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.initial_value.html#smooth.TBATS.initial_value" title="smooth.TBATS.initial_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_value</span></code></a></p></td>
+<td><p>The level, trend, the Fourier coefficients of the harmonics and the ARMA initials at t=0.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.is_combined.html#smooth.TBATS.is_combined" title="smooth.TBATS.is_combined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_combined</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.lags_used.html#smooth.TBATS.lags_used" title="smooth.TBATS.lags_used"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lags_used</span></code></a></p></td>
+<td><p>1 and the seasonal periods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.loglik.html#smooth.TBATS.loglik" title="smooth.TBATS.loglik"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglik</span></code></a></p></td>
+<td><p>that of the scale model when one is attached (R's <code class="docutils literal notranslate"><span class="pre">implant()</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.loss_.html#smooth.TBATS.loss_" title="smooth.TBATS.loss_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loss_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.loss_value.html#smooth.TBATS.loss_value" title="smooth.TBATS.loss_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loss_value</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.measurement.html#smooth.TBATS.measurement" title="smooth.TBATS.measurement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measurement</span></code></a></p></td>
+<td><p>The measurement matrix, with the regressors in their columns.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.model_name.html#smooth.TBATS.model_name" title="smooth.TBATS.model_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_name</span></code></a></p></td>
+<td><p>TBATS(lambda, {p,q}, phi, &lt;m1,k1&gt;, ...), TBATSX with the regressors and {D} when they adapt.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.n_param.html#smooth.TBATS.n_param" title="smooth.TBATS.n_param"><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_param</span></code></a></p></td>
+<td><p>the scale apart from the internal ones.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.nobs.html#smooth.TBATS.nobs" title="smooth.TBATS.nobs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nobs</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.nparam.html#smooth.TBATS.nparam" title="smooth.TBATS.nparam"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nparam</span></code></a></p></td>
+<td><p>The number of estimated parameters, the scale, the identified initials and the parameters of the occurrence model included.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.om_model.html#smooth.TBATS.om_model" title="smooth.TBATS.om_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">om_model</span></code></a></p></td>
+<td><p>The fitted occurrence model (OM / OMG), as ADAM's, or None.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.orders.html#smooth.TBATS.orders" title="smooth.TBATS.orders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">orders</span></code></a></p></td>
+<td><p>The ARMA orders as ADAM's, with no integration (R's <code class="docutils literal notranslate"><span class="pre">$orders</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.persistence_level_.html#smooth.TBATS.persistence_level_" title="smooth.TBATS.persistence_level_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_level_</span></code></a></p></td>
+<td><p>The smoothing parameter of the level, alpha, as ADAM's.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.persistence_seasonal_.html#smooth.TBATS.persistence_seasonal_" title="smooth.TBATS.persistence_seasonal_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_seasonal_</span></code></a></p></td>
+<td><p>The smoothing parameters of the harmonics, <code class="docutils literal notranslate"><span class="pre">[gamma1,</span> <span class="pre">gamma2]</span></code> per period with harmonics, as <code class="docutils literal notranslate"><span class="pre">persistence[&quot;seasonal&quot;]</span></code> takes them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.persistence_trend_.html#smooth.TBATS.persistence_trend_" title="smooth.TBATS.persistence_trend_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_trend_</span></code></a></p></td>
+<td><p>The smoothing parameter of the trend, beta, or None.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.persistence_vector.html#smooth.TBATS.persistence_vector" title="smooth.TBATS.persistence_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_vector</span></code></a></p></td>
+<td><p>The persistence vector (R's <code class="docutils literal notranslate"><span class="pre">$persistence</span></code>) under ADAM's names: <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma1_j[m]</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma2_j[m]</span></code> for the two states of the harmonic <code class="docutils literal notranslate"><span class="pre">j</span></code> of the period <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">psi</span></code> for the ARMA states and <code class="docutils literal notranslate"><span class="pre">delta</span></code> for the regressors.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.persistence_xreg_.html#smooth.TBATS.persistence_xreg_" title="smooth.TBATS.persistence_xreg_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_xreg_</span></code></a></p></td>
+<td><p>The smoothing parameters of the regressors, delta, or None.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.phi_.html#smooth.TBATS.phi_" title="smooth.TBATS.phi_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phi_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.profile.html#smooth.TBATS.profile" title="smooth.TBATS.profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile</span></code></a></p></td>
+<td><p>The profile of the states at the end of the sample, from which the forecasts start (R's <code class="docutils literal notranslate"><span class="pre">$profile</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.profile_observed.html#smooth.TBATS.profile_observed" title="smooth.TBATS.profile_observed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_observed</span></code></a></p></td>
+<td><p>The profile of the states at the last observed value, the origin of the forecasts after the periods without one (R's <code class="docutils literal notranslate"><span class="pre">$profileObserved</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.residuals.html#smooth.TBATS.residuals" title="smooth.TBATS.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a></p></td>
+<td><p>The errors in the space of the transformed data, NaN at the missing values; those of the location model standardised by the scale for a scale model (<code class="docutils literal notranslate"><span class="pre">sm()</span></code>), as R.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.scale.html#smooth.TBATS.scale" title="smooth.TBATS.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
+<td><p>sigma^2 for dnorm, s for the other distributions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.scale_model.html#smooth.TBATS.scale_model" title="smooth.TBATS.scale_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_model</span></code></a></p></td>
+<td><p>The attached scale model (<code class="docutils literal notranslate"><span class="pre">sm()</span></code>), or None, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>'s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.sigma.html#smooth.TBATS.sigma" title="smooth.TBATS.sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sigma</span></code></a></p></td>
+<td><p>The standard deviation of the residuals, de-biased (R's <code class="docutils literal notranslate"><span class="pre">sigma</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.states.html#smooth.TBATS.states" title="smooth.TBATS.states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">states</span></code></a></p></td>
+<td><p>The states, one row per component, from the start of the profile.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.time_elapsed.html#smooth.TBATS.time_elapsed" title="smooth.TBATS.time_elapsed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_elapsed</span></code></a></p></td>
+<td><p>The time of the fit in seconds (R's <code class="docutils literal notranslate"><span class="pre">$timeElapsed</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.transition.html#smooth.TBATS.transition" title="smooth.TBATS.transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.is_scale_.html#smooth.TBATS.is_scale_" title="smooth.TBATS.is_scale_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_scale_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.loglik_sm_.html#smooth.TBATS.loglik_sm_" title="smooth.TBATS.loglik_sm_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglik_sm_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.df_sm_.html#smooth.TBATS.df_sm_" title="smooth.TBATS.df_sm_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">df_sm_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.location_.html#smooth.TBATS.location_" title="smooth.TBATS.location_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">location_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.harmonics_.html#smooth.TBATS.harmonics_" title="smooth.TBATS.harmonics_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">harmonics_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.TBATS.trend_type_.html#smooth.TBATS.trend_type_" title="smooth.TBATS.trend_type_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trend_type_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.TBATS.lambda_.html#smooth.TBATS.lambda_" title="smooth.TBATS.lambda_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lambda_</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="smooth.AutoOM.fit.html" class="btn btn-neutral float-left" title="smooth.AutoOM.fit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="smooth.TBATS.coefbootstrap.html" class="btn btn-neutral float-right" title="smooth.TBATS.coefbootstrap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Filotas Theodosiou, Ivan Svetunkov, Leonidas Tsaprounis, Claude AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

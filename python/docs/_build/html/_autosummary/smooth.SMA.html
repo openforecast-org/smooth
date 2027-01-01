@@ -9,6 +9,7 @@
   <title>smooth.SMA &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="smooth.SMA.coefbootstrap" href="smooth.SMA.coefbootstrap.html" />
-    <link rel="prev" title="smooth.ES.transition" href="smooth.ES.transition.html" /> 
+    <link rel="prev" title="smooth.AutoCES.fit" href="smooth.AutoCES.fit.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,10 +47,12 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">smooth.SMA</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#smooth.SMA"><code class="docutils literal notranslate"><span class="pre">SMA</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#smooth.SMA.model"><code class="docutils literal notranslate"><span class="pre">SMA.model</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#smooth.SMA.ICs_"><code class="docutils literal notranslate"><span class="pre">SMA.ICs_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#smooth.SMA.ICs"><code class="docutils literal notranslate"><span class="pre">SMA.ICs</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.coefbootstrap.html">smooth.SMA.coefbootstrap</a></li>
@@ -73,9 +76,11 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.sm.html">smooth.SMA.sm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.summary.html">smooth.SMA.summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.vcov.html">smooth.SMA.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.ICs.html">smooth.SMA.ICs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.actuals.html">smooth.SMA.actuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.aic.html">smooth.SMA.aic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.aicc.html">smooth.SMA.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.arma_parameters_.html">smooth.SMA.arma_parameters_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.b_value.html">smooth.SMA.b_value</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.bic.html">smooth.SMA.bic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.bicc.html">smooth.SMA.bicc</a></li>
@@ -105,9 +110,14 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.nparam.html">smooth.SMA.nparam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.om_model.html">smooth.SMA.om_model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.orders.html">smooth.SMA.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.persistence_level_.html">smooth.SMA.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.persistence_seasonal_.html">smooth.SMA.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.persistence_trend_.html">smooth.SMA.persistence_trend_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.persistence_vector.html">smooth.SMA.persistence_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.persistence_xreg_.html">smooth.SMA.persistence_xreg_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.phi_.html">smooth.SMA.phi_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.profile.html">smooth.SMA.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.SMA.profile_observed.html">smooth.SMA.profile_observed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.residuals.html">smooth.SMA.residuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.scale.html">smooth.SMA.scale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.SMA.scale_model.html">smooth.SMA.scale_model</a></li>
@@ -122,6 +132,7 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -148,6 +159,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -172,16 +192,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -215,7 +255,7 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">SMA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.SMA" title="Link to this definition"></a></dt>
 <dd><p>Simple Moving Average in Single Source of Error state space form.</p>
 <p>SMA(m) is an AR(m) state-space model where every AR coefficient is fixed
-at 1/m. It is implemented as a thin wrapper over <a class="reference internal" href="smooth.ADAM.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a> with
+at 1/m. It is implemented as a thin wrapper over <a class="reference internal" href="../adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a> with
 <code class="docutils literal notranslate"><span class="pre">model=&quot;NNN&quot;</span></code> and the AR vector hard-coded, so it inherits the full
 ADAM fit / predict / diagnostics surface (multi-step forecasts,
 prediction intervals, residual diagnostics). If <code class="docutils literal notranslate"><span class="pre">order</span></code> is left
@@ -224,10 +264,10 @@ criterion.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>order</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Order of the moving average. If None, selected automatically using
+<li><p><strong>order</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – Order of the moving average. If None, selected automatically using
 the information criterion (ternary search when <code class="docutils literal notranslate"><span class="pre">fast=True</span></code>,
 sequential scan when <code class="docutils literal notranslate"><span class="pre">fast=False</span></code>).</p></li>
-<li><p><strong>ic</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<code class="docutils literal notranslate"><span class="pre">'AIC'</span></code>, <code class="docutils literal notranslate"><span class="pre">'AICc'</span></code>, <code class="docutils literal notranslate"><span class="pre">'BIC'</span></code>, <code class="docutils literal notranslate"><span class="pre">'BICc'</span></code>]</span>) – Information criterion used for automatic order selection.</p></li>
+<li><p><strong>ic</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'AIC'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'AICc'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'BIC'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'BICc'</span></span></code></span>]</span>) – Information criterion used for automatic order selection.</p></li>
 <li><p><strong>h</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Forecast horizon (used with <code class="docutils literal notranslate"><span class="pre">holdout=True</span></code> to reserve a test set).</p></li>
 <li><p><strong>holdout</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Whether to hold out the last <code class="docutils literal notranslate"><span class="pre">h</span></code> observations for validation.</p></li>
 <li><p><strong>fast</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If True, use ternary search for order selection (fast, finds a local
@@ -235,7 +275,9 @@ minimum). If False, evaluate all orders 1 … min(200, T) sequentially.
 When a pandas Series with a DatetimeIndex is passed, the inferred
 seasonal period is always evaluated as a candidate regardless of this flag.</p></li>
 <li><p><strong>verbose</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Verbosity level. 0 = silent.</p></li>
-<li><p><strong>**kwargs</strong> – Additional arguments passed to ADAM (e.g. <code class="docutils literal notranslate"><span class="pre">n_iterations</span></code>).</p></li>
+<li><p><strong>**kwargs</strong> – The ellipsis of R’s <code class="docutils literal notranslate"><span class="pre">sma()</span></code>: <code class="docutils literal notranslate"><span class="pre">head_length</span></code> only, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>. The other
+parameters of <code class="docutils literal notranslate"><span class="pre">ADAM</span></code> (<code class="docutils literal notranslate"><span class="pre">regressors</span></code>, <code class="docutils literal notranslate"><span class="pre">occurrence</span></code>, …) are not
+supported, and <code class="docutils literal notranslate"><span class="pre">fit()</span></code> takes no explanatory variables, as <code class="docutils literal notranslate"><span class="pre">sma()</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -251,8 +293,8 @@ seasonal period is always evaluated as a candidate regardless of this flag.</p><
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="smooth.SMA.ICs_">
-<span class="sig-name descname"><span class="pre">ICs_</span></span><a class="headerlink" href="#smooth.SMA.ICs_" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="smooth.SMA.ICs">
+<span class="sig-name descname"><span class="pre">ICs</span></span><a class="headerlink" href="#smooth.SMA.ICs" title="Link to this definition"></a></dt>
 <dd><p>IC values for each evaluated order (only present after auto-selection).
 Keys are order integers, values are IC floats.</p>
 <dl class="field-list simple">
@@ -265,7 +307,7 @@ Keys are order integers, values are IC floats.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="smooth.ADAM.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a></dt><dd><p>Parent class; all ADAM attributes are available after <code class="docutils literal notranslate"><span class="pre">fit()</span></code>.</p>
+<dt><a class="reference internal" href="../adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a></dt><dd><p>Parent class; all ADAM attributes are available after <code class="docutils literal notranslate"><span class="pre">fit()</span></code>.</p>
 </dd>
 <dt><a class="reference internal" href="../msarima.html#smooth.MSARIMA" title="smooth.MSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MSARIMA</span></code></a></dt><dd><p>General multiple-seasonal ARIMA wrapper.</p>
 </dd>
@@ -285,8 +327,8 @@ Keys are order integers, values are IC floats.</p>
 <p>Auto-selected order:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">SMA</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>   <span class="c1"># e.g. &quot;SMA(3)&quot;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">ICs_</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>   <span class="c1"># e.g. "SMA(3)"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">ICs</span><span class="p">)</span>
 </pre></div>
 </div>
 <p class="rubric">References</p>
@@ -312,7 +354,7 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.extract_sigma.html#smooth.SMA.extract_sigma" title="smooth.SMA.extract_sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extract_sigma</span></code></a>()</p></td>
 <td><p>Standard deviation implied by the scale (R: <code class="docutils literal notranslate"><span class="pre">extractSigma</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.fit.html#smooth.SMA.fit" title="smooth.SMA.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a>(y[, X])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.fit.html#smooth.SMA.fit" title="smooth.SMA.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a>(y)</p></td>
 <td><p>Fit the SMA model to time series data.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.multicov.html#smooth.SMA.multicov" title="smooth.SMA.multicov"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multicov</span></code></a>([type, h, nsim])</p></td>
@@ -340,7 +382,7 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
 <td><p>Produce <code class="docutils literal notranslate"><span class="pre">h</span></code>-step-ahead forecasts via Monte-Carlo reforecasting.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.rmultistep.html#smooth.SMA.rmultistep" title="smooth.SMA.rmultistep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rmultistep</span></code></a>([h])</p></td>
-<td><p>Return the (T-h) × h matrix of rolling in-sample multistep forecast errors.</p></td>
+<td><p>Return the (T-h+1) × h matrix of rolling in-sample multistep forecast errors.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.rstandard.html#smooth.SMA.rstandard" title="smooth.SMA.rstandard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rstandard</span></code></a>()</p></td>
 <td><p>Return standardised residuals.</p></td>
@@ -368,14 +410,20 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
 <p class="rubric">Attributes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.actuals.html#smooth.SMA.actuals" title="smooth.SMA.actuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actuals</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../sma.html#smooth.SMA.ICs" title="smooth.SMA.ICs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ICs</span></code></a></p></td>
+<td><p>of the models in the pool with a selection or a combination, by name, and of the model otherwise.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.actuals.html#smooth.SMA.actuals" title="smooth.SMA.actuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actuals</span></code></a></p></td>
 <td><p>Return original in-sample data.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.aic.html#smooth.SMA.aic" title="smooth.SMA.aic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aic</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.aic.html#smooth.SMA.aic" title="smooth.SMA.aic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aic</span></code></a></p></td>
 <td><p>Return Akaike Information Criterion.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.aicc.html#smooth.SMA.aicc" title="smooth.SMA.aicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aicc</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.aicc.html#smooth.SMA.aicc" title="smooth.SMA.aicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aicc</span></code></a></p></td>
 <td><p>Return corrected Akaike Information Criterion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.arma_parameters_.html#smooth.SMA.arma_parameters_" title="smooth.SMA.arma_parameters_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arma_parameters_</span></code></a></p></td>
+<td><p>$arma).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.b_value.html#smooth.SMA.b_value" title="smooth.SMA.b_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">b_value</span></code></a></p></td>
 <td><p>$B).</p></td>
@@ -464,8 +512,20 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.orders.html#smooth.SMA.orders" title="smooth.SMA.orders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">orders</span></code></a></p></td>
 <td><p>Return ARIMA orders as dict with 'ar', 'i', 'ma' keys.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.persistence_vector.html#smooth.SMA.persistence_vector" title="smooth.SMA.persistence_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_vector</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.persistence_level_.html#smooth.SMA.persistence_level_" title="smooth.SMA.persistence_level_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_level_</span></code></a></p></td>
+<td><p>The smoothing parameter of the level, alpha, or None.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.persistence_seasonal_.html#smooth.SMA.persistence_seasonal_" title="smooth.SMA.persistence_seasonal_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_seasonal_</span></code></a></p></td>
+<td><p>The smoothing parameters of the seasonal components, gamma.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.persistence_trend_.html#smooth.SMA.persistence_trend_" title="smooth.SMA.persistence_trend_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_trend_</span></code></a></p></td>
+<td><p>The smoothing parameter of the trend, beta, or None.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.persistence_vector.html#smooth.SMA.persistence_vector" title="smooth.SMA.persistence_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_vector</span></code></a></p></td>
 <td><p>$persistence).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.persistence_xreg_.html#smooth.SMA.persistence_xreg_" title="smooth.SMA.persistence_xreg_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_xreg_</span></code></a></p></td>
+<td><p>The smoothing parameters of the regressors, delta, or None.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.phi_.html#smooth.SMA.phi_" title="smooth.SMA.phi_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phi_</span></code></a></p></td>
 <td><p>$phi).</p></td>
@@ -473,25 +533,28 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
 <tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.profile.html#smooth.SMA.profile" title="smooth.SMA.profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile</span></code></a></p></td>
 <td><p>$profile).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.residuals.html#smooth.SMA.residuals" title="smooth.SMA.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.profile_observed.html#smooth.SMA.profile_observed" title="smooth.SMA.profile_observed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_observed</span></code></a></p></td>
+<td><p>$profileObserved).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.residuals.html#smooth.SMA.residuals" title="smooth.SMA.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a></p></td>
 <td><p>Return model residuals (errors from fitting).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.scale.html#smooth.SMA.scale" title="smooth.SMA.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
-<td><p>Internal optimisation scale of the error distribution (R: <code class="docutils literal notranslate"><span class="pre">adam_obj$scale</span></code>).</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.scale.html#smooth.SMA.scale" title="smooth.SMA.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adam_obj$scale</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.scale_model.html#smooth.SMA.scale_model" title="smooth.SMA.scale_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_model</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.scale_model.html#smooth.SMA.scale_model" title="smooth.SMA.scale_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_model</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">object$scale</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.sigma.html#smooth.SMA.sigma" title="smooth.SMA.sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sigma</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.sigma.html#smooth.SMA.sigma" title="smooth.SMA.sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sigma</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sigma(adam_obj)</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.states.html#smooth.SMA.states" title="smooth.SMA.states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">states</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.states.html#smooth.SMA.states" title="smooth.SMA.states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">states</span></code></a></p></td>
 <td><p>$states).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.time_elapsed.html#smooth.SMA.time_elapsed" title="smooth.SMA.time_elapsed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_elapsed</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.time_elapsed.html#smooth.SMA.time_elapsed" title="smooth.SMA.time_elapsed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_elapsed</span></code></a></p></td>
 <td><p>Time taken to fit the model in seconds.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.SMA.transition.html#smooth.SMA.transition" title="smooth.SMA.transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.SMA.transition.html#smooth.SMA.transition" title="smooth.SMA.transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition</span></code></a></p></td>
 <td><p>$transition).</p></td>
 </tr>
 </tbody>
@@ -502,7 +565,7 @@ Production Research. <a class="reference external" href="https://doi.org/10.1080
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="smooth.ES.transition.html" class="btn btn-neutral float-left" title="smooth.ES.transition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="smooth.AutoCES.fit.html" class="btn btn-neutral float-left" title="smooth.AutoCES.fit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="smooth.SMA.coefbootstrap.html" class="btn btn-neutral float-right" title="smooth.SMA.coefbootstrap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

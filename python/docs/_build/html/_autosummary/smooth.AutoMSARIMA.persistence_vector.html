@@ -9,6 +9,7 @@
   <title>smooth.AutoMSARIMA.persistence_vector &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -19,8 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="smooth.AutoMSARIMA.phi_" href="smooth.AutoMSARIMA.phi_.html" />
-    <link rel="prev" title="smooth.AutoMSARIMA.orders" href="smooth.AutoMSARIMA.orders.html" /> 
+    <link rel="next" title="smooth.AutoMSARIMA.persistence_xreg_" href="smooth.AutoMSARIMA.persistence_xreg_.html" />
+    <link rel="prev" title="smooth.AutoMSARIMA.persistence_trend_" href="smooth.AutoMSARIMA.persistence_trend_.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,6 +47,8 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a><ul class="current">
@@ -71,9 +74,11 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.sm.html">smooth.AutoMSARIMA.sm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.summary.html">smooth.AutoMSARIMA.summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.vcov.html">smooth.AutoMSARIMA.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.ICs.html">smooth.AutoMSARIMA.ICs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.actuals.html">smooth.AutoMSARIMA.actuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.aic.html">smooth.AutoMSARIMA.aic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.aicc.html">smooth.AutoMSARIMA.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.arma_parameters_.html">smooth.AutoMSARIMA.arma_parameters_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.b_value.html">smooth.AutoMSARIMA.b_value</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.bic.html">smooth.AutoMSARIMA.bic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.bicc.html">smooth.AutoMSARIMA.bicc</a></li>
@@ -103,12 +108,17 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.nparam.html">smooth.AutoMSARIMA.nparam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.om_model.html">smooth.AutoMSARIMA.om_model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.orders.html">smooth.AutoMSARIMA.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_level_.html">smooth.AutoMSARIMA.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_seasonal_.html">smooth.AutoMSARIMA.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_trend_.html">smooth.AutoMSARIMA.persistence_trend_</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">smooth.AutoMSARIMA.persistence_vector</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#smooth.AutoMSARIMA.persistence_vector"><code class="docutils literal notranslate"><span class="pre">AutoMSARIMA.persistence_vector</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_xreg_.html">smooth.AutoMSARIMA.persistence_xreg_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.phi_.html">smooth.AutoMSARIMA.phi_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.profile.html">smooth.AutoMSARIMA.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.profile_observed.html">smooth.AutoMSARIMA.profile_observed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.residuals.html">smooth.AutoMSARIMA.residuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.scale.html">smooth.AutoMSARIMA.scale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.scale_model.html">smooth.AutoMSARIMA.scale_model</a></li>
@@ -121,6 +131,7 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -147,6 +158,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -171,16 +191,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -212,42 +252,28 @@
 <h1>smooth.AutoMSARIMA.persistence_vector<a class="headerlink" href="#smooth-automsarima-persistence-vector" title="Link to this heading"></a></h1>
 <dl class="py property">
 <dt class="sig sig-object py" id="smooth.AutoMSARIMA.persistence_vector">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">AutoMSARIMA.</span></span><span class="sig-name descname"><span class="pre">persistence_vector</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#smooth.AutoMSARIMA.persistence_vector" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">AutoMSARIMA.</span></span><span class="sig-name descname"><span class="pre">persistence_vector</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#smooth.AutoMSARIMA.persistence_vector" title="Link to this definition"></a></dt>
 <dd><p>$persistence).</p>
-<p>Returns a dictionary containing the smoothing/persistence parameters
-that control how quickly the model adapts to new observations. Higher
-values mean faster adaptation (more weight on recent observations).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dictionary with keys <code class="docutils literal notranslate"><span class="pre">persistence_level</span></code> (alpha, 0-1),
-<code class="docutils literal notranslate"><span class="pre">persistence_trend</span></code> (beta, 0-alpha, only if model has trend),
-and <code class="docutils literal notranslate"><span class="pre">persistence_seasonal</span></code> (gamma, 0 to 1-alpha, only if model
-has seasonality).</p>
+<dd class="field-odd"><p>The elements of the persistence vector under R’s names: <code class="docutils literal notranslate"><span class="pre">alpha</span></code>,
+<code class="docutils literal notranslate"><span class="pre">beta</span></code> for the trend, <code class="docutils literal notranslate"><span class="pre">gamma</span></code> (<code class="docutils literal notranslate"><span class="pre">gamma1</span></code>, …) for the
+seasonal components, <code class="docutils literal notranslate"><span class="pre">psi</span></code> (<code class="docutils literal notranslate"><span class="pre">psi1</span></code>, …) for the ARIMA states and
+<code class="docutils literal notranslate"><span class="pre">delta1</span></code>, … for the regressors, with the parts the model has.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dict[str, Any]</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If the model has not been fitted yet.</p>
+<dd class="field-even"><p>Dict[str, float]</p>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="smooth.AutoMSARIMA.phi_.html#smooth.AutoMSARIMA.phi_" title="smooth.AutoMSARIMA.phi_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phi_</span></code></a></dt><dd><p>Damping parameter for trend</p>
-</dd>
-</dl>
-</div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;AAA&quot;</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">persistence_vector</span><span class="p">[</span><span class="s1">&#39;persistence_level&#39;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">gamma</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">persistence_vector</span><span class="p">[</span><span class="s1">&#39;persistence_seasonal&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">persistence_vector</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">]</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Estimated smoothing parameters (R</p>
+<dd class="field-odd"><p>The smoothing parameters, estimated or provided (R</p>
 </dd>
 </dl>
 </dd></dl>
@@ -258,8 +284,8 @@ has seasonality).</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="smooth.AutoMSARIMA.orders.html" class="btn btn-neutral float-left" title="smooth.AutoMSARIMA.orders" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="smooth.AutoMSARIMA.phi_.html" class="btn btn-neutral float-right" title="smooth.AutoMSARIMA.phi_" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="smooth.AutoMSARIMA.persistence_trend_.html" class="btn btn-neutral float-left" title="smooth.AutoMSARIMA.persistence_trend_" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="smooth.AutoMSARIMA.persistence_xreg_.html" class="btn btn-neutral float-right" title="smooth.AutoMSARIMA.persistence_xreg_" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

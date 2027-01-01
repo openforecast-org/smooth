@@ -1,0 +1,40 @@
+# smooth (Python)
+
+> smooth is a Python forecasting library from OpenForecast, implementing single source of error state space models: ADAM (ETS, ARIMA and regression in one model), ETS, multiple seasonal ARIMA, CES, TBATS, occurrence models for intermittent demand and SMA. The models support multiple seasonality and explanatory variables. Install with `pip install smooth`, import with `from smooth import ADAM`.
+
+Notes for agents:
+
+- The models are classes with `fit(y, X=None)` and `predict(h, X=None)`: `ADAM(model="AAN").fit(y).predict(h=12)`.
+- ETS is the class `ES`, not `ETS`. `model` is the three-letter ETS code (error, trend, seasonality), e.g. `"AAN"`, `"MAM"`, and `"ZZZ"` selects the model automatically.
+- Seasonal periods go in `lags`, e.g. `lags=[1, 12]` for monthly data. There is no `frequency`, `period` or `seasonal_periods` argument.
+- Multiple seasonality: `ADAM`, `ES`, `MSARIMA`, `CES` and `TBATS` take several periods, e.g. `lags=[1, 24, 168]` for hourly data. Non-integer periods (e.g. `lags=[1, 7, 365.25]`): use `TBATS`.
+- Explanatory variables (all the models but `SMA`, the occurrence models included): pass `X` (NumPy array or pandas DataFrame) to `fit()` and the future values to `predict()`. `regressors` is `"use"`, `"select"` (variable selection) or `"adapt"` (time-varying coefficients).
+- Automatic selection: `AutoADAM` (ETS, ARIMA orders and distribution), `AutoMSARIMA` (ARIMA orders), `AutoCES`, `AutoOM`. `TBATS` selects its harmonics, trend and ARMA orders itself.
+- Intermittent demand: `OM`, `OMG` and `AutoOM` model the probability of occurrence; `ADAM` with `occurrence` models the demand sizes and the occurrence together.
+- `predict()` returns an object with `mean`, and with `lower` and `upper` for `interval="prediction"`.
+- The R package of the same name gives the same results: `adam()`, `es()`, `msarima()`, `ces()`, `tbats()`, `om()`, `sma()`.
+
+## Models
+
+- [ADAM](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/ADAM.md): ETS, ARIMA and regression in one model, with multiple seasonality and explanatory variables
+- [AutoADAM](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/AutoADAM.md): automatic selection of the ETS model, the ARIMA orders and the distribution
+- [ES](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/ES.md): exponential smoothing (ETS, ETSX), with multiple seasonality
+- [MSARIMA](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/MSARIMA.md): multiple seasonal ARIMA, and `AutoMSARIMA` for the automatic order selection
+- [TBATS](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/TBATS.md): trigonometric seasonality, Box-Cox and ARMA, for multiple and non-integer seasonal periods
+- [CES](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/CES.md): complex exponential smoothing, and `AutoCES`
+- [OM](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/OM.md): occurrence models for intermittent demand (`OM`, `OMG`, `AutoOM`)
+- [SMA](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/SMA.md): simple moving average in state space form, with automatic order selection
+- [Scale Model](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/Scale-Model.md): `model.sm()`, a time-varying scale of the error term
+- [Simulation Functions](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/Simulation-Functions.md): `sim_es`, `sim_ssarima`, `sim_ces`, `sim_gum`, `sim_sma`, `sim_oes`
+
+## Reference
+
+- [README](https://raw.githubusercontent.com/openforecast-org/smooth/master/python/README.md): installation and examples of each model
+- [API reference](https://openforecast.org/smooth-py/api.html): classes, methods and their arguments
+- [Installation](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/Installation.md): dependencies and troubleshooting
+
+## Optional
+
+- [ADAM book](https://openforecast.org/adam/): Svetunkov (2023), the theory behind the models
+- [Changelog](https://raw.githubusercontent.com/openforecast-org/smooth/master/python/NEWS.md): release history
+- [R package](https://cran.r-project.org/package=smooth): the R implementation on CRAN

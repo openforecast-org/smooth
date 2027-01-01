@@ -20,7 +20,8 @@ mean), use the `explain-smooth` skill.
 | Level, trend, one seasonality | `adam()`, `es()`, `ces()`, `msarima()` | `ADAM`, `ES`, `CES`, `MSARIMA` |
 | Several seasonalities (e.g. hourly data: 24 and 168) | `adam()`, `es()`, `msarima()`, `ces()`, `tbats()` | `ADAM`, `ES`, `MSARIMA`, `CES`, `TBATS` |
 | Fractional seasonal periods (e.g. 52.18, 365.25) | `tbats()` | `TBATS` |
-| Intermittent demand, data with zeroes | `adam(occurrence=)`, `om()`, `omg()`, `auto.om()`, `oes()`, `oesg()` | `ADAM(occurrence=)`, `OM`, `OMG`, `AutoOM` |
+| Intermittent demand, data with zeroes: the forecast of the demand | `adam(occurrence=)` | `ADAM(occurrence=)` |
+| The probability of occurrence only | `om()`, `omg()`, `auto.om()`, `oes()`, `oesg()` | `OM`, `OMG`, `AutoOM` |
 | Explanatory variables (price, promotions, ...) | all the functions but `sma()` | all the classes but `SMA` |
 | Variance changing over time | `sm()` on a fitted model | `model.sm()` |
 | Pure ARIMA, automatic orders | `auto.msarima()` | `AutoMSARIMA` |
@@ -38,7 +39,16 @@ Notes on the choice:
 - **TBATS** is for several seasonalities and for fractional seasonal periods. It
   selects its harmonics, trend, ARMA orders and distribution itself. The periods
   of all the other models are integers.
-- **Occurrence models** give the probability of a non-zero value. `OM` / `om()`
+- **Intermittent demand** is forecast by ADAM with `occurrence`: the occurrence
+  model gives the probability of a non-zero value, the ETS or ARIMA part the
+  demand sizes, and the forecast is the two together. `occurrence` is either the
+  name of the type (`"fixed"`, `"odds-ratio"`, `"inverse-odds-ratio"`,
+  `"direct"`, `"general"`, or `"auto"` to select it), in which case ADAM fits
+  the occurrence model itself, or an already fitted occurrence model (`OM` /
+  `OMG` in Python, an `om()` / `omg()` / `oes()` object in R), which is used as
+  it stands.
+- **Occurrence models** on their own take the occurrence variable (non-zero or
+  not) and produce its probability, not the forecast of the demand. `OM` / `om()`
   supports ETS, ARIMA and explanatory variables; `OMG` / `omg()` is the general
   model with two parts; `AutoOM` / `auto.om()` selects the type. `oes()` and
   `oesg()` are the ETS-only wrappers of `om()` and `omg()`, and exist in R only:
@@ -59,7 +69,7 @@ is no `frequency`, `period` or `seasonal_periods` argument: R takes the period
 from the `ts` object, Python from `lags`.
 
 ```python
-from smooth import ADAM, ES, AutoADAM, TBATS
+from smooth import ADAM, ES, AutoADAM, TBATS, OM
 
 model = ADAM(model="ZXZ", lags=[1, 12]).fit(y)     # ETS selected by AICc
 model = ES(model="AAA", lags=[1, 12]).fit(y)       # additive Holt-Winters
@@ -74,8 +84,14 @@ model = ADAM(model="NNN", lags=[1, 12],
 # Explanatory variables: X in fit(), its future values in predict()
 model = ADAM(model="AAA", lags=[1, 12], regressors="select").fit(y, X)
 
-# Intermittent demand
+# Intermittent demand: the type of the occurrence model by its name
 model = ADAM(model="MNN", occurrence="auto").fit(y)
+
+# Intermittent demand: a fitted occurrence model passed to ADAM
+occurrence_model = OM(model="MNN", occurrence="odds-ratio").fit(y)
+occurrence_model.predict(h=12).mean           # the probabilities
+model = ADAM(model="MNN", occurrence=occurrence_model).fit(y)
+model.predict(h=12).mean                      # the demand
 ```
 
 ```r
@@ -89,6 +105,8 @@ model <- tbats(y, lags=c(1,7,365.25))
 model <- adam(y, "NNN", lags=c(1,12), orders=list(ar=c(0,0), i=c(1,1), ma=c(1,1)))
 model <- adam(data, "AAA", formula=y~price+promo, regressors="select")
 model <- adam(y, "MNN", occurrence="auto")
+occurrenceModel <- om(y, "MNN", occurrence="odds-ratio")
+model <- adam(y, "MNN", occurrence=occurrenceModel)
 ```
 
 `regressors` is `"use"` (all the variables, fixed coefficients), `"select"`

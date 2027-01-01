@@ -249,7 +249,9 @@ customize the optimization behavior via the ``nlopt_kwargs`` parameter:
    :hidden:
 
    api
+   adam
    autoadam
+   es
    ces
    sma
    msarima

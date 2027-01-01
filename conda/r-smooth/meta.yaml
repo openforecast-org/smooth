@@ -74,7 +74,10 @@ about:
     Functions implementing Single Source of Error state space models for
     purposes of time series analysis and forecasting. The package includes
     ADAM, Exponential Smoothing, SARIMA, Complex Exponential Smoothing,
-    Simple Moving Average, and several simulation functions.
+    Simple Moving Average, TBATS for multiple and fractional seasonal periods,
+    the occurrence models for intermittent demand, and several simulation
+    functions. The models support multiple seasonality and explanatory
+    variables.
   dev_url: https://github.com/openforecast-org/smooth
 
 extra:

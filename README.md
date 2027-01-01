@@ -1,6 +1,7 @@
 # smooth
 
 [![License: LGPL-2.1](https://img.shields.io/badge/License-LGPL--2.1-blue.svg)](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
+[![Context7: verified](https://img.shields.io/badge/Context7-verified-059669.svg)](https://context7.com/openforecast-org/smooth)
 
 R:
 

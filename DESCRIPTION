@@ -14,9 +14,12 @@ Description: Functions implementing Single Source of Error state space models fo
              Exponential Smoothing (Hyndman et al., 2008, <doi:10.1007/978-3-540-71918-2>),
              SARIMA (Svetunkov & Boylan, 2019 <doi: 10.1080/00207543.2019.1600764>),
              Complex Exponential Smoothing (Svetunkov & Kourentzes, 2018, <doi:10.13140/RG.2.2.24986.29123>),
-             Simple Moving Average (Svetunkov & Petropoulos, 2018 <doi:10.1080/00207543.2017.1380326>)
-             and several simulation functions. It also allows dealing with intermittent demand based on the
-             iETS framework (Svetunkov & Boylan, 2019, <doi:10.13140/RG.2.2.35897.06242>).
+             Simple Moving Average (Svetunkov & Petropoulos, 2018 <doi:10.1080/00207543.2017.1380326>),
+             TBATS for multiple and fractional seasonal periods (De Livera et al., 2011, <doi:10.1198/jasa.2011.tm09771>)
+             and several simulation functions. The models support multiple seasonality and explanatory variables.
+             It also allows dealing with intermittent demand based on the
+             iETS framework (Svetunkov & Boylan, 2019, <doi:10.13140/RG.2.2.35897.06242>),
+             with the occurrence models for the probability of demand.
 License: LGPL-2.1
 Depends:
     R (>= 3.0.2),

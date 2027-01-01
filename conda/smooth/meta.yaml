@@ -64,7 +64,10 @@ about:
     Python implementation of the smooth forecasting package. Provides ADAM
     (Augmented Dynamic Adaptive Model) for time series forecasting using
     state space models, including ETS, ARIMA, and regression in a unified
-    Single Source of Error framework.
+    Single Source of Error framework, together with CES, TBATS for multiple
+    and fractional seasonal periods, Simple Moving Average and the occurrence
+    models for intermittent demand. The models support multiple seasonality,
+    explanatory variables and prediction intervals.
   dev_url: https://github.com/openforecast-org/smooth
 
 extra:

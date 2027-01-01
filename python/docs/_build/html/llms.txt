@@ -27,6 +27,11 @@ Notes for agents:
 - [Scale Model](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/Scale-Model.md): `model.sm()`, a time-varying scale of the error term
 - [Simulation Functions](https://raw.githubusercontent.com/wiki/openforecast-org/smooth/Simulation-Functions.md): `sim_es`, `sim_ssarima`, `sim_ces`, `sim_gum`, `sim_sma`, `sim_oes`
 
+## Agent skills
+
+- [use-smooth](https://raw.githubusercontent.com/openforecast-org/smooth/master/.claude/skills/use-smooth/SKILL.md): which function to use for the data, how to fit it and to forecast with prediction intervals, in R and Python
+- [explain-smooth](https://raw.githubusercontent.com/openforecast-org/smooth/master/.claude/skills/explain-smooth/SKILL.md): how to read a fitted model, its parameters, information criteria, forecasts and plots
+
 ## Reference
 
 - [README](https://raw.githubusercontent.com/openforecast-org/smooth/master/python/README.md): installation and examples of each model

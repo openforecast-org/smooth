@@ -264,6 +264,7 @@ See the [TBATS wiki page](https://github.com/openforecast-org/smooth/wiki/TBATS)
 - [GitHub Wiki](https://github.com/openforecast-org/smooth/wiki) - Full documentation
 - [ADAM](https://github.com/openforecast-org/smooth/wiki/ADAM) - Main unified ETS/ARIMA framework
 - [Installation Guide](https://github.com/openforecast-org/smooth/wiki/Installation) - Dependencies and troubleshooting
+- For AI agents: [llms.txt](https://openforecast.org/smooth-py/llms.txt), and the skills [use-smooth](https://github.com/openforecast-org/smooth/blob/master/.claude/skills/use-smooth/SKILL.md) (choosing a model and forecasting) and [explain-smooth](https://github.com/openforecast-org/smooth/blob/master/.claude/skills/explain-smooth/SKILL.md) (reading a fitted model)
 
 The pages below document the models and their Python classes:
 

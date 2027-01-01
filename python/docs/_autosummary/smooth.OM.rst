@@ -45,6 +45,7 @@
 .. autosummary::
    :toctree:
 
+   ~OM.ICs
    ~OM.actuals
    ~OM.aic
    ~OM.aicc
@@ -87,6 +88,7 @@
    ~OM.persistence_xreg_
    ~OM.phi_
    ~OM.profile
+   ~OM.profile_observed
    ~OM.residuals
    ~OM.scale
    ~OM.scale_model

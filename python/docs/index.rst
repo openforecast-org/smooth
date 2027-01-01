@@ -18,6 +18,8 @@ Classes
    ADAM
    AutoADAM
    ES
+   CES
+   AutoCES
    SMA
    MSARIMA
    AutoMSARIMA
@@ -80,6 +82,27 @@ ES Methods
    ES.select_best_model
    ES.summary
 
+CES Methods
+-----------
+
+.. autosummary::
+   :toctree: _autosummary
+   :template: method.rst
+
+   CES.fit
+   CES.predict
+   CES.summary
+   CES.simulate
+
+AutoCES Methods
+---------------
+
+.. autosummary::
+   :toctree: _autosummary
+   :template: method.rst
+
+   AutoCES.fit
+
 SMA Methods
 -----------
 
@@ -141,11 +164,39 @@ AutoOM Methods
 
    AutoOM.fit
 
+TBATS Methods
+-------------
+
+.. autosummary::
+   :toctree: _autosummary
+   :template: method.rst
+
+   TBATS.fit
+   TBATS.predict
+   TBATS.summary
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: _autosummary
+
+   sm
+   msdecompose
+   sim_es
+   sim_ssarima
+   sim_ces
+   sim_gum
+   sim_sma
+   sim_oes
+   show_versions
+
 Utility Functions
 -----------------
 
 - :doc:`sm` - Scale model: a time-varying error scale for a fitted ADAM
 - :doc:`msdecompose` - Multiple seasonal decomposition for time series
+- :doc:`simulate` - Simulation functions: data generated from the models
 
 Optimization Settings
 ---------------------
@@ -199,9 +250,11 @@ customize the optimization behavior via the ``nlopt_kwargs`` parameter:
 
    api
    autoadam
+   ces
    sma
    msarima
    tbats
    om
    sm
    msdecompose
+   simulate

@@ -13,6 +13,9 @@ Classes
    ADAM
    AutoADAM
    ES
+   CES
+   AutoCES
+   SMA
    MSARIMA
    AutoMSARIMA
    OM
@@ -26,4 +29,12 @@ Functions
 .. autosummary::
    :toctree: _autosummary
 
+   sm
    msdecompose
+   sim_es
+   sim_ssarima
+   sim_ces
+   sim_gum
+   sim_sma
+   sim_oes
+   show_versions

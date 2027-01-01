@@ -8,7 +8,7 @@ Notes for agents:
 - ETS is the class `ES`, not `ETS`. `model` is the three-letter ETS code (error, trend, seasonality), e.g. `"AAN"`, `"MAM"`, and `"ZZZ"` selects the model automatically.
 - Seasonal periods go in `lags`, e.g. `lags=[1, 12]` for monthly data. There is no `frequency`, `period` or `seasonal_periods` argument.
 - Multiple seasonality: `ADAM`, `ES`, `MSARIMA`, `CES` and `TBATS` take several periods, e.g. `lags=[1, 24, 168]` for hourly data. Non-integer periods (e.g. `lags=[1, 7, 365.25]`): use `TBATS`.
-- Explanatory variables: pass `X` (NumPy array or pandas DataFrame) to `fit()` and the future values to `predict()`. `regressors` is `"use"`, `"select"` (variable selection) or `"adapt"` (time-varying coefficients).
+- Explanatory variables (all the models but `SMA`, the occurrence models included): pass `X` (NumPy array or pandas DataFrame) to `fit()` and the future values to `predict()`. `regressors` is `"use"`, `"select"` (variable selection) or `"adapt"` (time-varying coefficients).
 - Automatic selection: `AutoADAM` (ETS, ARIMA orders and distribution), `AutoMSARIMA` (ARIMA orders), `AutoCES`, `AutoOM`. `TBATS` selects its harmonics, trend and ARMA orders itself.
 - Intermittent demand: `OM`, `OMG` and `AutoOM` model the probability of occurrence; `ADAM` with `occurrence` models the demand sizes and the occurrence together.
 - `predict()` returns an object with `mean`, and with `lower` and `upper` for `interval="prediction"`.

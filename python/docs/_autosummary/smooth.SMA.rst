@@ -45,6 +45,7 @@
 .. autosummary::
    :toctree:
 
+   ~SMA.ICs
    ~SMA.actuals
    ~SMA.aic
    ~SMA.aicc
@@ -85,6 +86,7 @@
    ~SMA.persistence_xreg_
    ~SMA.phi_
    ~SMA.profile
+   ~SMA.profile_observed
    ~SMA.residuals
    ~SMA.scale
    ~SMA.scale_model

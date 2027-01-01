@@ -45,6 +45,7 @@
 .. autosummary::
    :toctree:
 
+   ~MSARIMA.ICs
    ~MSARIMA.actuals
    ~MSARIMA.aic
    ~MSARIMA.aicc
@@ -85,6 +86,7 @@
    ~MSARIMA.persistence_xreg_
    ~MSARIMA.phi_
    ~MSARIMA.profile
+   ~MSARIMA.profile_observed
    ~MSARIMA.residuals
    ~MSARIMA.scale
    ~MSARIMA.scale_model

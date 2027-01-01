@@ -30,6 +30,7 @@
    ~TBATS.rstandard
    ~TBATS.rstudent
    ~TBATS.simulate
+   ~TBATS.sm
    ~TBATS.summary
    ~TBATS.vcov
 
@@ -78,6 +79,7 @@
    ~TBATS.persistence_xreg_
    ~TBATS.phi_
    ~TBATS.profile
+   ~TBATS.profile_observed
    ~TBATS.residuals
    ~TBATS.scale
    ~TBATS.scale_model
@@ -85,6 +87,10 @@
    ~TBATS.states
    ~TBATS.time_elapsed
    ~TBATS.transition
+   ~TBATS.is_scale_
+   ~TBATS.loglik_sm_
+   ~TBATS.df_sm_
+   ~TBATS.location_
    ~TBATS.harmonics_
    ~TBATS.trend_type_
    ~TBATS.lambda_

@@ -9,6 +9,7 @@
   <title>API reference &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -19,8 +20,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="smooth.msdecompose" href="_autosummary/smooth.msdecompose.html" />
-    <link rel="prev" title="smooth.AutoOM.fit" href="_autosummary/smooth.AutoOM.fit.html" /> 
+    <link rel="next" title="ADAM" href="adam.html" />
+    <link rel="prev" title="smooth.show_versions" href="_autosummary/smooth.show_versions.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,12 +47,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -78,6 +82,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -102,6 +115,22 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a><ul>
@@ -109,26 +138,42 @@
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -161,29 +206,41 @@
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.ADAM.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
 <td><p>ADAM: Augmented Dynamic Adaptive Model for Time Series Forecasting.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="autoadam.html#smooth.AutoADAM" title="smooth.AutoADAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoADAM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
 <td><p>Automatic ADAM model selection.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.ES.html#smooth.ES" title="smooth.ES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ES</span></code></a>([model, lags, persistence, phi, initial, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="es.html#smooth.ES" title="smooth.ES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ES</span></code></a>([model, lags, persistence, phi, initial, ...])</p></td>
 <td><p>Exponential Smoothing in Single Source of Error (SSOE) state space model.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="msarima.html#smooth.MSARIMA" title="smooth.MSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MSARIMA</span></code></a>([orders, lags, ar_order, i_order, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ces.html#smooth.CES" title="smooth.CES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CES</span></code></a>([seasonality, lags, initial, a, b, ...])</p></td>
+<td><p>Complex Exponential Smoothing in state space form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ces.html#smooth.AutoCES" title="smooth.AutoCES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoCES</span></code></a>([seasonality, lags, initial, ic, ...])</p></td>
+<td><p>Automatic CES model selection across seasonality types.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="sma.html#smooth.SMA" title="smooth.SMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMA</span></code></a>([order, ic, h, holdout, fast, verbose])</p></td>
+<td><p>Simple Moving Average in Single Source of Error state space form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="msarima.html#smooth.MSARIMA" title="smooth.MSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MSARIMA</span></code></a>([orders, lags, ar_order, i_order, ...])</p></td>
 <td><p>Multiple Seasonal ARIMA in Single Source of Error state space form.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="msarima.html#smooth.AutoMSARIMA" title="smooth.AutoMSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoMSARIMA</span></code></a>([lags, ar_order, i_order, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="msarima.html#smooth.AutoMSARIMA" title="smooth.AutoMSARIMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoMSARIMA</span></code></a>([lags, ar_order, i_order, ...])</p></td>
 <td><p>Automatic Multiple Seasonal ARIMA with order selection.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="om.html#smooth.OM" title="smooth.OM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OM</span></code></a>([model, lags, ar_order, i_order, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.OM" title="smooth.OM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OM</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Occurrence model — state-space model for the probability of demand occurrence.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.OMG" title="smooth.OMG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OMG</span></code></a>([model_a, model_b, lags, orders_a, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="om.html#smooth.OMG" title="smooth.OMG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OMG</span></code></a>([model_a, model_b, lags, orders_a, ...])</p></td>
 <td><p>General occurrence model — two parallel ETS sub-models combined.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="om.html#smooth.AutoOM" title="smooth.AutoOM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoOM</span></code></a>([model, lags, orders, occurrence, h, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="om.html#smooth.AutoOM" title="smooth.AutoOM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutoOM</span></code></a>([model, lags, orders, occurrence, h, ...])</p></td>
 <td><p>Automatic occurrence-model selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="tbats.html#smooth.TBATS" title="smooth.TBATS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TBATS</span></code></a>([lags, harmonics, trend, lambda_bc, ...])</p></td>
+<td><p>Trigonometric Box-Cox ARMA Trend Seasonal model (De Livera et al., 2011) in the Single Source of Error framework of ADAM: the level and trend of ETS, a trigonometric seasonality for each period (fractional periods are allowed) and an ARMA in ADAM's form, all in the space of the Box-Cox transformed data.</p></td>
 </tr>
 </tbody>
 </table>
@@ -192,8 +249,32 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.msdecompose.html#smooth.msdecompose" title="smooth.msdecompose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msdecompose</span></code></a>(y[, lags, type, smoother])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sm.html#smooth.sm" title="smooth.sm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sm</span></code></a>(location[, model, lags, orders, ...])</p></td>
+<td><p>Fit a scale model for an already-estimated ADAM (R: <code class="docutils literal notranslate"><span class="pre">sm.adam</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.msdecompose.html#smooth.msdecompose" title="smooth.msdecompose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msdecompose</span></code></a>(y[, lags, type, smoother])</p></td>
 <td><p>Multiple seasonal decomposition of time series with multiple frequencies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_es.html#smooth.sim_es" title="smooth.sim_es"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_es</span></code></a>([model, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more ETS series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html#smooth.sim_ssarima" title="smooth.sim_ssarima"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_ssarima</span></code></a>([orders, lags, obs, nsim, ...])</p></td>
+<td><p>Simulate one or more SARIMA series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_ces.html#smooth.sim_ces" title="smooth.sim_ces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_ces</span></code></a>([seasonality, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more CES series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_gum.html#smooth.sim_gum" title="smooth.sim_gum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_gum</span></code></a>([orders, lags, obs, nsim, ...])</p></td>
+<td><p>Simulate one or more GUM series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.sim_sma.html#smooth.sim_sma" title="smooth.sim_sma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_sma</span></code></a>([order, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more SMA series.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/smooth.sim_oes.html#smooth.sim_oes" title="smooth.sim_oes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sim_oes</span></code></a>([model, obs, nsim, frequency, ...])</p></td>
+<td><p>Simulate one or more occurrence ETS series.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/smooth.show_versions.html#smooth.show_versions" title="smooth.show_versions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">show_versions</span></code></a>()</p></td>
+<td><p>Print system info and installed dependency versions for debugging.</p></td>
 </tr>
 </tbody>
 </table>
@@ -204,8 +285,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="_autosummary/smooth.AutoOM.fit.html" class="btn btn-neutral float-left" title="smooth.AutoOM.fit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="_autosummary/smooth.msdecompose.html" class="btn btn-neutral float-right" title="smooth.msdecompose" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="_autosummary/smooth.show_versions.html" class="btn btn-neutral float-left" title="smooth.show_versions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="adam.html" class="btn btn-neutral float-right" title="ADAM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

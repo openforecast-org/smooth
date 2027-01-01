@@ -24,9 +24,13 @@ it as a rolling window — gives several practical advantages:
 - **Automatic order selection** is available: when ``order`` is left
   unspecified, ``SMA`` evaluates a range of orders and picks the one that
   minimises an information criterion (default ``AICc``).
-- **Full ADAM API** is inherited — ``.fit()``, ``.predict()``, residual
+- **The methods of ADAM** are inherited — ``.predict()``, residual
   diagnostics, and the ``ForecastResult`` return type all behave exactly as
   for :class:`ADAM`.
+
+``SMA`` takes the parameters of R's ``sma()`` only: ``order``, ``ic``, ``h``,
+``holdout``, ``fast``, ``verbose`` and ``head_length``. It has no explanatory
+variables, so ``fit()`` takes the series alone.
 
 Internally ``SMA`` calls :class:`ADAM` with ``model="NNN"``,
 ``ar_order=m``, ``arma={"ar": [1/m] * m}``, ``initial="backcasting"``,
@@ -61,7 +65,7 @@ Automatically selected order:
    model = SMA(h=5)          # order=None → auto-select
    model.fit(y)
    print(model.model)        # e.g. "SMA(3)"
-   print(model.ICs_)         # {1: ic_1, 2: ic_2, ...} for evaluated orders
+   print(model.ICs)         # {1: ic_1, 2: ic_2, ...} for evaluated orders
 
 With holdout for validation:
 
@@ -86,7 +90,7 @@ When ``order`` is ``None``, ``SMA`` searches over orders
 - ``fast=False`` — **sequential scan** of every candidate order. Slower but
   guaranteed to find the global minimum within the search range.
 
-The IC values from the search are stored on the fitted object as ``ICs_``
+The IC values from the search are stored on the fitted object as ``ICs``
 (a dict keyed by order).
 
 References

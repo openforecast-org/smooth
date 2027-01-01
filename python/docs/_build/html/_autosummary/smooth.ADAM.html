@@ -9,6 +9,7 @@
   <title>smooth.ADAM &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -67,9 +68,11 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.sm.html">smooth.ADAM.sm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.summary.html">smooth.ADAM.summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.vcov.html">smooth.ADAM.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.ICs.html">smooth.ADAM.ICs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.actuals.html">smooth.ADAM.actuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.aic.html">smooth.ADAM.aic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.aicc.html">smooth.ADAM.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.arma_parameters_.html">smooth.ADAM.arma_parameters_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.b_value.html">smooth.ADAM.b_value</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.bic.html">smooth.ADAM.bic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.bicc.html">smooth.ADAM.bicc</a></li>
@@ -99,9 +102,14 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.nparam.html">smooth.ADAM.nparam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.om_model.html">smooth.ADAM.om_model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.orders.html">smooth.ADAM.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.persistence_level_.html">smooth.ADAM.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.persistence_seasonal_.html">smooth.ADAM.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.persistence_trend_.html">smooth.ADAM.persistence_trend_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.persistence_vector.html">smooth.ADAM.persistence_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.persistence_xreg_.html">smooth.ADAM.persistence_xreg_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.phi_.html">smooth.ADAM.phi_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.profile.html">smooth.ADAM.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.profile_observed.html">smooth.ADAM.profile_observed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.residuals.html">smooth.ADAM.residuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.scale.html">smooth.ADAM.scale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.ADAM.scale_model.html">smooth.ADAM.scale_model</a></li>
@@ -113,12 +121,15 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -145,6 +156,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -169,16 +189,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -209,7 +249,7 @@
 <h1>smooth.ADAM<a class="headerlink" href="#smooth-adam" title="Link to this heading"></a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="smooth.ADAM">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">ADAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ZXZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ar_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ma_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arima_select</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'use'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'likelihood'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_horizon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'usual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'backcasting'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_param</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_provided</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_upper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_lower</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reg_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnorm_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoother</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'conventional'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.ADAM" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">ADAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ZXZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ar_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ma_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arima_select</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'use'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'likelihood'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'usual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'backcasting'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_param</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_provided</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnorm_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoother</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'conventional'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.ADAM" title="Link to this definition"></a></dt>
 <dd><p>ADAM: Augmented Dynamic Adaptive Model for Time Series Forecasting.</p>
 <p>ADAM is an advanced state-space modeling framework that combines
 <strong>ETS</strong> (Error, Trend, Seasonal) and <strong>ARIMA</strong> components into a unified
@@ -324,7 +364,7 @@ the covariance matrix of multistep errors)</p></li>
 <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">112</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">118</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
 
 <span class="c1"># Automatic model selection</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;ZZZ&quot;</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">&quot;AICc&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ZZZ"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">"AICc"</span><span class="p">)</span>
 <span class="n">ADAM_fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ADAM_fit</span><span class="p">)</span>
 
@@ -333,9 +373,9 @@ the covariance matrix of multistep errors)</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="n">forecasts</span><span class="p">)</span>
 
 <span class="c1"># Access fitted parameters</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Alpha: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">persistence_level_</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;AICc: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">aicc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Alpha: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">persistence_level_</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AICc: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">aicc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Attributes (After Fitting)</strong>:</p>
@@ -346,7 +386,6 @@ the covariance matrix of multistep errors)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">persistence_trend_</span></code>: Trend smoothing parameter (β)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">persistence_seasonal_</span></code>: Seasonal smoothing parameter(s) (γ)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">phi_</span></code>: Damping parameter (φ)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">initial_states_</span></code>: Estimated initial states</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">arma_parameters_</span></code>: AR/MA coefficients (if ARIMA)</p></li>
 </ul>
 <p>Additional fitted attributes:</p>
@@ -427,21 +466,21 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADAM</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">112</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">118</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;ANN&quot;</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANN"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">forecasts</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Automatic model selection with multiple seasonality:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;ZZZ&quot;</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">&quot;AICc&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ZZZ"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">"AICc"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Selected model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>SARIMA(1,1,1)(1,1,1)₁₂:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;NNN&quot;</span><span class="p">,</span>  <span class="c1"># Pure ARIMA</span>
+<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">"NNN"</span><span class="p">,</span>  <span class="c1"># Pure ARIMA</span>
 <span class="gp">... </span>    <span class="n">ar_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
 <span class="gp">... </span>    <span class="n">i_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
 <span class="gp">... </span>    <span class="n">ma_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
@@ -454,24 +493,24 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <p>With external regressors:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Two regressors</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X_future</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Regressors for forecast period</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;AAN&quot;</span><span class="p">,</span> <span class="n">regressors</span><span class="o">=</span><span class="s2">&quot;use&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAN"</span><span class="p">,</span> <span class="n">regressors</span><span class="o">=</span><span class="s2">"use"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">X_future</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Fix some parameters, estimate others:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;AAA&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span>
-<span class="gp">... </span>    <span class="n">persistence</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">},</span>  <span class="c1"># Fix alpha, estimate beta and gamma</span>
-<span class="gp">... </span>    <span class="n">initial</span><span class="o">=</span><span class="s2">&quot;backcasting&quot;</span>
+<span class="gp">... </span>    <span class="n">persistence</span><span class="o">=</span><span class="p">{</span><span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">},</span>  <span class="c1"># Fix alpha, estimate beta and gamma</span>
+<span class="gp">... </span>    <span class="n">initial</span><span class="o">=</span><span class="s2">"backcasting"</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Intermittent demand forecasting:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sparse_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;ANN&quot;</span><span class="p">,</span> <span class="n">occurrence</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANN"</span><span class="p">,</span> <span class="n">occurrence</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">sparse_data</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>  <span class="c1"># Accounts for zero-demand probability</span>
 </pre></div>
@@ -521,7 +560,7 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <td><p>Produce <code class="docutils literal notranslate"><span class="pre">h</span></code>-step-ahead forecasts via Monte-Carlo reforecasting.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.rmultistep.html#smooth.ADAM.rmultistep" title="smooth.ADAM.rmultistep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rmultistep</span></code></a>([h])</p></td>
-<td><p>Return the (T-h) × h matrix of rolling in-sample multistep forecast errors.</p></td>
+<td><p>Return the (T-h+1) × h matrix of rolling in-sample multistep forecast errors.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.rstandard.html#smooth.ADAM.rstandard" title="smooth.ADAM.rstandard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rstandard</span></code></a>()</p></td>
 <td><p>Return standardised residuals.</p></td>
@@ -549,14 +588,20 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <p class="rubric">Attributes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.actuals.html#smooth.ADAM.actuals" title="smooth.ADAM.actuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actuals</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.ICs.html#smooth.ADAM.ICs" title="smooth.ADAM.ICs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ICs</span></code></a></p></td>
+<td><p>of the models in the pool with a selection or a combination, by name, and of the model otherwise.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.actuals.html#smooth.ADAM.actuals" title="smooth.ADAM.actuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actuals</span></code></a></p></td>
 <td><p>Return original in-sample data.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.aic.html#smooth.ADAM.aic" title="smooth.ADAM.aic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aic</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.aic.html#smooth.ADAM.aic" title="smooth.ADAM.aic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aic</span></code></a></p></td>
 <td><p>Return Akaike Information Criterion.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.aicc.html#smooth.ADAM.aicc" title="smooth.ADAM.aicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aicc</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.aicc.html#smooth.ADAM.aicc" title="smooth.ADAM.aicc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aicc</span></code></a></p></td>
 <td><p>Return corrected Akaike Information Criterion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.arma_parameters_.html#smooth.ADAM.arma_parameters_" title="smooth.ADAM.arma_parameters_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arma_parameters_</span></code></a></p></td>
+<td><p>$arma).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.b_value.html#smooth.ADAM.b_value" title="smooth.ADAM.b_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">b_value</span></code></a></p></td>
 <td><p>$B).</p></td>
@@ -645,8 +690,20 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.orders.html#smooth.ADAM.orders" title="smooth.ADAM.orders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">orders</span></code></a></p></td>
 <td><p>Return ARIMA orders as dict with 'ar', 'i', 'ma' keys.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.persistence_vector.html#smooth.ADAM.persistence_vector" title="smooth.ADAM.persistence_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_vector</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.persistence_level_.html#smooth.ADAM.persistence_level_" title="smooth.ADAM.persistence_level_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_level_</span></code></a></p></td>
+<td><p>The smoothing parameter of the level, alpha, or None.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.persistence_seasonal_.html#smooth.ADAM.persistence_seasonal_" title="smooth.ADAM.persistence_seasonal_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_seasonal_</span></code></a></p></td>
+<td><p>The smoothing parameters of the seasonal components, gamma.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.persistence_trend_.html#smooth.ADAM.persistence_trend_" title="smooth.ADAM.persistence_trend_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_trend_</span></code></a></p></td>
+<td><p>The smoothing parameter of the trend, beta, or None.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.persistence_vector.html#smooth.ADAM.persistence_vector" title="smooth.ADAM.persistence_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_vector</span></code></a></p></td>
 <td><p>$persistence).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.persistence_xreg_.html#smooth.ADAM.persistence_xreg_" title="smooth.ADAM.persistence_xreg_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistence_xreg_</span></code></a></p></td>
+<td><p>The smoothing parameters of the regressors, delta, or None.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.phi_.html#smooth.ADAM.phi_" title="smooth.ADAM.phi_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phi_</span></code></a></p></td>
 <td><p>$phi).</p></td>
@@ -654,25 +711,28 @@ DOI: 10.1007/s00180-023-01377-x</p></li>
 <tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.profile.html#smooth.ADAM.profile" title="smooth.ADAM.profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile</span></code></a></p></td>
 <td><p>$profile).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.residuals.html#smooth.ADAM.residuals" title="smooth.ADAM.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.profile_observed.html#smooth.ADAM.profile_observed" title="smooth.ADAM.profile_observed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_observed</span></code></a></p></td>
+<td><p>$profileObserved).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.residuals.html#smooth.ADAM.residuals" title="smooth.ADAM.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a></p></td>
 <td><p>Return model residuals (errors from fitting).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.scale.html#smooth.ADAM.scale" title="smooth.ADAM.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
-<td><p>Internal optimisation scale of the error distribution (R: <code class="docutils literal notranslate"><span class="pre">adam_obj$scale</span></code>).</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.scale.html#smooth.ADAM.scale" title="smooth.ADAM.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adam_obj$scale</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.scale_model.html#smooth.ADAM.scale_model" title="smooth.ADAM.scale_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_model</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.scale_model.html#smooth.ADAM.scale_model" title="smooth.ADAM.scale_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_model</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">object$scale</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.sigma.html#smooth.ADAM.sigma" title="smooth.ADAM.sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sigma</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.sigma.html#smooth.ADAM.sigma" title="smooth.ADAM.sigma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sigma</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sigma(adam_obj)</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.states.html#smooth.ADAM.states" title="smooth.ADAM.states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">states</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.states.html#smooth.ADAM.states" title="smooth.ADAM.states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">states</span></code></a></p></td>
 <td><p>$states).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.time_elapsed.html#smooth.ADAM.time_elapsed" title="smooth.ADAM.time_elapsed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_elapsed</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.time_elapsed.html#smooth.ADAM.time_elapsed" title="smooth.ADAM.time_elapsed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_elapsed</span></code></a></p></td>
 <td><p>Time taken to fit the model in seconds.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="smooth.ADAM.transition.html#smooth.ADAM.transition" title="smooth.ADAM.transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="smooth.ADAM.transition.html#smooth.ADAM.transition" title="smooth.ADAM.transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition</span></code></a></p></td>
 <td><p>$transition).</p></td>
 </tr>
 </tbody>

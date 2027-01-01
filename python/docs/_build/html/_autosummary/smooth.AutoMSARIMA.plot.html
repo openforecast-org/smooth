@@ -9,6 +9,7 @@
   <title>smooth.AutoMSARIMA.plot &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -46,6 +47,8 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a><ul class="current">
@@ -74,9 +77,11 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.sm.html">smooth.AutoMSARIMA.sm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.summary.html">smooth.AutoMSARIMA.summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.vcov.html">smooth.AutoMSARIMA.vcov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.ICs.html">smooth.AutoMSARIMA.ICs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.actuals.html">smooth.AutoMSARIMA.actuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.aic.html">smooth.AutoMSARIMA.aic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.aicc.html">smooth.AutoMSARIMA.aicc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.arma_parameters_.html">smooth.AutoMSARIMA.arma_parameters_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.b_value.html">smooth.AutoMSARIMA.b_value</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.bic.html">smooth.AutoMSARIMA.bic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.bicc.html">smooth.AutoMSARIMA.bicc</a></li>
@@ -106,9 +111,14 @@
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.nparam.html">smooth.AutoMSARIMA.nparam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.om_model.html">smooth.AutoMSARIMA.om_model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.orders.html">smooth.AutoMSARIMA.orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_level_.html">smooth.AutoMSARIMA.persistence_level_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_seasonal_.html">smooth.AutoMSARIMA.persistence_seasonal_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_trend_.html">smooth.AutoMSARIMA.persistence_trend_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_vector.html">smooth.AutoMSARIMA.persistence_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.persistence_xreg_.html">smooth.AutoMSARIMA.persistence_xreg_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.phi_.html">smooth.AutoMSARIMA.phi_</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.profile.html">smooth.AutoMSARIMA.profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.profile_observed.html">smooth.AutoMSARIMA.profile_observed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.residuals.html">smooth.AutoMSARIMA.residuals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.scale.html">smooth.AutoMSARIMA.scale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="smooth.AutoMSARIMA.scale_model.html">smooth.AutoMSARIMA.scale_model</a></li>
@@ -121,6 +131,7 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -147,6 +158,15 @@
 <li class="toctree-l1"><a class="reference internal" href="smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -171,16 +191,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -221,7 +261,7 @@
 <p>1  — Actuals vs Fitted</p>
 <p>2  — Standardised Residuals vs Fitted</p>
 <p>3  — Studentised Residuals vs Fitted</p>
-<p>4  — <a href="#id1"><span class="problematic" id="id2">|Residuals|</span></a> vs Fitted</p>
+<p>4  — <code class="docutils literal notranslate"><span class="pre">|Residuals|</span></code> vs Fitted</p>
 <p>5  — Residuals² vs Fitted</p>
 <p>6  — Q-Q plot (distribution-specific)</p>
 <p>7  — Actuals and Fitted over time</p>
@@ -230,7 +270,7 @@
 <p>10 — ACF of Residuals</p>
 <p>11 — PACF of Residuals</p>
 <p>12 — Model states over time</p>
-<p>13 — <a href="#id3"><span class="problematic" id="id4">|Standardised Residuals|</span></a> vs Fitted</p>
+<p>13 — <code class="docutils literal notranslate"><span class="pre">|Standardised</span> <span class="pre">Residuals|</span></code> vs Fitted</p>
 <p>14 — Standardised Residuals² vs Fitted</p>
 <p>15 — ACF of Squared Residuals</p>
 <p>16 — PACF of Squared Residuals</p>
@@ -251,7 +291,7 @@
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;AAA&quot;</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">figs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>                   <span class="c1"># default: which=[1,2,4,6]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fig</span>  <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>            <span class="c1"># single time-series plot</span>

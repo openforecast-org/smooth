@@ -1,0 +1,637 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBATS &mdash; smooth  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="OM, OMG and AutoOM" href="om.html" />
+    <link rel="prev" title="MSARIMA and AutoMSARIMA" href="msarima.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            smooth
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.predict.html">smooth.ADAM.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.predict_intervals.html">smooth.ADAM.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.select_best_model.html">smooth.ADAM.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.summary.html">smooth.ADAM.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.plot.html">smooth.ADAM.plot</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.rstandard.html">smooth.ADAM.rstandard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.rstudent.html">smooth.ADAM.rstudent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.outlierdummy.html">smooth.ADAM.outlierdummy</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.fit.html">smooth.AutoADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.predict.html">smooth.AutoADAM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.fit.html">smooth.ES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.predict.html">smooth.ES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.predict_intervals.html">smooth.ES.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.select_best_model.html">smooth.ES.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.summary.html">smooth.ES.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.fit.html">smooth.SMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict.html">smooth.SMA.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.summary.html">smooth.SMA.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.fit.html">smooth.MSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.predict.html">smooth.MSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.fit.html">smooth.AutoMSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.predict.html">smooth.AutoMSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.fit.html">smooth.OM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.predict.html">smooth.OM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.fit.html">smooth.OMG.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.predict.html">smooth.OMG.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adam.html">ADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ces.html">CES and AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sma.html">SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">TBATS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#smooth.TBATS"><code class="docutils literal notranslate"><span class="pre">TBATS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-data">The data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-model">Automatic model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#specifying-the-structure">Specifying the structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#distribution">Distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#initialisation">Initialisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#provided-parameters">Provided parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#explanatory-variables-and-intermittent-demand">Explanatory variables and intermittent demand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="om.html">OM, OMG and AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sm.html">Scale Model (sm)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msdecompose.html">msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation functions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">smooth</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">TBATS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/tbats.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tbats">
+<h1>TBATS<a class="headerlink" href="#tbats" title="Link to this heading"></a></h1>
+<p>Trigonometric Box-Cox ARMA Trend Seasonal model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="smooth.TBATS">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">TBATS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harmonics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_bc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'use'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'likelihood'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'backcasting'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'admissible'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnorm_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.TBATS" title="Link to this definition"></a></dt>
+<dd><p>Trigonometric Box-Cox ARMA Trend Seasonal model (De Livera et al., 2011) in the
+Single Source of Error framework of ADAM: the level and trend of ETS, a
+trigonometric seasonality for each period (fractional periods are allowed) and
+an ARMA in ADAM’s form, all in the space of the Box-Cox transformed data.</p>
+<p>The transform is the Box-Cox transform shifted by lambda,
+<code class="docutils literal notranslate"><span class="pre">(y**lambda</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">lambda</span> <span class="pre">+</span> <span class="pre">lambda</span></code> for <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">lambda</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">log(y)</span></code> for
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">=</span> <span class="pre">0</span></code>, which is the identity at <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">=</span> <span class="pre">1</span></code>, so that data with zeros or
+negative values are modelled as they are. The level absorbs the shift: the fit is
+that of the Box-Cox transform, with the level moved by lambda.</p>
+<p>The point forecasts are the medians: the inverse Box-Cox transform of the point
+forecasts of the transformed data. See R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code> for the details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lags</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]]</span>) – The lags of the model: 1 and the seasonal periods, which can be fractional
+(e.g. <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">7,</span> <span class="pre">365.25]</span></code>). The harmonics are fitted for every lag above 1.
+None means <code class="docutils literal notranslate"><span class="pre">[1]</span></code>.</p></li>
+<li><p><strong>harmonics</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]]</span>) – The number of harmonics for each lag above 1. None selects them by the
+information criterion on the global model.</p></li>
+<li><p><strong>trend</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;additive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;damped&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (selected by IC).</p></li>
+<li><p><strong>lambda_bc</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The Box-Cox parameter (R’s <code class="docutils literal notranslate"><span class="pre">lambda</span></code>). None estimates it in [0, 1] with
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;likelihood&quot;</span></code> and sets it to 1 otherwise. Any data can be modelled
+with 1. A value below 1 needs non-negative data, and it is set to 1 with a
+warning otherwise. With zeros it needs a loss other than the likelihood and
+a value above 0: the likelihood is then not computed (<code class="docutils literal notranslate"><span class="pre">loglik</span></code>, the
+information criteria and <code class="docutils literal notranslate"><span class="pre">ICs</span></code> are NaN, and so is <code class="docutils literal notranslate"><span class="pre">point_lik()</span></code> at the
+zeros), as the Jacobian of the transform is infinite at zero. Use
+<code class="docutils literal notranslate"><span class="pre">occurrence</span></code> to model the zeros with the likelihood.</p></li>
+<li><p><strong>orders</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>) – <code class="docutils literal notranslate"><span class="pre">{&quot;ar&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;ma&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;select&quot;:</span> <span class="pre">...}</span></code> aligned with <code class="docutils literal notranslate"><span class="pre">lags</span></code>; a single
+value refers to the lag 1. None means <code class="docutils literal notranslate"><span class="pre">{&quot;ar&quot;:</span> <span class="pre">3,</span> <span class="pre">&quot;ma&quot;:</span> <span class="pre">3,</span> <span class="pre">&quot;select&quot;:</span> <span class="pre">True}</span></code>:
+the orders up to these are screened with Hannan-Rissanen on the residuals of
+the global model and the winner is kept if it improves the IC.</p></li>
+<li><p><strong>regressors</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – How to treat the explanatory variables <code class="docutils literal notranslate"><span class="pre">X</span></code> of <a class="reference internal" href="_autosummary/smooth.TBATS.fit.html#smooth.TBATS.fit" title="smooth.TBATS.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> them
+as they are (constant coefficients), <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> them as ADAM does
+(<code class="docutils literal notranslate"><span class="pre">stepwise()</span></code> on the errors of the model chosen without them, which is
+refitted with the selected ones and kept if it improves the IC), or
+<code class="docutils literal notranslate"><span class="pre">&quot;adapt&quot;</span></code> their coefficients over time (<code class="docutils literal notranslate"><span class="pre">delta1</span></code>, …).</p></li>
+<li><p><strong>occurrence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></span>) – The occurrence of an intermittent demand. <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> fits the zeros as values,
+with a warning. A fitted <code class="docutils literal notranslate"><span class="pre">OM</span></code> / <code class="docutils literal notranslate"><span class="pre">OMG</span></code> is used as it is, and an array gives
+the probabilities of occurrence (or 0/1) of the in-sample observations, and
+possibly of the horizon. <code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;odds-ratio&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;inverse-odds-ratio&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;general&quot;</span></code> fit
+<code class="docutils literal notranslate"><span class="pre">OM(model=&quot;ZXN&quot;,</span> <span class="pre">lags=[1])</span></code> of that type: a level-only occurrence with the
+trend selected, as the seasonal pattern of the probability is hard to find in
+zeros and ones (a seasonal one can be provided as a fitted <code class="docutils literal notranslate"><span class="pre">OM</span></code>). The sizes
+are then modelled on the non-zero observations: the Box-Cox transform, its
+Jacobian and the global model use them only, and the states evolve through
+the zeros. The log-likelihood and the number of parameters include those of
+the occurrence model, and the fitted values and forecasts are the probability
+times those of the sizes (see <code class="docutils literal notranslate"><span class="pre">point</span></code> in <a class="reference internal" href="_autosummary/smooth.TBATS.predict.html#smooth.TBATS.predict" title="smooth.TBATS.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>).</p></li>
+<li><p><strong>distribution</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, in the
+space of the transformed data. With <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, the model is selected with
+<code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, whose shape nests the others (2 is the normal, 1 the Laplace and
+0.5 the S distribution), and the named distribution closest to the estimated
+shape on the log scale is then fitted on the selected structure (from the
+default starting values and from the estimates of <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, the higher
+likelihood kept); its information criterion is added to <code class="docutils literal notranslate"><span class="pre">ICs</span></code>. With a loss
+other than the likelihood, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;MAE&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;HAM&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code> otherwise, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>. The
+distribution used is <code class="docutils literal notranslate"><span class="pre">distribution_</span></code>.</p></li>
+<li><p><strong>outliers</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – What to do with the outliers, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;ignore&quot;</span></code> them, <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> a
+dummy variable for each, or <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> among the dummies and their leads and
+lags. They are found on the residuals of the global model (the regression on
+the trend, the harmonics and the regressors, at the starting value of lambda
+and on the non-zero observations), outside the <code class="docutils literal notranslate"><span class="pre">outliers_level</span></code> quantiles of
+the distribution (of <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code> with the shape estimated on the residuals for
+<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>), so no fit is added. With <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">stepwise()</span></code> chooses the
+dummies on these residuals. The dummies join the regressors in all the fits,
+with zeros over the horizon, and <code class="docutils literal notranslate"><span class="pre">regressors</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> (for the regressors of <code class="docutils literal notranslate"><span class="pre">X</span></code>), as in R’s <code class="docutils literal notranslate"><span class="pre">auto.adam()</span></code>.</p></li>
+<li><p><strong>outliers_level</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – The confidence level of the detection of the outliers (R’s <code class="docutils literal notranslate"><span class="pre">level</span></code>).</p></li>
+<li><p><strong>loss</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code>[<code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]]</span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>ic</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>h</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>holdout</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>bounds</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – As in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>; <code class="docutils literal notranslate"><span class="pre">bounds=&quot;admissible&quot;</span></code> keeps the model stable.</p></li>
+<li><p><strong>persistence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>, <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>]</span>) – The smoothing parameters, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: a vector (level, trend, a pair
+gamma1, gamma2 per period of <code class="docutils literal notranslate"><span class="pre">lags</span></code> above 1, the smoothing parameters of the
+regressors with <code class="docutils literal notranslate"><span class="pre">regressors=&quot;adapt&quot;</span></code>), used only when the structure is not
+selected, or a dict with <code class="docutils literal notranslate"><span class="pre">&quot;level&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;trend&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;seasonal&quot;</span></code> (a list
+with one pair <code class="docutils literal notranslate"><span class="pre">[gamma1,</span> <span class="pre">gamma2]</span></code> per period) and <code class="docutils literal notranslate"><span class="pre">&quot;xreg&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;alpha&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;beta&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gamma&quot;</span></code>), where only the provided elements are fixed. The
+values for the components that the model does not have are ignored.</p></li>
+<li><p><strong>phi</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The damping parameter, used with <code class="docutils literal notranslate"><span class="pre">trend=&quot;damped&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">trend=&quot;auto&quot;</span></code>,
+it is estimated with a warning, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>initial</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>]</span>) – The initialisation, as in R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>, or the initial states in the space of
+the Box-Cox transformed data (meaningful with a provided <code class="docutils literal notranslate"><span class="pre">lambda_bc</span></code>): a
+vector (level, trend, then for each period the sine coefficients of its
+harmonics followed by their cosine coefficients, the ARMA states, the
+coefficients of the regressors), used only when the structure is not selected,
+or a dict with <code class="docutils literal notranslate"><span class="pre">&quot;level&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;trend&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;seasonal&quot;</span></code> (a list with one array
+of the sine and then the cosine coefficients per period, which needs
+<code class="docutils literal notranslate"><span class="pre">harmonics</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;arma&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;xreg&quot;</span></code> (an array, or a dict by name). The
+states not provided are estimated, with <code class="docutils literal notranslate"><span class="pre">&quot;optimal&quot;</span></code> initialisation, and
+<code class="docutils literal notranslate"><span class="pre">initial_type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;provided&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">initial=&quot;gradient&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;MAE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;HAM&quot;</span></code> or the likelihood of <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>, the initial states are solved by iteratively reweighted least
+squares, which finds them only approximately: the loss is then sensitive to the
+rounding of the data (a relative change of 1e-14 in the data can move it by up
+to 1e-4), which can shift the optimum. Backcasting is recommended with these
+losses.</p></li>
+<li><p><strong>arma</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>], <code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code>, <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span>]</span>) – The parameters of the ARMA, as in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>: a dict with <code class="docutils literal notranslate"><span class="pre">&quot;ar&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;ma&quot;</span></code> (either can be left out to estimate it), or a vector with the AR and
+then the MA parameters of each lag, lag by lag. If provided, the orders are
+not selected.</p></li>
+<li><p><strong>verbose</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Not used yet (R’s <code class="docutils literal notranslate"><span class="pre">silent</span></code>).</p></li>
+<li><p><strong>nlopt_kwargs</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>) – The settings of the optimiser, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>’s: <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ub&quot;</span></code>
+(the starting values and bounds of the parameters, as R’s ellipsis),
+<code class="docutils literal notranslate"><span class="pre">&quot;maxeval&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;maxtime&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;algorithm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xtol_rel&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;xtol_abs&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ftol_rel&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ftol_abs&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;print_level&quot;</span></code>.</p></li>
+<li><p><strong>n_iterations</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>head_length</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>fi</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>step_size</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The iterations and head of backcasting, the Fisher Information with its
+step, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>.</p></li>
+<li><p><strong>gnorm_shape</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The shape of <code class="docutils literal notranslate"><span class="pre">dgnorm</span></code>, as <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>; estimated if None.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">TBATS</span></code> implements the model of De Livera, Hyndman and Snyder (2011) in the
+Single Source of Error state space framework of <a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a>: the level and
+trend of ETS, a trigonometric seasonality for each seasonal period, and an ARMA,
+all in the space of the Box-Cox transformed data. The trigonometric seasonality
+suits long and several seasonal periods (e.g. the daily and weekly patterns of
+half-hourly data), and the periods can be fractional (e.g. <code class="docutils literal notranslate"><span class="pre">lags=[1,</span> <span class="pre">7,</span> <span class="pre">365.25]</span></code>
+for daily data). It is the Python port of R’s <code class="docutils literal notranslate"><span class="pre">tbats()</span></code>, which gives the same
+results.</p>
+<section id="the-data">
+<h2>The data<a class="headerlink" href="#the-data" title="Link to this heading"></a></h2>
+<p>The example uses the half-hourly series of the R vignettes of <code class="docutils literal notranslate"><span class="pre">adam()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tbats()</span></code>, with the daily (48) and weekly (336) seasonalities, generated by
+<a class="reference internal" href="_autosummary/smooth.sim_gum.html#smooth.sim_gum" title="smooth.sim_gum"><code class="xref py py-func docutils literal notranslate"><span class="pre">sim_gum()</span></code></a> with the same initial states and smoothing parameters (the random
+errors of Python and R differ):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">sim_gum</span>
+
+<span class="n">initial_daily</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="mf">23955.09</span><span class="p">,</span> <span class="mf">24248.75</span><span class="p">,</span> <span class="mf">24848.54</span><span class="p">,</span> <span class="mf">25012.63</span><span class="p">,</span> <span class="mf">24634.14</span><span class="p">,</span> <span class="mf">24548.22</span><span class="p">,</span> <span class="mf">24544.63</span><span class="p">,</span> <span class="mf">24572.77</span><span class="p">,</span>
+    <span class="mf">24498.33</span><span class="p">,</span> <span class="mf">24250.94</span><span class="p">,</span> <span class="mf">24545.44</span><span class="p">,</span> <span class="mf">25005.92</span><span class="p">,</span> <span class="mf">26164.65</span><span class="p">,</span> <span class="mf">27038.55</span><span class="p">,</span> <span class="mf">28262.16</span><span class="p">,</span> <span class="mf">28619.83</span><span class="p">,</span>
+    <span class="mf">28892.19</span><span class="p">,</span> <span class="mf">28575.07</span><span class="p">,</span> <span class="mf">28837.87</span><span class="p">,</span> <span class="mf">28695.12</span><span class="p">,</span> <span class="mf">28623.02</span><span class="p">,</span> <span class="mf">28679.42</span><span class="p">,</span> <span class="mf">28682.16</span><span class="p">,</span> <span class="mf">28683.40</span><span class="p">,</span>
+    <span class="mf">28647.97</span><span class="p">,</span> <span class="mf">28374.42</span><span class="p">,</span> <span class="mf">28261.56</span><span class="p">,</span> <span class="mf">28199.69</span><span class="p">,</span> <span class="mf">28341.69</span><span class="p">,</span> <span class="mf">28314.12</span><span class="p">,</span> <span class="mf">28252.46</span><span class="p">,</span> <span class="mf">28491.20</span><span class="p">,</span>
+    <span class="mf">28647.98</span><span class="p">,</span> <span class="mf">28761.28</span><span class="p">,</span> <span class="mf">28560.11</span><span class="p">,</span> <span class="mf">28059.95</span><span class="p">,</span> <span class="mf">27719.22</span><span class="p">,</span> <span class="mf">27530.23</span><span class="p">,</span> <span class="mf">27315.47</span><span class="p">,</span> <span class="mf">27028.83</span><span class="p">,</span>
+    <span class="mf">26933.75</span><span class="p">,</span> <span class="mf">26961.91</span><span class="p">,</span> <span class="mf">27372.44</span><span class="p">,</span> <span class="mf">27362.18</span><span class="p">,</span> <span class="mf">27271.31</span><span class="p">,</span> <span class="mf">26365.97</span><span class="p">,</span> <span class="mf">25570.88</span><span class="p">,</span> <span class="mf">25058.01</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">initial_weekly</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="mf">23920.16</span><span class="p">,</span> <span class="mf">23026.43</span><span class="p">,</span> <span class="mf">22812.23</span><span class="p">,</span> <span class="mf">23169.52</span><span class="p">,</span> <span class="mf">23332.56</span><span class="p">,</span> <span class="mf">23129.27</span><span class="p">,</span> <span class="mf">22941.20</span><span class="p">,</span> <span class="mf">22692.40</span><span class="p">,</span>
+    <span class="mf">22607.53</span><span class="p">,</span> <span class="mf">22427.79</span><span class="p">,</span> <span class="mf">22227.64</span><span class="p">,</span> <span class="mf">22580.72</span><span class="p">,</span> <span class="mf">23871.99</span><span class="p">,</span> <span class="mf">25758.34</span><span class="p">,</span> <span class="mf">28092.21</span><span class="p">,</span> <span class="mf">30220.46</span><span class="p">,</span>
+    <span class="mf">31786.51</span><span class="p">,</span> <span class="mf">32699.80</span><span class="p">,</span> <span class="mf">33225.72</span><span class="p">,</span> <span class="mf">33788.82</span><span class="p">,</span> <span class="mf">33892.25</span><span class="p">,</span> <span class="mf">34112.97</span><span class="p">,</span> <span class="mf">34231.06</span><span class="p">,</span> <span class="mf">34449.53</span><span class="p">,</span>
+    <span class="mf">34423.61</span><span class="p">,</span> <span class="mf">34333.93</span><span class="p">,</span> <span class="mf">34085.28</span><span class="p">,</span> <span class="mf">33948.46</span><span class="p">,</span> <span class="mf">33791.81</span><span class="p">,</span> <span class="mf">33736.17</span><span class="p">,</span> <span class="mf">33536.61</span><span class="p">,</span> <span class="mf">33633.48</span><span class="p">,</span>
+    <span class="mf">33798.09</span><span class="p">,</span> <span class="mf">33918.13</span><span class="p">,</span> <span class="mf">33871.41</span><span class="p">,</span> <span class="mf">33403.75</span><span class="p">,</span> <span class="mf">32706.46</span><span class="p">,</span> <span class="mf">31929.96</span><span class="p">,</span> <span class="mf">31400.48</span><span class="p">,</span> <span class="mf">30798.24</span><span class="p">,</span>
+    <span class="mf">29958.04</span><span class="p">,</span> <span class="mf">30020.36</span><span class="p">,</span> <span class="mf">29822.62</span><span class="p">,</span> <span class="mf">30414.88</span><span class="p">,</span> <span class="mf">30100.74</span><span class="p">,</span> <span class="mf">29833.49</span><span class="p">,</span> <span class="mf">28302.29</span><span class="p">,</span> <span class="mf">26906.72</span><span class="p">,</span>
+    <span class="mf">26378.64</span><span class="p">,</span> <span class="mf">25382.11</span><span class="p">,</span> <span class="mf">25108.30</span><span class="p">,</span> <span class="mf">25407.07</span><span class="p">,</span> <span class="mf">25469.06</span><span class="p">,</span> <span class="mf">25291.89</span><span class="p">,</span> <span class="mf">25054.11</span><span class="p">,</span> <span class="mf">24802.21</span><span class="p">,</span>
+    <span class="mf">24681.89</span><span class="p">,</span> <span class="mf">24366.97</span><span class="p">,</span> <span class="mf">24134.74</span><span class="p">,</span> <span class="mf">24304.08</span><span class="p">,</span> <span class="mf">25253.99</span><span class="p">,</span> <span class="mf">26950.23</span><span class="p">,</span> <span class="mf">29080.48</span><span class="p">,</span> <span class="mf">31076.33</span><span class="p">,</span>
+    <span class="mf">32453.20</span><span class="p">,</span> <span class="mf">33232.81</span><span class="p">,</span> <span class="mf">33661.61</span><span class="p">,</span> <span class="mf">33991.21</span><span class="p">,</span> <span class="mf">34017.02</span><span class="p">,</span> <span class="mf">34164.47</span><span class="p">,</span> <span class="mf">34398.01</span><span class="p">,</span> <span class="mf">34655.21</span><span class="p">,</span>
+    <span class="mf">34746.83</span><span class="p">,</span> <span class="mf">34596.60</span><span class="p">,</span> <span class="mf">34396.54</span><span class="p">,</span> <span class="mf">34236.31</span><span class="p">,</span> <span class="mf">34153.32</span><span class="p">,</span> <span class="mf">34102.62</span><span class="p">,</span> <span class="mf">33970.92</span><span class="p">,</span> <span class="mf">34016.13</span><span class="p">,</span>
+    <span class="mf">34237.27</span><span class="p">,</span> <span class="mf">34430.08</span><span class="p">,</span> <span class="mf">34379.39</span><span class="p">,</span> <span class="mf">33944.06</span><span class="p">,</span> <span class="mf">33154.67</span><span class="p">,</span> <span class="mf">32418.62</span><span class="p">,</span> <span class="mf">31781.90</span><span class="p">,</span> <span class="mf">31208.69</span><span class="p">,</span>
+    <span class="mf">30662.59</span><span class="p">,</span> <span class="mf">30230.67</span><span class="p">,</span> <span class="mf">30062.80</span><span class="p">,</span> <span class="mf">30421.11</span><span class="p">,</span> <span class="mf">30710.54</span><span class="p">,</span> <span class="mf">30239.27</span><span class="p">,</span> <span class="mf">28949.56</span><span class="p">,</span> <span class="mf">27506.96</span><span class="p">,</span>
+    <span class="mf">26891.75</span><span class="p">,</span> <span class="mf">25946.24</span><span class="p">,</span> <span class="mf">25599.88</span><span class="p">,</span> <span class="mf">25921.47</span><span class="p">,</span> <span class="mf">26023.51</span><span class="p">,</span> <span class="mf">25826.29</span><span class="p">,</span> <span class="mf">25548.72</span><span class="p">,</span> <span class="mf">25405.78</span><span class="p">,</span>
+    <span class="mf">25210.45</span><span class="p">,</span> <span class="mf">25046.38</span><span class="p">,</span> <span class="mf">24759.76</span><span class="p">,</span> <span class="mf">24957.54</span><span class="p">,</span> <span class="mf">25815.10</span><span class="p">,</span> <span class="mf">27568.98</span><span class="p">,</span> <span class="mf">29765.24</span><span class="p">,</span> <span class="mf">31728.25</span><span class="p">,</span>
+    <span class="mf">32987.51</span><span class="p">,</span> <span class="mf">33633.74</span><span class="p">,</span> <span class="mf">34021.09</span><span class="p">,</span> <span class="mf">34407.19</span><span class="p">,</span> <span class="mf">34464.65</span><span class="p">,</span> <span class="mf">34540.67</span><span class="p">,</span> <span class="mf">34644.56</span><span class="p">,</span> <span class="mf">34756.59</span><span class="p">,</span>
+    <span class="mf">34743.81</span><span class="p">,</span> <span class="mf">34630.05</span><span class="p">,</span> <span class="mf">34506.39</span><span class="p">,</span> <span class="mf">34319.61</span><span class="p">,</span> <span class="mf">34110.96</span><span class="p">,</span> <span class="mf">33961.19</span><span class="p">,</span> <span class="mf">33876.04</span><span class="p">,</span> <span class="mf">33969.95</span><span class="p">,</span>
+    <span class="mf">34220.96</span><span class="p">,</span> <span class="mf">34444.66</span><span class="p">,</span> <span class="mf">34474.57</span><span class="p">,</span> <span class="mf">34018.83</span><span class="p">,</span> <span class="mf">33307.40</span><span class="p">,</span> <span class="mf">32718.90</span><span class="p">,</span> <span class="mf">32115.27</span><span class="p">,</span> <span class="mf">31663.53</span><span class="p">,</span>
+    <span class="mf">30903.82</span><span class="p">,</span> <span class="mf">31013.83</span><span class="p">,</span> <span class="mf">31025.04</span><span class="p">,</span> <span class="mf">31106.81</span><span class="p">,</span> <span class="mf">30681.74</span><span class="p">,</span> <span class="mf">30245.70</span><span class="p">,</span> <span class="mf">29055.49</span><span class="p">,</span> <span class="mf">27582.68</span><span class="p">,</span>
+    <span class="mf">26974.67</span><span class="p">,</span> <span class="mf">25993.83</span><span class="p">,</span> <span class="mf">25701.93</span><span class="p">,</span> <span class="mf">25940.87</span><span class="p">,</span> <span class="mf">26098.63</span><span class="p">,</span> <span class="mf">25771.85</span><span class="p">,</span> <span class="mf">25468.41</span><span class="p">,</span> <span class="mf">25315.74</span><span class="p">,</span>
+    <span class="mf">25131.87</span><span class="p">,</span> <span class="mf">24913.15</span><span class="p">,</span> <span class="mf">24641.53</span><span class="p">,</span> <span class="mf">24807.15</span><span class="p">,</span> <span class="mf">25760.85</span><span class="p">,</span> <span class="mf">27386.39</span><span class="p">,</span> <span class="mf">29570.03</span><span class="p">,</span> <span class="mf">31634.00</span><span class="p">,</span>
+    <span class="mf">32911.26</span><span class="p">,</span> <span class="mf">33603.94</span><span class="p">,</span> <span class="mf">34020.90</span><span class="p">,</span> <span class="mf">34297.65</span><span class="p">,</span> <span class="mf">34308.37</span><span class="p">,</span> <span class="mf">34504.71</span><span class="p">,</span> <span class="mf">34586.78</span><span class="p">,</span> <span class="mf">34725.81</span><span class="p">,</span>
+    <span class="mf">34765.47</span><span class="p">,</span> <span class="mf">34619.92</span><span class="p">,</span> <span class="mf">34478.54</span><span class="p">,</span> <span class="mf">34285.00</span><span class="p">,</span> <span class="mf">34071.90</span><span class="p">,</span> <span class="mf">33986.48</span><span class="p">,</span> <span class="mf">33756.85</span><span class="p">,</span> <span class="mf">33799.37</span><span class="p">,</span>
+    <span class="mf">33987.95</span><span class="p">,</span> <span class="mf">34047.32</span><span class="p">,</span> <span class="mf">33924.48</span><span class="p">,</span> <span class="mf">33580.82</span><span class="p">,</span> <span class="mf">32905.87</span><span class="p">,</span> <span class="mf">32293.86</span><span class="p">,</span> <span class="mf">31670.02</span><span class="p">,</span> <span class="mf">31092.57</span><span class="p">,</span>
+    <span class="mf">30639.73</span><span class="p">,</span> <span class="mf">30245.42</span><span class="p">,</span> <span class="mf">30281.61</span><span class="p">,</span> <span class="mf">30484.33</span><span class="p">,</span> <span class="mf">30349.51</span><span class="p">,</span> <span class="mf">29889.23</span><span class="p">,</span> <span class="mf">28570.31</span><span class="p">,</span> <span class="mf">27185.55</span><span class="p">,</span>
+    <span class="mf">26521.85</span><span class="p">,</span> <span class="mf">25543.84</span><span class="p">,</span> <span class="mf">25187.82</span><span class="p">,</span> <span class="mf">25371.59</span><span class="p">,</span> <span class="mf">25410.07</span><span class="p">,</span> <span class="mf">25077.67</span><span class="p">,</span> <span class="mf">24741.93</span><span class="p">,</span> <span class="mf">24554.62</span><span class="p">,</span>
+    <span class="mf">24427.19</span><span class="p">,</span> <span class="mf">24127.21</span><span class="p">,</span> <span class="mf">23887.55</span><span class="p">,</span> <span class="mf">24028.40</span><span class="p">,</span> <span class="mf">24981.34</span><span class="p">,</span> <span class="mf">26652.32</span><span class="p">,</span> <span class="mf">28808.00</span><span class="p">,</span> <span class="mf">30847.09</span><span class="p">,</span>
+    <span class="mf">32304.13</span><span class="p">,</span> <span class="mf">33059.02</span><span class="p">,</span> <span class="mf">33562.51</span><span class="p">,</span> <span class="mf">33878.96</span><span class="p">,</span> <span class="mf">33976.68</span><span class="p">,</span> <span class="mf">34172.61</span><span class="p">,</span> <span class="mf">34274.50</span><span class="p">,</span> <span class="mf">34328.71</span><span class="p">,</span>
+    <span class="mf">34370.12</span><span class="p">,</span> <span class="mf">34095.69</span><span class="p">,</span> <span class="mf">33797.46</span><span class="p">,</span> <span class="mf">33522.96</span><span class="p">,</span> <span class="mf">33169.94</span><span class="p">,</span> <span class="mf">32883.32</span><span class="p">,</span> <span class="mf">32586.24</span><span class="p">,</span> <span class="mf">32380.84</span><span class="p">,</span>
+    <span class="mf">32425.30</span><span class="p">,</span> <span class="mf">32532.69</span><span class="p">,</span> <span class="mf">32444.24</span><span class="p">,</span> <span class="mf">32132.49</span><span class="p">,</span> <span class="mf">31582.39</span><span class="p">,</span> <span class="mf">30926.58</span><span class="p">,</span> <span class="mf">30347.73</span><span class="p">,</span> <span class="mf">29518.04</span><span class="p">,</span>
+    <span class="mf">29070.95</span><span class="p">,</span> <span class="mf">28586.20</span><span class="p">,</span> <span class="mf">28416.94</span><span class="p">,</span> <span class="mf">28598.76</span><span class="p">,</span> <span class="mf">28529.75</span><span class="p">,</span> <span class="mf">28424.68</span><span class="p">,</span> <span class="mf">27588.76</span><span class="p">,</span> <span class="mf">26604.13</span><span class="p">,</span>
+    <span class="mf">26101.63</span><span class="p">,</span> <span class="mf">25003.82</span><span class="p">,</span> <span class="mf">24576.66</span><span class="p">,</span> <span class="mf">24634.66</span><span class="p">,</span> <span class="mf">24586.21</span><span class="p">,</span> <span class="mf">24224.92</span><span class="p">,</span> <span class="mf">23858.42</span><span class="p">,</span> <span class="mf">23577.32</span><span class="p">,</span>
+    <span class="mf">23272.28</span><span class="p">,</span> <span class="mf">22772.00</span><span class="p">,</span> <span class="mf">22215.13</span><span class="p">,</span> <span class="mf">21987.29</span><span class="p">,</span> <span class="mf">21948.95</span><span class="p">,</span> <span class="mf">22310.79</span><span class="p">,</span> <span class="mf">22853.79</span><span class="p">,</span> <span class="mf">24226.06</span><span class="p">,</span>
+    <span class="mf">25772.55</span><span class="p">,</span> <span class="mf">27266.27</span><span class="p">,</span> <span class="mf">28045.65</span><span class="p">,</span> <span class="mf">28606.14</span><span class="p">,</span> <span class="mf">28793.51</span><span class="p">,</span> <span class="mf">28755.83</span><span class="p">,</span> <span class="mf">28613.74</span><span class="p">,</span> <span class="mf">28376.47</span><span class="p">,</span>
+    <span class="mf">27900.76</span><span class="p">,</span> <span class="mf">27682.75</span><span class="p">,</span> <span class="mf">27089.10</span><span class="p">,</span> <span class="mf">26481.80</span><span class="p">,</span> <span class="mf">26062.94</span><span class="p">,</span> <span class="mf">25717.46</span><span class="p">,</span> <span class="mf">25500.27</span><span class="p">,</span> <span class="mf">25171.05</span><span class="p">,</span>
+    <span class="mf">25223.12</span><span class="p">,</span> <span class="mf">25634.63</span><span class="p">,</span> <span class="mf">26306.31</span><span class="p">,</span> <span class="mf">26822.46</span><span class="p">,</span> <span class="mf">26787.57</span><span class="p">,</span> <span class="mf">26571.18</span><span class="p">,</span> <span class="mf">26405.21</span><span class="p">,</span> <span class="mf">26148.41</span><span class="p">,</span>
+    <span class="mf">25704.47</span><span class="p">,</span> <span class="mf">25473.10</span><span class="p">,</span> <span class="mf">25265.97</span><span class="p">,</span> <span class="mf">26006.94</span><span class="p">,</span> <span class="mf">26408.68</span><span class="p">,</span> <span class="mf">26592.04</span><span class="p">,</span> <span class="mf">26224.64</span><span class="p">,</span> <span class="mf">25407.27</span><span class="p">,</span>
+    <span class="mf">25090.35</span><span class="p">,</span> <span class="mf">23930.21</span><span class="p">,</span> <span class="mf">23534.13</span><span class="p">,</span> <span class="mf">23585.75</span><span class="p">,</span> <span class="mf">23556.93</span><span class="p">,</span> <span class="mf">23230.25</span><span class="p">,</span> <span class="mf">22880.24</span><span class="p">,</span> <span class="mf">22525.52</span><span class="p">,</span>
+    <span class="mf">22236.71</span><span class="p">,</span> <span class="mf">21715.08</span><span class="p">,</span> <span class="mf">21051.17</span><span class="p">,</span> <span class="mf">20689.40</span><span class="p">,</span> <span class="mf">20099.18</span><span class="p">,</span> <span class="mf">19939.71</span><span class="p">,</span> <span class="mf">19722.69</span><span class="p">,</span> <span class="mf">20421.58</span><span class="p">,</span>
+    <span class="mf">21542.03</span><span class="p">,</span> <span class="mf">22962.69</span><span class="p">,</span> <span class="mf">23848.69</span><span class="p">,</span> <span class="mf">24958.84</span><span class="p">,</span> <span class="mf">25938.72</span><span class="p">,</span> <span class="mf">26316.56</span><span class="p">,</span> <span class="mf">26742.61</span><span class="p">,</span> <span class="mf">26990.79</span><span class="p">,</span>
+    <span class="mf">27116.94</span><span class="p">,</span> <span class="mf">27168.78</span><span class="p">,</span> <span class="mf">26464.41</span><span class="p">,</span> <span class="mf">25703.23</span><span class="p">,</span> <span class="mf">25103.56</span><span class="p">,</span> <span class="mf">24891.27</span><span class="p">,</span> <span class="mf">24715.27</span><span class="p">,</span> <span class="mf">24436.51</span><span class="p">,</span>
+    <span class="mf">24327.31</span><span class="p">,</span> <span class="mf">24473.02</span><span class="p">,</span> <span class="mf">24893.89</span><span class="p">,</span> <span class="mf">25304.13</span><span class="p">,</span> <span class="mf">25591.77</span><span class="p">,</span> <span class="mf">25653.00</span><span class="p">,</span> <span class="mf">25897.55</span><span class="p">,</span> <span class="mf">25859.32</span><span class="p">,</span>
+    <span class="mf">25918.32</span><span class="p">,</span> <span class="mf">25984.63</span><span class="p">,</span> <span class="mf">26232.01</span><span class="p">,</span> <span class="mf">26810.86</span><span class="p">,</span> <span class="mf">27209.70</span><span class="p">,</span> <span class="mf">26863.50</span><span class="p">,</span> <span class="mf">25734.54</span><span class="p">,</span> <span class="mf">24456.96</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">initial</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">336</span><span class="p">,</span> <span class="o">-</span><span class="mf">25381.7</span><span class="p">),</span>        <span class="c1"># the level, repeated over the week</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">initial_daily</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>     <span class="c1"># the daily pattern, repeated 7 times</span>
+    <span class="n">initial_weekly</span><span class="p">,</span>                <span class="c1"># the weekly pattern</span>
+<span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">sim_gum</span><span class="p">(</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">336</span><span class="p">],</span> <span class="n">obs</span><span class="o">=</span><span class="mi">3360</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mi">336</span><span class="p">,</span>
+    <span class="n">measurement</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">transition</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">persistence</span><span class="o">=</span><span class="p">[</span><span class="mf">0.045</span><span class="p">,</span> <span class="mf">0.162</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">],</span>
+    <span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">41</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">data</span>
+</pre></div>
+</div>
+</section>
+<section id="automatic-model">
+<h2>Automatic model<a class="headerlink" href="#automatic-model" title="Link to this heading"></a></h2>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">TBATS</span></code> selects the structure of the model itself:</p>
+<ol class="arabic simple">
+<li><p>the number of harmonics for each period, by the information criterion of the
+global model (a regression on a trend and the Fourier terms);</p></li>
+<li><p>the trend, comparing the models with no trend, an additive and a damped one by
+the information criterion;</p></li>
+<li><p>the orders of the ARMA (up to <code class="docutils literal notranslate"><span class="pre">orders[&quot;ar&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">orders[&quot;ma&quot;]</span></code>), screened on
+the residuals of the global model. The model with the ARMA is kept only if it
+improves the information criterion.</p></li>
+<li><p>the distribution of the error term, see <a class="reference internal" href="#distribution">Distribution</a>.</p></li>
+</ol>
+<p>The Box-Cox parameter is estimated together with the other parameters (with
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;likelihood&quot;</span></code>), unless it is provided in <code class="docutils literal notranslate"><span class="pre">lambda_bc</span></code>. The last week is
+held out:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">TBATS</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">TBATS</span><span class="p">(</span><span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">336</span><span class="p">],</span> <span class="n">h</span><span class="o">=</span><span class="mi">336</span><span class="p">,</span> <span class="n">holdout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>        <span class="c1"># TBATS(lambda, {p,q}, phi, &lt;48,k1&gt;, &lt;336,k2&gt;), AICc ...</span>
+<span class="n">model</span><span class="o">.</span><span class="n">ICs</span>           <span class="c1"># the information criteria of the candidate models</span>
+</pre></div>
+</div>
+<p>The name follows De Livera et al. (2011): TBATS(λ, {p,q}, φ, &lt;m₁,k₁&gt;, &lt;m₂,k₂&gt;),
+where λ is the Box-Cox parameter, p and q the AR and MA orders, φ the damping
+parameter (“-” without damping) and kᵢ the number of harmonics for the period
+mᵢ. The smoothing parameters γ₁ and γ₂ are shared by the harmonics of the same
+period.</p>
+<p>The forecasts are produced in the transformed space and transformed back. The
+point forecasts are by default the medians of the forecast distribution (the
+inverse transform of the point forecasts of the transformed data);
+<code class="docutils literal notranslate"><span class="pre">point=&quot;mean&quot;</span></code> gives the means:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">336</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">fc</span><span class="o">.</span><span class="n">lower</span><span class="p">,</span> <span class="n">fc</span><span class="o">.</span><span class="n">upper</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="specifying-the-structure">
+<h2>Specifying the structure<a class="headerlink" href="#specifying-the-structure" title="Link to this heading"></a></h2>
+<p>The automatic selection takes time on long series, because several models are
+estimated. If the structure is known, it can be specified directly, which is much
+faster. Here is the model with 8 and 16 harmonics, no trend, no ARMA, no
+transformation and the normal distribution:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">TBATS</span><span class="p">(</span>
+    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">336</span><span class="p">],</span>
+    <span class="n">harmonics</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span>
+    <span class="n">trend</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">{</span><span class="s2">"ar"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="n">lambda_bc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">distribution</span><span class="o">=</span><span class="s2">"dnorm"</span><span class="p">,</span>
+    <span class="n">h</span><span class="o">=</span><span class="mi">336</span><span class="p">,</span>
+    <span class="n">holdout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>        <span class="c1"># TBATS(1, {0,0}, -, &lt;48,8&gt;, &lt;336,14&gt;), AICc ...</span>
+</pre></div>
+</div>
+<p>The weekly harmonics 7 and 14 have the same frequencies as the daily harmonics 1
+and 2, so they are dropped, leaving 14 harmonics for the weekly period. The trend
+can be <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;additive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;damped&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">orders={&quot;ar&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;ma&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;select&quot;:</span> <span class="pre">False}</span></code> fits the ARMA(1,1) instead of
+selecting the orders.</p>
+</section>
+<section id="distribution">
+<h2>Distribution<a class="headerlink" href="#distribution" title="Link to this heading"></a></h2>
+<p>The error term in the space of the transformed data follows the normal
+(<code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code>), Laplace (<code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>), S (<code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code>) or Generalised Normal
+(<code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>) distribution. The last one nests the others: its shape β is 2 for
+the normal, 1 for the Laplace and 0.5 for the S distribution. The default
+<code class="docutils literal notranslate"><span class="pre">distribution=&quot;auto&quot;</span></code> uses this to choose the distribution without fitting a
+model for each one:</p>
+<ol class="arabic simple">
+<li><p>the structure of the model is selected as above, with the Generalised Normal
+distribution and its shape estimated;</p></li>
+<li><p>the named distribution closest to the estimated shape on the log scale is
+taken: the S distribution for β &lt; 0.71, the Laplace for 0.71 ≤ β &lt; 1.41 and the
+normal otherwise;</p></li>
+<li><p>this distribution is fitted on the selected structure, from the default
+starting values and from the estimates of the Generalised Normal model, and the
+fit with the higher likelihood is returned.</p></li>
+</ol>
+<p>The shape tells how heavy the tails of the error term are, so the data with
+outliers get the Laplace or the S distribution, which are less sensitive to them,
+and the data without them get the normal. The estimate of the shape is noisy, so
+the named distribution, which has one parameter less, is used even when the
+Generalised Normal one has the lower information criterion: on the hourly series of
+the M4 competition, its forecasts were more accurate than those of the Generalised
+Normal distribution and of the choice between the two by the information criterion.
+The chosen distribution and its information criterion are in the model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">distribution_</span>   <span class="c1"># "dnorm", "dlaplace" or "ds"</span>
+<span class="n">model</span><span class="o">.</span><span class="n">ICs</span>             <span class="c1"># the candidates, then the chosen distribution</span>
+</pre></div>
+</div>
+<p>The two steps after the selection add to the time of the estimation, so a known
+distribution is better specified directly, e.g. <code class="docutils literal notranslate"><span class="pre">distribution=&quot;dnorm&quot;</span></code>. With a
+loss other than the likelihood, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> is the distribution that the loss
+implies, as in <a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a>: <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">loss=&quot;MAE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code> for
+<code class="docutils literal notranslate"><span class="pre">loss=&quot;HAM&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code> otherwise.</p>
+</section>
+<section id="initialisation">
+<h2>Initialisation<a class="headerlink" href="#initialisation" title="Link to this heading"></a></h2>
+<p>The initial states are by default backcasted (<code class="docutils literal notranslate"><span class="pre">initial=&quot;backcasting&quot;</span></code>), which
+keeps the number of estimated parameters low even with many harmonics. The other
+options are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;optimal&quot;</span></code> - the initial states are estimated together with the other
+parameters, as deviations from the global model;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;two-stage&quot;</span></code> - backcasting first, then the optimisation of all parameters
+starting from its results;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code> - backcasting of all the states, including the coefficients of
+the explanatory variables;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;gradient&quot;</span></code> - the initial states are solved for exactly, by least squares,
+for each set of the other parameters. This is slower than backcasting on long
+series with many harmonics, because the solve involves all the states.</p></li>
+</ul>
+</section>
+<section id="provided-parameters">
+<h2>Provided parameters<a class="headerlink" href="#provided-parameters" title="Link to this heading"></a></h2>
+<p>As in <code class="docutils literal notranslate"><span class="pre">ADAM</span></code>, the smoothing parameters (<code class="docutils literal notranslate"><span class="pre">persistence</span></code>), the damping parameter
+(<code class="docutils literal notranslate"><span class="pre">phi</span></code>), the ARMA parameters (<code class="docutils literal notranslate"><span class="pre">arma</span></code>) and the initial states (<code class="docutils literal notranslate"><span class="pre">initial</span></code>) can be
+provided, and only the rest is estimated. The dicts name the parts that are fixed;
+the seasonal elements have one entry per period of <code class="docutils literal notranslate"><span class="pre">lags</span></code>: the pair gamma1, gamma2
+of the smoothing parameters, and the sine and then the cosine coefficients of the
+harmonics of the initial seasonality. The initial states are in the space of the
+Box-Cox transformed data, so they are meaningful with a provided <code class="docutils literal notranslate"><span class="pre">lambda_bc</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">TBATS</span><span class="p">(</span>
+    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+    <span class="n">harmonics</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+    <span class="n">trend</span><span class="o">=</span><span class="s2">"damped"</span><span class="p">,</span>
+    <span class="n">lambda_bc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">{</span><span class="s2">"ar"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="n">persistence</span><span class="o">=</span><span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"seasonal"</span><span class="p">:</span> <span class="p">[[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]},</span>
+    <span class="n">phi</span><span class="o">=</span><span class="mf">0.98</span><span class="p">,</span>
+    <span class="n">arma</span><span class="o">=</span><span class="p">{</span><span class="s2">"ar"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">},</span>
+    <span class="n">initial</span><span class="o">=</span><span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="mf">4.7</span><span class="p">},</span>
+<span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">initial_type</span>  <span class="c1"># "provided"</span>
+</pre></div>
+</div>
+<p>The vectors without names are matched with the parameters by their positions, so
+they need a structure that is not selected (the trend, the harmonics and the ARMA
+orders provided), and <code class="docutils literal notranslate"><span class="pre">phi</span></code> needs a provided damped trend: otherwise, they are
+estimated with a warning. Providing <code class="docutils literal notranslate"><span class="pre">arma</span></code> switches off the selection of the ARMA
+orders.</p>
+</section>
+<section id="explanatory-variables-and-intermittent-demand">
+<h2>Explanatory variables and intermittent demand<a class="headerlink" href="#explanatory-variables-and-intermittent-demand" title="Link to this heading"></a></h2>
+<p>Explanatory variables are passed to <code class="docutils literal notranslate"><span class="pre">fit()</span></code> in <code class="docutils literal notranslate"><span class="pre">X</span></code>, and <code class="docutils literal notranslate"><span class="pre">regressors</span></code> defines
+what to do with them: <code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code> all of them, <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> the relevant ones based on
+the information criterion, or <code class="docutils literal notranslate"><span class="pre">&quot;adapt&quot;</span></code> their parameters over time, as in
+<a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a>. The future values for the forecasts go to <code class="docutils literal notranslate"><span class="pre">predict(X=...)</span></code>.</p>
+<p>Intermittent data is handled via <code class="docutils literal notranslate"><span class="pre">occurrence</span></code>: a type of the occurrence model to
+construct (see <a class="reference internal" href="om.html"><span class="doc">OM, OMG and AutoOM</span></a>), a fitted <a class="reference internal" href="om.html#smooth.OM" title="smooth.OM"><code class="xref py py-class docutils literal notranslate"><span class="pre">OM</span></code></a> / <a class="reference internal" href="om.html#smooth.OMG" title="smooth.OMG"><code class="xref py py-class docutils literal notranslate"><span class="pre">OMG</span></code></a>, or the provided
+probabilities of occurrence. The sizes are then modelled on the non-zero values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span>
+<span class="n">y_intermittent</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">TBATS</span><span class="p">(</span><span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">occurrence</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">holdout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y_intermittent</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span>
+</pre></div>
+</div>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
+<p>The fitted model has the methods of <a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a> for the diagnostics and the
+analysis of the parameters and their uncertainty. The diagnostics are those of
+the residuals of the transformed data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>   <span class="c1"># actuals vs fitted, QQ, series, ACF</span>
+<span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>              <span class="c1"># the states, named as the components</span>
+<span class="n">model</span><span class="o">.</span><span class="n">rstandard</span><span class="p">()</span>         <span class="c1"># the standardised residuals</span>
+<span class="n">model</span><span class="o">.</span><span class="n">outlierdummy</span><span class="p">()</span>      <span class="c1"># the outliers and their dummy variables</span>
+<span class="n">model</span><span class="o">.</span><span class="n">rmultistep</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>    <span class="c1"># the in-sample multistep forecast errors</span>
+<span class="n">model</span><span class="o">.</span><span class="n">multicov</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>      <span class="c1"># their covariance</span>
+<span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>           <span class="c1"># the coefficients, log-likelihood and criteria</span>
+<span class="n">model</span><span class="o">.</span><span class="n">vcov</span><span class="p">()</span>              <span class="c1"># the covariance matrix of the parameters</span>
+<span class="n">model</span><span class="o">.</span><span class="n">confint</span><span class="p">()</span>           <span class="c1"># their confidence intervals</span>
+<span class="n">model</span><span class="o">.</span><span class="n">reapply</span><span class="p">(</span><span class="n">nsim</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>   <span class="c1"># refits with the parameters drawn from it</span>
+<span class="n">model</span><span class="o">.</span><span class="n">reforecast</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">336</span><span class="p">)</span>   <span class="c1"># forecasts with the uncertainty of the parameters</span>
+<span class="n">model</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">nsim</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>   <span class="c1"># series simulated from the model</span>
+</pre></div>
+</div>
+<p>The fitted values, residuals, states and the matrices of the state space form are
+available as <code class="docutils literal notranslate"><span class="pre">fitted</span></code>, <code class="docutils literal notranslate"><span class="pre">residuals</span></code>, <code class="docutils literal notranslate"><span class="pre">states</span></code>, <code class="docutils literal notranslate"><span class="pre">transition</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement</span></code>
+and <code class="docutils literal notranslate"><span class="pre">persistence_vector</span></code>.</p>
+</section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="adam.html#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a> — Base unified framework</p></li>
+<li><p><a class="reference internal" href="msarima.html"><span class="doc">MSARIMA and AutoMSARIMA</span></a> — Multiple seasonal ARIMA</p></li>
+<li><p><a class="reference internal" href="msdecompose.html"><span class="doc">msdecompose</span></a> — Multiple seasonal decomposition</p></li>
+<li><p><a class="reference internal" href="om.html"><span class="doc">OM, OMG and AutoOM</span></a> — Occurrence models for intermittent demand</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<p>De Livera, A.M., Hyndman, R.J., Snyder, R.D. (2011). Forecasting time series with
+complex seasonal patterns using exponential smoothing. <em>Journal of the American
+Statistical Association</em>, 106(496), 1513-1527.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="msarima.html" class="btn btn-neutral float-left" title="MSARIMA and AutoMSARIMA" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="om.html" class="btn btn-neutral float-right" title="OM, OMG and AutoOM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Filotas Theodosiou, Ivan Svetunkov, Leonidas Tsaprounis, Claude AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

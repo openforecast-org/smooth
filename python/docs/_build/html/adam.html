@@ -1,0 +1,713 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADAM &mdash; smooth  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="AutoADAM" href="autoadam.html" />
+    <link rel="prev" title="API reference" href="api.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            smooth
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.predict.html">smooth.ADAM.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.predict_intervals.html">smooth.ADAM.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.select_best_model.html">smooth.ADAM.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.summary.html">smooth.ADAM.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.plot.html">smooth.ADAM.plot</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.rstandard.html">smooth.ADAM.rstandard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.rstudent.html">smooth.ADAM.rstudent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.outlierdummy.html">smooth.ADAM.outlierdummy</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.fit.html">smooth.AutoADAM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.predict.html">smooth.AutoADAM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.fit.html">smooth.ES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.predict.html">smooth.ES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.predict_intervals.html">smooth.ES.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.select_best_model.html">smooth.ES.select_best_model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.summary.html">smooth.ES.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.fit.html">smooth.SMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict.html">smooth.SMA.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.summary.html">smooth.SMA.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.fit.html">smooth.MSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.predict.html">smooth.MSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.fit.html">smooth.AutoMSARIMA.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.predict.html">smooth.AutoMSARIMA.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.fit.html">smooth.OM.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.predict.html">smooth.OM.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.fit.html">smooth.OMG.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.predict.html">smooth.OMG.predict</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ADAM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#smooth.ADAM"><code class="docutils literal notranslate"><span class="pre">ADAM</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ets">ETS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#arima">ARIMA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#explanatory-variables">Explanatory variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#several-seasonalities">Several seasonalities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#distributions-and-losses">Distributions and losses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#intermittent-demand">Intermittent demand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forecasts-and-intervals">Forecasts and intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-fitted-model">The fitted model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ces.html">CES and AutoCES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sma.html">SMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tbats.html">TBATS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="om.html">OM, OMG and AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sm.html">Scale Model (sm)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msdecompose.html">msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation functions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">smooth</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ADAM</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/adam.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adam">
+<h1>ADAM<a class="headerlink" href="#adam" title="Link to this heading"></a></h1>
+<p>Augmented Dynamic Adaptive Model: ETS, ARIMA and regression in one model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="smooth.ADAM">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">smooth.</span></span><span class="sig-name descname"><span class="pre">ADAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ZXZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ar_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ma_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arima_select</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'use'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'likelihood'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outliers_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AICc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'usual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurrence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'backcasting'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_param</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_provided</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles_recent_table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlopt_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnorm_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoother</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'conventional'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#smooth.ADAM" title="Link to this definition"></a></dt>
+<dd><p>ADAM: Augmented Dynamic Adaptive Model for Time Series Forecasting.</p>
+<p>ADAM is an advanced state-space modeling framework that combines
+<strong>ETS</strong> (Error, Trend, Seasonal) and <strong>ARIMA</strong> components into a unified
+Single Source of Error (SSOE) model. It provides a flexible, data-driven
+approach to time series forecasting with automatic model selection,
+parameter estimation, and prediction intervals.</p>
+<p><strong>Mathematical Form</strong>:</p>
+<p>The ADAM model is specified in state-space form as:</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}y_t &amp;= o_t(w(v_{t-l}) + h(x_t, a_{t-1}) + r(v_{t-l})\epsilon_t)\\v_t &amp;= f(v_{t-l}, a_{t-1}) + g(v_{t-l}, a_{t-1}, x_t)\epsilon_t\end{aligned}\end{align} \]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(y_t\)</span>: Observed value at time t</p></li>
+<li><p><span class="math notranslate nohighlight">\(o_t\)</span>: Occurrence indicator (Bernoulli variable for intermittent
+data, 1 otherwise)</p></li>
+<li><p><span class="math notranslate nohighlight">\(v_t\)</span>: State vector (level, trend, seasonal, ARIMA components)</p></li>
+<li><p><span class="math notranslate nohighlight">\(l\)</span>: Vector of lags</p></li>
+<li><p><span class="math notranslate nohighlight">\(x_t\)</span>: Vector of exogenous variables</p></li>
+<li><p><span class="math notranslate nohighlight">\(a_t\)</span>: Parameters for exogenous variables</p></li>
+<li><p><span class="math notranslate nohighlight">\(w(\cdot)\)</span>: Measurement function</p></li>
+<li><p><span class="math notranslate nohighlight">\(r(\cdot)\)</span>: Error function (additive or multiplicative)</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(\cdot)\)</span>: Transition function (state evolution)</p></li>
+<li><p><span class="math notranslate nohighlight">\(g(\cdot)\)</span>: Persistence function (smoothing parameters)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\epsilon_t\)</span>: Error term (various distributions supported)</p></li>
+</ul>
+<p><strong>Key Features</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Unified Framework</strong>: Seamlessly combines ETS and ARIMA in a single model</p></li>
+<li><p><strong>Multiple Seasonality</strong>: Supports multiple seasonal periods
+(e.g., daily + weekly)</p></li>
+<li><p><strong>Automatic Selection</strong>: Branch &amp; Bound algorithm for efficient model selection</p></li>
+<li><p><strong>Flexible Distributions</strong>: Normal, Laplace, Gamma, Log-Normal, and more</p></li>
+<li><p><strong>Intermittent Demand</strong>: Built-in occurrence models for sparse data</p></li>
+<li><p><strong>External Regressors</strong>: Include covariates with adaptive or fixed coefficients</p></li>
+<li><p><strong>Scikit-learn Compatible</strong>: Familiar <cite>.fit()</cite> and <cite>.predict()</cite> API</p></li>
+</ol>
+<p><strong>Model Specification</strong>:</p>
+<p>Models are specified using a string notation:</p>
+<ul>
+<li><p><strong>ETS Models</strong>: “ETS” where E=Error, T=Trend, S=Seasonal</p>
+<ul class="simple">
+<li><p>E (Error): “A” (Additive), “M” (Multiplicative)</p></li>
+<li><p>T (Trend): “N” (None), “A” (Additive), “Ad” (Additive Damped),
+“M” (Multiplicative), “Md” (Multiplicative Damped)</p></li>
+<li><p>S (Seasonal): “N” (None), “A” (Additive), “M” (Multiplicative)</p></li>
+</ul>
+<p>Examples: “ANN” (Simple Exponential Smoothing), “AAN” (Holt’s Linear),
+“AAA” (Holt-Winters Additive)</p>
+</li>
+<li><p><strong>Automatic Selection</strong>:</p>
+<ul class="simple">
+<li><p>“ZZZ”: Select best model using Branch &amp; Bound</p></li>
+<li><p>“XXX”: Select only additive components</p></li>
+<li><p>“YYY”: Select only multiplicative components</p></li>
+<li><p>“ZXZ”: Auto-select error and seasonal, additive trend only (<strong>default</strong>, safer)</p></li>
+<li><p>“FFF”: Full search across all 30 ETS model types</p></li>
+</ul>
+</li>
+<li><p><strong>ARIMA Models</strong>: Specified via <cite>ar_order</cite>, <cite>i_order</cite>, <cite>ma_order</cite> parameters</p>
+<ul class="simple">
+<li><p>Supports seasonal ARIMA: SARIMA(p,d,q)(P,D,Q)m</p></li>
+<li><p>Multiple seasonality: e.g., hourly data with daily (24) and
+weekly (168) patterns</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Supported Error Distributions</strong>:</p>
+<ul class="simple">
+<li><p><strong>Normal</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dnorm&quot;</span></code>): Default for additive errors</p></li>
+<li><p><strong>Gamma</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dgamma&quot;</span></code>): Default for multiplicative errors</p></li>
+<li><p><strong>Laplace</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dlaplace&quot;</span></code>): For heavy-tailed errors (MAE loss)</p></li>
+<li><p><strong>Log-Normal</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dlnorm&quot;</span></code>): For positive-only data</p></li>
+<li><p><strong>Inverse Gaussian</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dinvgauss&quot;</span></code>): For skewed positive data</p></li>
+<li><p><strong>S distribution</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;ds&quot;</span></code>): For extremely heavy-tailed data</p></li>
+<li><p><strong>Generalized Normal</strong> (<code class="docutils literal notranslate"><span class="pre">distribution=&quot;dgnorm&quot;</span></code>): Flexible shape parameter</p></li>
+</ul>
+<p>Distribution is auto-selected based on loss function if <code class="docutils literal notranslate"><span class="pre">distribution=None</span></code>.</p>
+<p><strong>Loss Functions</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;likelihood&quot;</span></code>: Maximum likelihood estimation (<strong>default</strong>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;MSE&quot;</span></code>: Mean Squared Error</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;MAE&quot;</span></code>: Mean Absolute Error</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;HAM&quot;</span></code>: Half-Absolute Moment</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;MSEh&quot;</span></code>: Multi-step MSE (h-step ahead)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;LASSO&quot;</span></code>: L1 regularization for variable selection</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;RIDGE&quot;</span></code>: L2 regularization for shrinkage</p></li>
+</ul>
+<p><strong>Multistep loss functions</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;MSEh&quot;</span></code>: Mean Squared Error for specific h-steps ahead</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;TMSE&quot;</span></code>: Trace Mean Squared Error (sum of MSEh from 1 to h)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;GTMSE&quot;</span></code>: Geometric Trace Mean Squared Error (sum of logs of MSEh
+from 1 to h)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;MSCE&quot;</span></code>: Mean Squared Cumulative Error (sum of MSEh from 1 to h and
+covariances between them)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss=&quot;GPL&quot;</span></code>: Generalised Predictive Likelihood (minimum of the determinant of
+the covariance matrix of multistep errors)</p></li>
+</ul>
+<p><strong>Initialization Methods</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initial=&quot;optimal&quot;</span></code>: Optimize all initial states (default)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial=&quot;backcasting&quot;</span></code>: Use backcasting to initialize states</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial=&quot;two-stage&quot;</span></code>: Backcast then optimize</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial=&quot;complete&quot;</span></code>: Pure backcasting without optimization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial={&quot;level&quot;:</span> <span class="pre">100,</span> <span class="pre">...}</span></code>: Provide custom initial states</p></li>
+</ul>
+<p><strong>Workflow Example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADAM</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Generate sample data</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">112</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">118</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># Automatic model selection</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ZZZ"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">"AICc"</span><span class="p">)</span>
+<span class="n">ADAM_fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ADAM_fit</span><span class="p">)</span>
+
+<span class="c1"># Generate 12-step ahead forecasts with intervals</span>
+<span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">forecasts</span><span class="p">)</span>
+
+<span class="c1"># Access fitted parameters</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Alpha: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">persistence_level_</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AICc: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">aicc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Attributes (After Fitting)</strong>:</p>
+<p>The model stores fitted results as attributes with trailing underscores
+(scikit-learn convention):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">persistence_level_</span></code>: Level smoothing parameter (α)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">persistence_trend_</span></code>: Trend smoothing parameter (β)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">persistence_seasonal_</span></code>: Seasonal smoothing parameter(s) (γ)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phi_</span></code>: Damping parameter (φ)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">arma_parameters_</span></code>: AR/MA coefficients (if ARIMA)</p></li>
+</ul>
+<p>Additional fitted attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code>: Full model specification string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">coef</span></code>: Estimated parameter vector B</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">states</span></code>: State matrix over time</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">persistence_vector</span></code>: Named persistence parameters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transition</span></code>: Transition matrix</p></li>
+</ul>
+<p><strong>Performance Considerations</strong>:</p>
+<ul class="simple">
+<li><p><strong>Small Data</strong> (T &lt; 100): Use “backcasting” initialization,
+it’s faster</p></li>
+<li><p><strong>Large Data</strong> (T &gt; 1000): “optimal” initialization works well</p></li>
+<li><p><strong>Multiple Seasonality</strong>: Can be slow; consider simpler models
+first</p></li>
+<li><p><strong>Model Selection</strong>: “ZZZ” with Branch &amp; Bound is much faster than
+“FFF” exhaustive search</p></li>
+</ul>
+<p><strong>Common Use Cases</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Automatic Forecasting</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;ZXZ&quot;,</span> <span class="pre">lags=[12])</span></code> -
+Let the model choose</p></li>
+<li><p><strong>Intermittent Demand</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;ANN&quot;,</span> <span class="pre">occurrence=&quot;auto&quot;)</span></code> -
+For sparse data</p></li>
+<li><p><strong>External Regressors</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;AAN&quot;).fit(y,</span> <span class="pre">X=regressors)</span></code> -
+Include covariates</p></li>
+<li><p><strong>Multiple Seasonality</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;AAA&quot;,</span> <span class="pre">lags=[24,</span> <span class="pre">168])</span></code> -
+Hourly data with daily/weekly patterns</p></li>
+<li><p><strong>ARIMA</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;NNN&quot;,</span> <span class="pre">ar_order=1,</span> <span class="pre">i_order=1,</span> <span class="pre">ma_order=1)</span></code> -
+Pure ARIMA(1,1,1)</p></li>
+<li><p><strong>Custom Model</strong>: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;MAM&quot;,</span> <span class="pre">persistence={&quot;alpha&quot;:</span> <span class="pre">0.3})</span></code> -
+Fix some parameters</p></li>
+</ol>
+<p><strong>Comparison to R’s smooth::adam</strong>:</p>
+<p>This Python implementation is a direct translation of the R smooth
+package’s <code class="docutils literal notranslate"><span class="pre">adam()</span></code> function, maintaining mathematical equivalence
+while adapting to scikit-learn conventions:</p>
+<ul class="simple">
+<li><p>R: <code class="docutils literal notranslate"><span class="pre">adam(data,</span> <span class="pre">model=&quot;ZZZ&quot;,</span> <span class="pre">h=10)</span></code> →
+Python: <code class="docutils literal notranslate"><span class="pre">ADAM(model=&quot;ZZZ&quot;).fit(y).predict(h=10)</span></code></p></li>
+<li><p>R: <code class="docutils literal notranslate"><span class="pre">persistence=list(alpha=0.3)</span></code> → Python: <code class="docutils literal notranslate"><span class="pre">persistence={&quot;alpha&quot;:</span> <span class="pre">0.3}</span></code></p></li>
+<li><p>R: <code class="docutils literal notranslate"><span class="pre">orders=list(ar=c(1,1))</span></code> → Python: <code class="docutils literal notranslate"><span class="pre">ar_order=[1,</span> <span class="pre">1]</span></code></p></li>
+</ul>
+<p><strong>References</strong>:</p>
+<ul class="simple">
+<li><p>Svetunkov, I. (2023). Forecasting and Analytics with the Augmented Dynamic
+Adaptive Model. <a class="reference external" href="https://openforecast.org/adam/">https://openforecast.org/adam/</a></p></li>
+<li><p>Hyndman, R.J., et al. (2008). “Forecasting with Exponential Smoothing”</p></li>
+<li><p>Svetunkov, I. &amp; Boylan, J.E. (2017). “State-space ARIMA for
+supply-chain forecasting”</p></li>
+<li><p>Svetunkov, I. &amp; Kourentzes, N. &amp; Killick, R. (2023). “Multi-step
+estimators and shrinkage effect in time series models”.
+DOI: 10.1007/s00180-023-01377-x</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">adam.fit</span></code></dt><dd><p>Fit the ADAM model to data</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">adam.predict</span></code></dt><dd><p>Generate point forecasts</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">adam.predict_intervals</span></code></dt><dd><p>Generate prediction intervals</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">selector</span></code></dt><dd><p>Automatic model selection function</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimator</span></code></dt><dd><p>Parameter estimation function</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">forecaster</span></code></dt><dd><p>Forecasting function</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">print</span></code></dt><dd><p>Print the outputs of the ADAM class</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<p>Simple exponential smoothing:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADAM</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">112</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">136</span><span class="p">,</span> <span class="mi">119</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">118</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANN"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">forecasts</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Automatic model selection with multiple seasonality:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ZZZ"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span> <span class="n">ic</span><span class="o">=</span><span class="s2">"AICc"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selected model: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>SARIMA(1,1,1)(1,1,1)₁₂:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">"NNN"</span><span class="p">,</span>  <span class="c1"># Pure ARIMA</span>
+<span class="gp">... </span>    <span class="n">ar_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">i_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">ma_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">]</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With external regressors:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Two regressors</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X_future</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Regressors for forecast period</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAN"</span><span class="p">,</span> <span class="n">regressors</span><span class="o">=</span><span class="s2">"use"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">X_future</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Fix some parameters, estimate others:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">persistence</span><span class="o">=</span><span class="p">{</span><span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">},</span>  <span class="c1"># Fix alpha, estimate beta and gamma</span>
+<span class="gp">... </span>    <span class="n">initial</span><span class="o">=</span><span class="s2">"backcasting"</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Intermittent demand forecasting:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sparse_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANN"</span><span class="p">,</span> <span class="n">occurrence</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">sparse_data</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forecasts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>  <span class="c1"># Accounts for zero-demand probability</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ADAM</span></code> is the main model of the package (Svetunkov, 2023). It is a Single Source
+of Error state space model, which unites:</p>
+<ul class="simple">
+<li><p><strong>ETS</strong>: the exponential smoothing with the error, the trend and the seasonality
+of the additive or multiplicative type;</p></li>
+<li><p><strong>ARIMA</strong>: with several seasonal lags;</p></li>
+<li><p><strong>regression</strong>: the explanatory variables with fixed or time-varying
+coefficients;</p></li>
+<li><p><strong>several seasonalities</strong>, e.g. the daily and the weekly one of hourly data;</p></li>
+<li><p><strong>a set of distributions</strong> of the error term (Normal, Laplace, S, Generalised
+Normal, Log-Normal, Gamma, Inverse Gaussian);</p></li>
+<li><p><strong>an occurrence model</strong> for intermittent demand;</p></li>
+<li><p><strong>a scale model</strong> for a time-varying variance (see <a class="reference internal" href="sm.html"><span class="doc">Scale Model (sm)</span></a>).</p></li>
+</ul>
+<p>The other classes of the package are <code class="docutils literal notranslate"><span class="pre">ADAM</span></code> with some of its parameters fixed:
+<a class="reference internal" href="es.html#smooth.ES" title="smooth.ES"><code class="xref py py-class docutils literal notranslate"><span class="pre">ES</span></code></a> is the pure ETS, <a class="reference internal" href="msarima.html#smooth.MSARIMA" title="smooth.MSARIMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">MSARIMA</span></code></a> the pure ARIMA, <a class="reference internal" href="sma.html#smooth.SMA" title="smooth.SMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SMA</span></code></a> the
+simple moving average. <a class="reference internal" href="autoadam.html#smooth.AutoADAM" title="smooth.AutoADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">AutoADAM</span></code></a> selects the distribution and the ARIMA
+orders on top of the ETS model. <code class="docutils literal notranslate"><span class="pre">ADAM</span></code> is the Python port of R’s <code class="docutils literal notranslate"><span class="pre">adam()</span></code>,
+which gives the same results.</p>
+</section>
+<section id="ets">
+<h2>ETS<a class="headerlink" href="#ets" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">model</span></code> is the ETS code of three letters, the error, the trend and the
+seasonality: <code class="docutils literal notranslate"><span class="pre">&quot;N&quot;</span></code> (none), <code class="docutils literal notranslate"><span class="pre">&quot;A&quot;</span></code> (additive), <code class="docutils literal notranslate"><span class="pre">&quot;M&quot;</span></code> (multiplicative), and
+<code class="docutils literal notranslate"><span class="pre">&quot;Ad&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;Md&quot;</span></code> for the damped trend. <code class="docutils literal notranslate"><span class="pre">lags</span></code> holds the seasonal periods.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADAM</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">t</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+
+<span class="c1"># ETS(A,A,A) on monthly data</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>                <span class="c1"># the summary of the model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="p">)</span>     <span class="c1"># ETS(AAA)</span>
+
+<span class="n">fc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">mean</span>
+</pre></div>
+</div>
+<p>The letters <code class="docutils literal notranslate"><span class="pre">&quot;Z&quot;</span></code> (any type), <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code> (none or additive) and <code class="docutils literal notranslate"><span class="pre">&quot;Y&quot;</span></code> (none or
+multiplicative) select the component by the information criterion <code class="docutils literal notranslate"><span class="pre">ic</span></code>. The
+default is <code class="docutils literal notranslate"><span class="pre">model=&quot;ZXZ&quot;</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ZXZ"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="p">)</span>     <span class="c1"># the selected model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">aicc</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arima">
+<h2>ARIMA<a class="headerlink" href="#arima" title="Link to this heading"></a></h2>
+<p>The orders are given either by <code class="docutils literal notranslate"><span class="pre">ar_order</span></code>, <code class="docutils literal notranslate"><span class="pre">i_order</span></code> and <code class="docutils literal notranslate"><span class="pre">ma_order</span></code>, or by
+the dict <code class="docutils literal notranslate"><span class="pre">orders</span></code>, with a value per lag. <code class="docutils literal notranslate"><span class="pre">model=&quot;NNN&quot;</span></code> switches the ETS off:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># SARIMA(0,1,1)(0,1,1)[12]</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"NNN"</span><span class="p">,</span>
+    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">{</span><span class="s2">"ar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># ETS(A,N,N) with AR(1) and the seasonal MA(1)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANN"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">ar_order</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">ma_order</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># The orders selected up to the given ones</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"NNN"</span><span class="p">,</span>
+    <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+    <span class="n">orders</span><span class="o">=</span><span class="p">{</span><span class="s2">"ar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"i"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"select"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="msarima.html"><span class="doc">MSARIMA and AutoMSARIMA</span></a> for the pure ARIMA and <a class="reference internal" href="autoadam.html"><span class="doc">AutoADAM</span></a> for the precedence of
+the order arguments.</p>
+</section>
+<section id="explanatory-variables">
+<h2>Explanatory variables<a class="headerlink" href="#explanatory-variables" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">X</span></code> of <code class="docutils literal notranslate"><span class="pre">fit()</span></code> is a NumPy array or a pandas DataFrame (the names of its
+columns become the names of the variables), and <code class="docutils literal notranslate"><span class="pre">X</span></code> of <code class="docutils literal notranslate"><span class="pre">predict()</span></code> holds
+their future values. <code class="docutils literal notranslate"><span class="pre">regressors</span></code> defines what to do with them:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;use&quot;</span></code>: all the variables, with fixed coefficients;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code>: the selection of the variables by the information criterion;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;adapt&quot;</span></code>: time-varying coefficients.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="s2">"promo"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">120</span><span class="p">)}</span>
+<span class="p">)</span>
+<span class="n">y_x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">X</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">X</span><span class="p">[</span><span class="s2">"promo"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">X_future</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="s2">"promo"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">)}</span>
+<span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">regressors</span><span class="o">=</span><span class="s2">"use"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y_x</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="n">X_future</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="several-seasonalities">
+<h2>Several seasonalities<a class="headerlink" href="#several-seasonalities" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lags</span></code> takes several seasonal periods, and the model has a seasonal component
+for each of them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Eight weeks of hourly data with the daily and the weekly seasonality</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">y_hourly</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="mi">1000</span>
+    <span class="o">+</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">hours</span> <span class="o">/</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="o">+</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">hours</span> <span class="o">/</span> <span class="mi">168</span><span class="p">)</span>
+    <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hours</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"ANA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">24</span><span class="p">,</span> <span class="mi">168</span><span class="p">])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y_hourly</span><span class="p">)</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">48</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The periods of <code class="docutils literal notranslate"><span class="pre">ADAM</span></code> are integers. For the fractional ones (e.g. 365.25) and
+for the long ones see <a class="reference internal" href="tbats.html"><span class="doc">TBATS</span></a>.</p>
+</section>
+<section id="distributions-and-losses">
+<h2>Distributions and losses<a class="headerlink" href="#distributions-and-losses" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">distribution</span></code> is one of <code class="docutils literal notranslate"><span class="pre">&quot;dnorm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dlaplace&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dgnorm&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;dlnorm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dgamma&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;dinvgauss&quot;</span></code>. By default it is the Normal for
+the additive error and the Gamma for the multiplicative one. <code class="docutils literal notranslate"><span class="pre">loss</span></code> is the
+likelihood by default, and can be <code class="docutils literal notranslate"><span class="pre">&quot;MSE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;MAE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;HAM&quot;</span></code>, one of the
+multistep losses (<code class="docutils literal notranslate"><span class="pre">&quot;MSEh&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;TMSE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;GTMSE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;MSCE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;GPL&quot;</span></code>),
+<code class="docutils literal notranslate"><span class="pre">&quot;LASSO&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;RIDGE&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"MAM"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">distribution</span><span class="o">=</span><span class="s2">"dgamma"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAN"</span><span class="p">,</span> <span class="n">loss</span><span class="o">=</span><span class="s2">"MAE"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="intermittent-demand">
+<h2>Intermittent demand<a class="headerlink" href="#intermittent-demand" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">occurrence</span></code> adds the model of the probability of a non-zero demand, so that the
+ETS or ARIMA part describes the demand sizes: <code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;odds-ratio&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;inverse-odds-ratio&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;direct&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;general&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> for the
+selection among them. See <a class="reference internal" href="om.html"><span class="doc">OM, OMG and AutoOM</span></a> for the occurrence models on their own.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">y_intermittent</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"MNN"</span><span class="p">,</span> <span class="n">occurrence</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y_intermittent</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">model_name</span><span class="p">)</span>     <span class="c1"># e.g. iETS(MNN)[F]</span>
+</pre></div>
+</div>
+</section>
+<section id="forecasts-and-intervals">
+<h2>Forecasts and intervals<a class="headerlink" href="#forecasts-and-intervals" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">predict()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">ForecastResult</span></code> with the point forecasts in <code class="docutils literal notranslate"><span class="pre">mean</span></code>
+and, if <code class="docutils literal notranslate"><span class="pre">interval</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, the bounds in <code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code>,
+with a column per quantile:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">fc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">])</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">mean</span>             <span class="c1"># pandas Series</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">lower</span>            <span class="c1"># columns 0.1 and 0.025</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">upper</span>            <span class="c1"># columns 0.9 and 0.975</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>   <span class="c1"># all of them in one DataFrame</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">interval</span></code> can also be <code class="docutils literal notranslate"><span class="pre">&quot;simulated&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;approximate&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;semiparametric&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nonparametric&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;empirical&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">side</span></code> gives the one-sided intervals, and <code class="docutils literal notranslate"><span class="pre">cumulative=True</span></code>
+the forecast of the sum over the horizon (e.g. the demand over the lead time).</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">holdout=True</span></code> the last <code class="docutils literal notranslate"><span class="pre">h</span></code> observations are left out of the estimation,
+and the error measures of the forecast for them are in <code class="docutils literal notranslate"><span class="pre">accuracy</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">ADAM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"AAA"</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="n">h</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">holdout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">holdout_data</span>
+<span class="n">model</span><span class="o">.</span><span class="n">accuracy</span>      <span class="c1"># dict: ME, MAE, MSE, MASE, RMSSE, ...</span>
+</pre></div>
+</div>
+</section>
+<section id="the-fitted-model">
+<h2>The fitted model<a class="headerlink" href="#the-fitted-model" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">fitted</span>                <span class="c1"># the fitted values</span>
+<span class="n">model</span><span class="o">.</span><span class="n">residuals</span>             <span class="c1"># the residuals</span>
+<span class="n">model</span><span class="o">.</span><span class="n">states</span>                <span class="c1"># the states: level, trend, seasonal, ...</span>
+<span class="n">model</span><span class="o">.</span><span class="n">persistence_vector</span>    <span class="c1"># the smoothing parameters</span>
+<span class="n">model</span><span class="o">.</span><span class="n">loglik</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">aicc</span>    <span class="c1"># the likelihood and the information criteria</span>
+<span class="n">model</span><span class="o">.</span><span class="n">sigma</span>                 <span class="c1"># the scale of the error term</span>
+<span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>             <span class="c1"># the parameters with their standard errors</span>
+<span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>                <span class="c1"># the diagnostic plots</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">rstandard</span><span class="p">()</span>           <span class="c1"># the standardised residuals</span>
+<span class="n">model</span><span class="o">.</span><span class="n">outlierdummy</span><span class="p">()</span>        <span class="c1"># the dummy variables of the outliers</span>
+</pre></div>
+</div>
+<p>The full list of the attributes and the methods is in the reference of the class:
+<a class="reference internal" href="#smooth.ADAM" title="smooth.ADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADAM</span></code></a>.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<p>Svetunkov, I. (2023). <em>Forecasting and Analytics with the Augmented Dynamic
+Adaptive Model (ADAM).</em> Chapman and Hall/CRC. <a class="reference external" href="https://openforecast.org/adam/">https://openforecast.org/adam/</a></p>
+</section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="autoadam.html#smooth.AutoADAM" title="smooth.AutoADAM"><code class="xref py py-class docutils literal notranslate"><span class="pre">AutoADAM</span></code></a> — The selection of the distribution and the ARIMA orders</p></li>
+<li><p><a class="reference internal" href="es.html#smooth.ES" title="smooth.ES"><code class="xref py py-class docutils literal notranslate"><span class="pre">ES</span></code></a> — Exponential smoothing</p></li>
+<li><p><a class="reference internal" href="msarima.html#smooth.MSARIMA" title="smooth.MSARIMA"><code class="xref py py-class docutils literal notranslate"><span class="pre">MSARIMA</span></code></a> — Multiple seasonal ARIMA</p></li>
+<li><p><a class="reference internal" href="sm.html"><span class="doc">Scale Model (sm)</span></a> — Scale model</p></li>
+<li><p><a class="reference internal" href="simulate.html"><span class="doc">Simulation functions</span></a> — Simulation functions</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api.html" class="btn btn-neutral float-left" title="API reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autoadam.html" class="btn btn-neutral float-right" title="AutoADAM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Filotas Theodosiou, Ivan Svetunkov, Leonidas Tsaprounis, Claude AI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -45,6 +45,7 @@
 .. autosummary::
    :toctree:
 
+   ~AutoADAM.ICs
    ~AutoADAM.actuals
    ~AutoADAM.aic
    ~AutoADAM.aicc
@@ -85,6 +86,7 @@
    ~AutoADAM.persistence_xreg_
    ~AutoADAM.phi_
    ~AutoADAM.profile
+   ~AutoADAM.profile_observed
    ~AutoADAM.residuals
    ~AutoADAM.scale
    ~AutoADAM.scale_model

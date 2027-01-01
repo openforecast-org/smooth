@@ -8,6 +8,7 @@
   <title>Index &mdash; smooth  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -43,12 +44,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.html">smooth.ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoADAM.html">smooth.AutoADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.html">smooth.ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.html">smooth.CES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.html">smooth.AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.html">smooth.SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.MSARIMA.html">smooth.MSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoMSARIMA.html">smooth.AutoMSARIMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OM.html">smooth.OM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.OMG.html">smooth.OMG</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.html">smooth.AutoOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.html">smooth.TBATS</a></li>
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ADAM.fit.html">smooth.ADAM.fit</a></li>
@@ -75,6 +79,15 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.ES.summary.html">smooth.ES.summary</a></li>
 </ul>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.fit.html">smooth.CES.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.predict.html">smooth.CES.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.summary.html">smooth.CES.summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.CES.simulate.html">smooth.CES.simulate</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoCES.fit.html">smooth.AutoCES.fit</a></li>
+</ul>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.fit.html">smooth.SMA.fit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict.html">smooth.SMA.predict</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.SMA.predict_intervals.html">smooth.SMA.predict_intervals</a></li>
@@ -99,16 +112,36 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.AutoOM.fit.html">smooth.AutoOM.fit</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.fit.html">smooth.TBATS.fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.predict.html">smooth.TBATS.predict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.TBATS.summary.html">smooth.TBATS.summary</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sm.html">smooth.sm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.msdecompose.html">smooth.msdecompose</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_es.html">smooth.sim_es</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ssarima.html">smooth.sim_ssarima</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_ces.html">smooth.sim_ces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_gum.html">smooth.sim_gum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_sma.html">smooth.sim_sma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.sim_oes.html">smooth.sim_oes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/smooth.show_versions.html">smooth.show_versions</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adam.html">ADAM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="autoadam.html">AutoADAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es.html">ES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ces.html">CES and AutoCES</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sma.html">SMA</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msarima.html">MSARIMA and AutoMSARIMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tbats.html">TBATS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="om.html">OM, OMG and AutoOM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sm.html">Scale Model (sm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="msdecompose.html">msdecompose</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lowess.html">lowess</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation functions</a></li>
 </ul>
 
         </div>
@@ -167,6 +200,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.actuals.html#smooth.AutoMSARIMA.actuals">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.actuals.html#smooth.CES.actuals">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.actuals.html#smooth.ES.actuals">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.actuals.html#smooth.MSARIMA.actuals">(smooth.MSARIMA property)</a>
@@ -177,8 +212,10 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.actuals.html#smooth.SMA.actuals">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.actuals.html#smooth.TBATS.actuals">(smooth.TBATS property)</a>
+</li>
       </ul></li>
-      <li><a href="_autosummary/smooth.ADAM.html#smooth.ADAM">ADAM (class in smooth)</a>
+      <li><a href="_autosummary/smooth.ADAM.html#smooth.ADAM">ADAM (class in smooth)</a>, <a href="adam.html#smooth.ADAM">[1]</a>
 </li>
       <li><a href="_autosummary/smooth.ADAM.aic.html#smooth.ADAM.aic">aic (smooth.ADAM property)</a>
 
@@ -197,9 +234,9 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.aic.html#smooth.SMA.aic">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.aic.html#smooth.TBATS.aic">(smooth.TBATS property)</a>
+</li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/smooth.ADAM.aicc.html#smooth.ADAM.aicc">aicc (smooth.ADAM property)</a>
 
       <ul>
@@ -217,8 +254,34 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.aicc.html#smooth.SMA.aicc">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.aicc.html#smooth.TBATS.aicc">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="simulate.html#smooth.SimulateResult.arma">arma (smooth.SimulateResult attribute)</a>
+</li>
+      <li><a href="_autosummary/smooth.ADAM.arma_parameters_.html#smooth.ADAM.arma_parameters_">arma_parameters_ (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.arma_parameters_.html#smooth.AutoADAM.arma_parameters_">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.arma_parameters_.html#smooth.AutoMSARIMA.arma_parameters_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.arma_parameters_.html#smooth.ES.arma_parameters_">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.arma_parameters_.html#smooth.MSARIMA.arma_parameters_">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.arma_parameters_.html#smooth.OM.arma_parameters_">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.arma_parameters_.html#smooth.SMA.arma_parameters_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.arma_parameters_.html#smooth.TBATS.arma_parameters_">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.AutoADAM.html#smooth.AutoADAM">AutoADAM (class in smooth)</a>, <a href="autoadam.html#smooth.AutoADAM">[1]</a>
+</li>
+      <li><a href="_autosummary/smooth.AutoCES.html#smooth.AutoCES">AutoCES (class in smooth)</a>, <a href="ces.html#smooth.AutoCES">[1]</a>
 </li>
       <li><a href="_autosummary/smooth.AutoMSARIMA.html#smooth.AutoMSARIMA">AutoMSARIMA (class in smooth)</a>, <a href="msarima.html#smooth.AutoMSARIMA">[1]</a>
 </li>
@@ -237,6 +300,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.b_value.html#smooth.AutoMSARIMA.b_value">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.b_value.html#smooth.CES.b_value">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.b_value.html#smooth.ES.b_value">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.b_value.html#smooth.MSARIMA.b_value">(smooth.MSARIMA property)</a>
@@ -246,6 +311,8 @@
         <li><a href="_autosummary/smooth.OMG.b_value.html#smooth.OMG.b_value">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.b_value.html#smooth.SMA.b_value">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.b_value.html#smooth.TBATS.b_value">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.bic.html#smooth.ADAM.bic">bic (smooth.ADAM property)</a>
@@ -264,6 +331,8 @@
         <li><a href="_autosummary/smooth.OMG.bic.html#smooth.OMG.bic">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.bic.html#smooth.SMA.bic">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.bic.html#smooth.TBATS.bic">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -285,6 +354,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.bicc.html#smooth.SMA.bicc">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.bicc.html#smooth.TBATS.bicc">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -292,12 +363,16 @@
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.CES.html#smooth.CES">CES (class in smooth)</a>, <a href="ces.html#smooth.CES">[1]</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.coef.html#smooth.ADAM.coef">coef (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.coef.html#smooth.AutoADAM.coef">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.coef.html#smooth.AutoMSARIMA.coef">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.coef.html#smooth.CES.coef">(smooth.CES attribute)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.coef.html#smooth.ES.coef">(smooth.ES property)</a>
 </li>
@@ -309,6 +384,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.coef.html#smooth.SMA.coef">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.coef.html#smooth.TBATS.coef">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.coef_names.html#smooth.ADAM.coef_names">coef_names (smooth.ADAM property)</a>
 
@@ -316,6 +393,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.coef_names.html#smooth.AutoADAM.coef_names">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.coef_names.html#smooth.AutoMSARIMA.coef_names">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.coef_names.html#smooth.CES.coef_names">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.coef_names.html#smooth.ES.coef_names">(smooth.ES property)</a>
 </li>
@@ -327,6 +406,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.coef_names.html#smooth.SMA.coef_names">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.coef_names.html#smooth.TBATS.coef_names">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.coefbootstrap.html#smooth.ADAM.coefbootstrap">coefbootstrap() (smooth.ADAM method)</a>
 
@@ -334,6 +415,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.coefbootstrap.html#smooth.AutoADAM.coefbootstrap">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.coefbootstrap.html#smooth.AutoMSARIMA.coefbootstrap">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.coefbootstrap.html#smooth.CES.coefbootstrap">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.coefbootstrap.html#smooth.ES.coefbootstrap">(smooth.ES method)</a>
 </li>
@@ -345,6 +428,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.coefbootstrap.html#smooth.SMA.coefbootstrap">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.coefbootstrap.html#smooth.TBATS.coefbootstrap">(smooth.TBATS method)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -354,6 +439,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.confint.html#smooth.AutoADAM.confint">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.confint.html#smooth.AutoMSARIMA.confint">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.confint.html#smooth.CES.confint">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.confint.html#smooth.ES.confint">(smooth.ES method)</a>
 </li>
@@ -365,7 +452,11 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.confint.html#smooth.SMA.confint">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.confint.html#smooth.TBATS.confint">(smooth.TBATS method)</a>
+</li>
       </ul></li>
+      <li><a href="simulate.html#smooth.SimulateResult.constant">constant (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.constant_value.html#smooth.ADAM.constant_value">constant_value (smooth.ADAM property)</a>
 
       <ul>
@@ -395,23 +486,35 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.data.html#smooth.AutoMSARIMA.data">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.data.html#smooth.CES.data">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.data.html#smooth.ES.data">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.data.html#smooth.MSARIMA.data">(smooth.MSARIMA property)</a>
 </li>
         <li><a href="_autosummary/smooth.OM.data.html#smooth.OM.data">(smooth.OM property)</a>
 </li>
+        <li><a href="_autosummary/smooth.OMG.data.html#smooth.OMG.data">(smooth.OMG property)</a>
+</li>
+        <li><a href="simulate.html#smooth.SimulateResult.data">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.data.html#smooth.SMA.data">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.data.html#smooth.TBATS.data">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.TBATS.df_sm_.html#smooth.TBATS.df_sm_">df_sm_ (smooth.TBATS attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.distribution_.html#smooth.ADAM.distribution_">distribution_ (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.distribution_.html#smooth.AutoADAM.distribution_">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.distribution_.html#smooth.AutoMSARIMA.distribution_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.distribution_.html#smooth.CES.distribution_">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.distribution_.html#smooth.ES.distribution_">(smooth.ES property)</a>
 </li>
@@ -422,6 +525,8 @@
         <li><a href="_autosummary/smooth.OMG.distribution_.html#smooth.OMG.distribution_">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.distribution_.html#smooth.SMA.distribution_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.distribution_.html#smooth.TBATS.distribution_">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -437,6 +542,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.error_type.html#smooth.AutoMSARIMA.error_type">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.error_type.html#smooth.CES.error_type">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.error_type.html#smooth.ES.error_type">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.error_type.html#smooth.MSARIMA.error_type">(smooth.MSARIMA property)</a>
@@ -445,8 +552,10 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.error_type.html#smooth.SMA.error_type">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.error_type.html#smooth.TBATS.error_type">(smooth.TBATS property)</a>
+</li>
       </ul></li>
-      <li><a href="_autosummary/smooth.ES.html#smooth.ES">ES (class in smooth)</a>
+      <li><a href="_autosummary/smooth.ES.html#smooth.ES">ES (class in smooth)</a>, <a href="es.html#smooth.ES">[1]</a>
 </li>
       <li><a href="_autosummary/smooth.ADAM.extract_scale.html#smooth.ADAM.extract_scale">extract_scale() (smooth.ADAM method)</a>
 
@@ -455,6 +564,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.extract_scale.html#smooth.AutoMSARIMA.extract_scale">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.extract_scale.html#smooth.CES.extract_scale">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.extract_scale.html#smooth.ES.extract_scale">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.extract_scale.html#smooth.MSARIMA.extract_scale">(smooth.MSARIMA method)</a>
@@ -462,6 +573,8 @@
         <li><a href="_autosummary/smooth.OM.extract_scale.html#smooth.OM.extract_scale">(smooth.OM method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.extract_scale.html#smooth.SMA.extract_scale">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.extract_scale.html#smooth.TBATS.extract_scale">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -473,6 +586,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.extract_sigma.html#smooth.AutoMSARIMA.extract_sigma">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.extract_sigma.html#smooth.CES.extract_sigma">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.extract_sigma.html#smooth.ES.extract_sigma">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.extract_sigma.html#smooth.MSARIMA.extract_sigma">(smooth.MSARIMA method)</a>
@@ -480,6 +595,8 @@
         <li><a href="_autosummary/smooth.OM.extract_sigma.html#smooth.OM.extract_sigma">(smooth.OM method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.extract_sigma.html#smooth.SMA.extract_sigma">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.extract_sigma.html#smooth.TBATS.extract_sigma">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -505,15 +622,21 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.fisher_information_.html#smooth.SMA.fisher_information_">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.fisher_information_.html#smooth.TBATS.fisher_information_">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.fit.html#smooth.ADAM.fit">fit() (smooth.ADAM method)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.fit.html#smooth.AutoADAM.fit">(smooth.AutoADAM method)</a>
 </li>
+        <li><a href="_autosummary/smooth.AutoCES.fit.html#smooth.AutoCES.fit">(smooth.AutoCES method)</a>
+</li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.fit.html#smooth.AutoMSARIMA.fit">(smooth.AutoMSARIMA method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoOM.fit.html#smooth.AutoOM.fit">(smooth.AutoOM method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.fit.html#smooth.CES.fit">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.fit.html#smooth.ES.fit">(smooth.ES method)</a>
 </li>
@@ -524,6 +647,8 @@
         <li><a href="_autosummary/smooth.OMG.fit.html#smooth.OMG.fit">(smooth.OMG method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.fit.html#smooth.SMA.fit">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.fit.html#smooth.TBATS.fit">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -545,6 +670,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.fitted.html#smooth.SMA.fitted">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.fitted.html#smooth.TBATS.fitted">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -552,12 +679,16 @@
 <h2 id="H">H</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.TBATS.harmonics_.html#smooth.TBATS.harmonics_">harmonics_ (smooth.TBATS attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.holdout_data.html#smooth.ADAM.holdout_data">holdout_data (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.holdout_data.html#smooth.AutoADAM.holdout_data">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.holdout_data.html#smooth.AutoMSARIMA.holdout_data">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.holdout_data.html#smooth.CES.holdout_data">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.holdout_data.html#smooth.ES.holdout_data">(smooth.ES property)</a>
 </li>
@@ -568,6 +699,8 @@
         <li><a href="_autosummary/smooth.OMG.holdout_data.html#smooth.OMG.holdout_data">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.holdout_data.html#smooth.SMA.holdout_data">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.holdout_data.html#smooth.TBATS.holdout_data">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -592,7 +725,29 @@
         <li><a href="_autosummary/smooth.SMA.ic_weights.html#smooth.SMA.ic_weights">(smooth.SMA property)</a>
 </li>
       </ul></li>
-      <li><a href="_autosummary/smooth.SMA.html#smooth.SMA.ICs_">ICs_ (smooth.SMA attribute)</a>, <a href="sma.html#smooth.SMA.ICs_">[1]</a>
+      <li><a href="_autosummary/smooth.ADAM.ICs.html#smooth.ADAM.ICs">ICs (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.ICs.html#smooth.AutoADAM.ICs">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.ICs.html#smooth.AutoMSARIMA.ICs">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.ICs.html#smooth.CES.ICs">(smooth.CES attribute)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.ICs.html#smooth.ES.ICs">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.ICs.html#smooth.MSARIMA.ICs">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.ICs.html#smooth.OM.ICs">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.html#smooth.SMA.ICs">(smooth.SMA attribute)</a>, <a href="sma.html#smooth.SMA.ICs">[1]</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.ICs.html#smooth.SMA.ICs">(smooth.SMA property)</a>
+</li>
+      </ul></li>
+      <li><a href="simulate.html#smooth.SimulateResult.initial">initial (smooth.SimulateResult attribute)</a>
+</li>
+      <li><a href="simulate.html#smooth.SimulateResult.initial_season">initial_season (smooth.SimulateResult attribute)</a>
 </li>
       <li><a href="_autosummary/smooth.ADAM.initial_type.html#smooth.ADAM.initial_type">initial_type (smooth.ADAM property)</a>
 
@@ -609,6 +764,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.initial_type.html#smooth.SMA.initial_type">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.initial_type.html#smooth.TBATS.initial_type">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -619,6 +776,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.initial_value.html#smooth.AutoMSARIMA.initial_value">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.initial_value.html#smooth.CES.initial_value">(smooth.CES attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.initial_value.html#smooth.ES.initial_value">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.initial_value.html#smooth.MSARIMA.initial_value">(smooth.MSARIMA property)</a>
@@ -627,13 +786,19 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.initial_value.html#smooth.SMA.initial_value">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.initial_value.html#smooth.TBATS.initial_value">(smooth.TBATS property)</a>
+</li>
       </ul></li>
+      <li><a href="simulate.html#smooth.SimulateResult.intermittent">intermittent (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.is_combined.html#smooth.ADAM.is_combined">is_combined (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.is_combined.html#smooth.AutoADAM.is_combined">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.is_combined.html#smooth.AutoMSARIMA.is_combined">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.is_combined.html#smooth.CES.is_combined">(smooth.CES attribute)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.is_combined.html#smooth.ES.is_combined">(smooth.ES property)</a>
 </li>
@@ -643,7 +808,11 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.is_combined.html#smooth.SMA.is_combined">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.is_combined.html#smooth.TBATS.is_combined">(smooth.TBATS attribute)</a>
+</li>
       </ul></li>
+      <li><a href="_autosummary/smooth.TBATS.is_scale_.html#smooth.TBATS.is_scale_">is_scale_ (smooth.TBATS attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -657,6 +826,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.lags_used.html#smooth.AutoMSARIMA.lags_used">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.lags_used.html#smooth.CES.lags_used">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.lags_used.html#smooth.ES.lags_used">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.lags_used.html#smooth.MSARIMA.lags_used">(smooth.MSARIMA property)</a>
@@ -667,7 +838,15 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.lags_used.html#smooth.SMA.lags_used">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.lags_used.html#smooth.TBATS.lags_used">(smooth.TBATS property)</a>
+</li>
       </ul></li>
+      <li><a href="_autosummary/smooth.TBATS.lambda_.html#smooth.TBATS.lambda_">lambda_ (smooth.TBATS attribute)</a>
+</li>
+      <li><a href="_autosummary/smooth.TBATS.location_.html#smooth.TBATS.location_">location_ (smooth.TBATS attribute)</a>
+</li>
+      <li><a href="simulate.html#smooth.SimulateResult.log_lik">log_lik (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.loglik.html#smooth.ADAM.loglik">loglik (smooth.ADAM property)</a>
 
       <ul>
@@ -685,15 +864,21 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.loglik.html#smooth.SMA.loglik">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.loglik.html#smooth.TBATS.loglik">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.TBATS.loglik_sm_.html#smooth.TBATS.loglik_sm_">loglik_sm_ (smooth.TBATS attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.loss_.html#smooth.ADAM.loss_">loss_ (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.loss_.html#smooth.AutoADAM.loss_">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.loss_.html#smooth.AutoMSARIMA.loss_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.loss_.html#smooth.CES.loss_">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.loss_.html#smooth.ES.loss_">(smooth.ES property)</a>
 </li>
@@ -704,6 +889,8 @@
         <li><a href="_autosummary/smooth.OMG.loss_.html#smooth.OMG.loss_">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.loss_.html#smooth.SMA.loss_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.loss_.html#smooth.TBATS.loss_">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.loss_value.html#smooth.ADAM.loss_value">loss_value (smooth.ADAM property)</a>
@@ -722,6 +909,8 @@
         <li><a href="_autosummary/smooth.OMG.loss_value.html#smooth.OMG.loss_value">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.loss_value.html#smooth.SMA.loss_value">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.loss_value.html#smooth.TBATS.loss_value">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -743,12 +932,18 @@
 </li>
         <li><a href="_autosummary/smooth.OM.measurement.html#smooth.OM.measurement">(smooth.OM property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.measurement">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.measurement.html#smooth.SMA.measurement">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.measurement.html#smooth.TBATS.measurement">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.OMG.model.html#smooth.OMG.model">model (smooth.OMG property)</a>
 
       <ul>
+        <li><a href="simulate.html#smooth.SimulateResult.model">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.html#smooth.SMA.model">(smooth.SMA attribute)</a>, <a href="sma.html#smooth.SMA.model">[1]</a>
 </li>
       </ul></li>
@@ -768,6 +963,8 @@
         <li><a href="_autosummary/smooth.OMG.model_name.html#smooth.OMG.model_name">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.model_name.html#smooth.SMA.model_name">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.model_name.html#smooth.TBATS.model_name">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.model_type.html#smooth.ADAM.model_type">model_type (smooth.ADAM property)</a>
@@ -815,6 +1012,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.multicov.html#smooth.AutoMSARIMA.multicov">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.multicov.html#smooth.CES.multicov">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.multicov.html#smooth.ES.multicov">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.multicov.html#smooth.MSARIMA.multicov">(smooth.MSARIMA method)</a>
@@ -824,6 +1023,8 @@
         <li><a href="_autosummary/smooth.OMG.multicov.html#smooth.OMG.multicov">(smooth.OMG method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.multicov.html#smooth.SMA.multicov">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.multicov.html#smooth.TBATS.multicov">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -839,13 +1040,19 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.n_param.html#smooth.AutoMSARIMA.n_param">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.n_param.html#smooth.CES.n_param">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.n_param.html#smooth.ES.n_param">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.n_param.html#smooth.MSARIMA.n_param">(smooth.MSARIMA property)</a>
 </li>
         <li><a href="_autosummary/smooth.OM.n_param.html#smooth.OM.n_param">(smooth.OM property)</a>
 </li>
+        <li><a href="_autosummary/smooth.OMG.n_param.html#smooth.OMG.n_param">(smooth.OMG property)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.n_param.html#smooth.SMA.n_param">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.n_param.html#smooth.TBATS.n_param">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.nobs.html#smooth.ADAM.nobs">nobs (smooth.ADAM property)</a>
@@ -854,6 +1061,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.nobs.html#smooth.AutoADAM.nobs">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.nobs.html#smooth.AutoMSARIMA.nobs">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.nobs.html#smooth.CES.nobs">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.nobs.html#smooth.ES.nobs">(smooth.ES property)</a>
 </li>
@@ -864,6 +1073,8 @@
         <li><a href="_autosummary/smooth.OMG.nobs.html#smooth.OMG.nobs">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.nobs.html#smooth.SMA.nobs">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.nobs.html#smooth.TBATS.nobs">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -885,6 +1096,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.nparam.html#smooth.SMA.nparam">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.nparam.html#smooth.TBATS.nparam">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -897,8 +1110,12 @@
       <ul>
         <li><a href="_autosummary/smooth.OMG.occurrence.html#smooth.OMG.occurrence">(smooth.OMG property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.occurrence">(smooth.SimulateResult attribute)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.OM.occurrence_char.html#smooth.OM.occurrence_char">occurrence_char (smooth.OM property)</a>
+</li>
+      <li><a href="simulate.html#smooth.SimulateResult.occurrence_type">occurrence_type (smooth.SimulateResult attribute)</a>
 </li>
       <li><a href="_autosummary/smooth.OM.html#smooth.OM">OM (class in smooth)</a>, <a href="om.html#smooth.OM">[1]</a>
 </li>
@@ -916,6 +1133,8 @@
         <li><a href="_autosummary/smooth.OM.om_model.html#smooth.OM.om_model">(smooth.OM property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.om_model.html#smooth.SMA.om_model">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.om_model.html#smooth.TBATS.om_model">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.OMG.html#smooth.OMG">OMG (class in smooth)</a>, <a href="om.html#smooth.OMG">[1]</a>
@@ -935,15 +1154,21 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.orders.html#smooth.SMA.orders">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.orders.html#smooth.TBATS.orders">(smooth.TBATS property)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="simulate.html#smooth.SimulateResult.other">other (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.outlierdummy.html#smooth.ADAM.outlierdummy">outlierdummy() (smooth.ADAM method)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.outlierdummy.html#smooth.AutoADAM.outlierdummy">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.outlierdummy.html#smooth.AutoMSARIMA.outlierdummy">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.outlierdummy.html#smooth.CES.outlierdummy">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.outlierdummy.html#smooth.ES.outlierdummy">(smooth.ES method)</a>
 </li>
@@ -953,6 +1178,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.outlierdummy.html#smooth.SMA.outlierdummy">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.outlierdummy.html#smooth.TBATS.outlierdummy">(smooth.TBATS method)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -960,6 +1187,62 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="simulate.html#smooth.SimulateResult.persistence">persistence (smooth.SimulateResult attribute)</a>
+</li>
+      <li><a href="_autosummary/smooth.ADAM.persistence_level_.html#smooth.ADAM.persistence_level_">persistence_level_ (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.persistence_level_.html#smooth.AutoADAM.persistence_level_">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.persistence_level_.html#smooth.AutoMSARIMA.persistence_level_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.persistence_level_.html#smooth.ES.persistence_level_">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.persistence_level_.html#smooth.MSARIMA.persistence_level_">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.persistence_level_.html#smooth.OM.persistence_level_">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.persistence_level_.html#smooth.SMA.persistence_level_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.persistence_level_.html#smooth.TBATS.persistence_level_">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
+      <li><a href="_autosummary/smooth.ADAM.persistence_seasonal_.html#smooth.ADAM.persistence_seasonal_">persistence_seasonal_ (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.persistence_seasonal_.html#smooth.AutoADAM.persistence_seasonal_">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.persistence_seasonal_.html#smooth.AutoMSARIMA.persistence_seasonal_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.persistence_seasonal_.html#smooth.ES.persistence_seasonal_">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.persistence_seasonal_.html#smooth.MSARIMA.persistence_seasonal_">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.persistence_seasonal_.html#smooth.OM.persistence_seasonal_">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.persistence_seasonal_.html#smooth.SMA.persistence_seasonal_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.persistence_seasonal_.html#smooth.TBATS.persistence_seasonal_">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
+      <li><a href="_autosummary/smooth.ADAM.persistence_trend_.html#smooth.ADAM.persistence_trend_">persistence_trend_ (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.persistence_trend_.html#smooth.AutoADAM.persistence_trend_">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.persistence_trend_.html#smooth.AutoMSARIMA.persistence_trend_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.persistence_trend_.html#smooth.ES.persistence_trend_">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.persistence_trend_.html#smooth.MSARIMA.persistence_trend_">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.persistence_trend_.html#smooth.OM.persistence_trend_">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.persistence_trend_.html#smooth.SMA.persistence_trend_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.persistence_trend_.html#smooth.TBATS.persistence_trend_">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
       <li><a href="_autosummary/smooth.ADAM.persistence_vector.html#smooth.ADAM.persistence_vector">persistence_vector (smooth.ADAM property)</a>
 
       <ul>
@@ -975,7 +1258,29 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.persistence_vector.html#smooth.SMA.persistence_vector">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.persistence_vector.html#smooth.TBATS.persistence_vector">(smooth.TBATS property)</a>
+</li>
       </ul></li>
+      <li><a href="_autosummary/smooth.ADAM.persistence_xreg_.html#smooth.ADAM.persistence_xreg_">persistence_xreg_ (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.persistence_xreg_.html#smooth.AutoADAM.persistence_xreg_">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.persistence_xreg_.html#smooth.AutoMSARIMA.persistence_xreg_">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.persistence_xreg_.html#smooth.ES.persistence_xreg_">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.persistence_xreg_.html#smooth.MSARIMA.persistence_xreg_">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.persistence_xreg_.html#smooth.OM.persistence_xreg_">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.persistence_xreg_.html#smooth.SMA.persistence_xreg_">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.persistence_xreg_.html#smooth.TBATS.persistence_xreg_">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
+      <li><a href="simulate.html#smooth.SimulateResult.phi">phi (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.phi_.html#smooth.ADAM.phi_">phi_ (smooth.ADAM property)</a>
 
       <ul>
@@ -991,6 +1296,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.phi_.html#smooth.SMA.phi_">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.phi_.html#smooth.TBATS.phi_">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.plot.html#smooth.ADAM.plot">plot() (smooth.ADAM method)</a>
 
@@ -998,6 +1305,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.plot.html#smooth.AutoADAM.plot">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.plot.html#smooth.AutoMSARIMA.plot">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.plot.html#smooth.CES.plot">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.plot.html#smooth.ES.plot">(smooth.ES method)</a>
 </li>
@@ -1007,13 +1316,19 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.plot.html#smooth.SMA.plot">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.plot.html#smooth.TBATS.plot">(smooth.TBATS method)</a>
+</li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/smooth.ADAM.point_lik.html#smooth.ADAM.point_lik">point_lik() (smooth.ADAM method)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.point_lik.html#smooth.AutoADAM.point_lik">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.point_lik.html#smooth.AutoMSARIMA.point_lik">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.point_lik.html#smooth.CES.point_lik">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.point_lik.html#smooth.ES.point_lik">(smooth.ES method)</a>
 </li>
@@ -1025,15 +1340,17 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.point_lik.html#smooth.SMA.point_lik">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.point_lik.html#smooth.TBATS.point_lik">(smooth.TBATS method)</a>
+</li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/smooth.ADAM.predict.html#smooth.ADAM.predict">predict() (smooth.ADAM method)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.predict.html#smooth.AutoADAM.predict">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.predict.html#smooth.AutoMSARIMA.predict">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.predict.html#smooth.CES.predict">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.predict.html#smooth.ES.predict">(smooth.ES method)</a>
 </li>
@@ -1044,6 +1361,8 @@
         <li><a href="_autosummary/smooth.OMG.predict.html#smooth.OMG.predict">(smooth.OMG method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.predict.html#smooth.SMA.predict">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.predict.html#smooth.TBATS.predict">(smooth.TBATS method)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.predict_intervals.html#smooth.ADAM.predict_intervals">predict_intervals() (smooth.ADAM method)</a>
@@ -1062,6 +1381,8 @@
         <li><a href="_autosummary/smooth.SMA.predict_intervals.html#smooth.SMA.predict_intervals">(smooth.SMA method)</a>
 </li>
       </ul></li>
+      <li><a href="simulate.html#smooth.SimulateResult.probability">probability (smooth.SimulateResult attribute)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.profile.html#smooth.ADAM.profile">profile (smooth.ADAM property)</a>
 
       <ul>
@@ -1069,13 +1390,39 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.profile.html#smooth.AutoMSARIMA.profile">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.profile.html#smooth.CES.profile">(smooth.CES property)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.profile.html#smooth.ES.profile">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.profile.html#smooth.MSARIMA.profile">(smooth.MSARIMA property)</a>
 </li>
         <li><a href="_autosummary/smooth.OM.profile.html#smooth.OM.profile">(smooth.OM property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.profile">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.profile.html#smooth.SMA.profile">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.profile.html#smooth.TBATS.profile">(smooth.TBATS property)</a>
+</li>
+      </ul></li>
+      <li><a href="_autosummary/smooth.ADAM.profile_observed.html#smooth.ADAM.profile_observed">profile_observed (smooth.ADAM property)</a>
+
+      <ul>
+        <li><a href="_autosummary/smooth.AutoADAM.profile_observed.html#smooth.AutoADAM.profile_observed">(smooth.AutoADAM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.AutoMSARIMA.profile_observed.html#smooth.AutoMSARIMA.profile_observed">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.profile_observed.html#smooth.CES.profile_observed">(smooth.CES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.ES.profile_observed.html#smooth.ES.profile_observed">(smooth.ES property)</a>
+</li>
+        <li><a href="_autosummary/smooth.MSARIMA.profile_observed.html#smooth.MSARIMA.profile_observed">(smooth.MSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.OM.profile_observed.html#smooth.OM.profile_observed">(smooth.OM property)</a>
+</li>
+        <li><a href="_autosummary/smooth.SMA.profile_observed.html#smooth.SMA.profile_observed">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.profile_observed.html#smooth.TBATS.profile_observed">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1091,6 +1438,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.reapply.html#smooth.AutoMSARIMA.reapply">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.reapply.html#smooth.CES.reapply">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.reapply.html#smooth.ES.reapply">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.reapply.html#smooth.MSARIMA.reapply">(smooth.MSARIMA method)</a>
@@ -1098,6 +1447,8 @@
         <li><a href="_autosummary/smooth.OM.reapply.html#smooth.OM.reapply">(smooth.OM method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.reapply.html#smooth.SMA.reapply">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.reapply.html#smooth.TBATS.reapply">(smooth.TBATS method)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.reforecast.html#smooth.ADAM.reforecast">reforecast() (smooth.ADAM method)</a>
@@ -1107,6 +1458,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.reforecast.html#smooth.AutoMSARIMA.reforecast">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.reforecast.html#smooth.CES.reforecast">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.reforecast.html#smooth.ES.reforecast">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.reforecast.html#smooth.MSARIMA.reforecast">(smooth.MSARIMA method)</a>
@@ -1114,6 +1467,8 @@
         <li><a href="_autosummary/smooth.OM.reforecast.html#smooth.OM.reforecast">(smooth.OM method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.reforecast.html#smooth.SMA.reforecast">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.reforecast.html#smooth.TBATS.reforecast">(smooth.TBATS method)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.residuals.html#smooth.ADAM.residuals">residuals (smooth.ADAM property)</a>
@@ -1131,7 +1486,11 @@
 </li>
         <li><a href="_autosummary/smooth.OMG.residuals.html#smooth.OMG.residuals">(smooth.OMG property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.residuals">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.residuals.html#smooth.SMA.residuals">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.residuals.html#smooth.TBATS.residuals">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1143,6 +1502,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.rmultistep.html#smooth.AutoMSARIMA.rmultistep">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.rmultistep.html#smooth.CES.rmultistep">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.rmultistep.html#smooth.ES.rmultistep">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.rmultistep.html#smooth.MSARIMA.rmultistep">(smooth.MSARIMA method)</a>
@@ -1151,6 +1512,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.rmultistep.html#smooth.SMA.rmultistep">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.rmultistep.html#smooth.TBATS.rmultistep">(smooth.TBATS method)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.rstandard.html#smooth.ADAM.rstandard">rstandard() (smooth.ADAM method)</a>
 
@@ -1158,6 +1521,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.rstandard.html#smooth.AutoADAM.rstandard">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.rstandard.html#smooth.AutoMSARIMA.rstandard">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.rstandard.html#smooth.CES.rstandard">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.rstandard.html#smooth.ES.rstandard">(smooth.ES method)</a>
 </li>
@@ -1169,6 +1534,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.rstandard.html#smooth.SMA.rstandard">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.rstandard.html#smooth.TBATS.rstandard">(smooth.TBATS method)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.rstudent.html#smooth.ADAM.rstudent">rstudent() (smooth.ADAM method)</a>
 
@@ -1176,6 +1543,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.rstudent.html#smooth.AutoADAM.rstudent">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.rstudent.html#smooth.AutoMSARIMA.rstudent">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.rstudent.html#smooth.CES.rstudent">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.rstudent.html#smooth.ES.rstudent">(smooth.ES method)</a>
 </li>
@@ -1186,6 +1555,8 @@
         <li><a href="_autosummary/smooth.OMG.rstudent.html#smooth.OMG.rstudent">(smooth.OMG method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.rstudent.html#smooth.SMA.rstudent">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.rstudent.html#smooth.TBATS.rstudent">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1211,6 +1582,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.scale.html#smooth.SMA.scale">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.scale.html#smooth.TBATS.scale">(smooth.TBATS property)</a>
+</li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.scale_model.html#smooth.ADAM.scale_model">scale_model (smooth.ADAM property)</a>
 
@@ -1219,6 +1592,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.scale_model.html#smooth.AutoMSARIMA.scale_model">(smooth.AutoMSARIMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.scale_model.html#smooth.CES.scale_model">(smooth.CES attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.scale_model.html#smooth.ES.scale_model">(smooth.ES property)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.scale_model.html#smooth.MSARIMA.scale_model">(smooth.MSARIMA property)</a>
@@ -1226,6 +1601,8 @@
         <li><a href="_autosummary/smooth.OM.scale_model.html#smooth.OM.scale_model">(smooth.OM property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.scale_model.html#smooth.SMA.scale_model">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.scale_model.html#smooth.TBATS.scale_model">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.select_best_model.html#smooth.ADAM.select_best_model">select_best_model() (smooth.ADAM method)</a>
@@ -1244,12 +1621,16 @@
         <li><a href="_autosummary/smooth.SMA.select_best_model.html#smooth.SMA.select_best_model">(smooth.SMA method)</a>
 </li>
       </ul></li>
+      <li><a href="_autosummary/smooth.show_versions.html#smooth.show_versions">show_versions() (in module smooth)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.sigma.html#smooth.ADAM.sigma">sigma (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.sigma.html#smooth.AutoADAM.sigma">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.sigma.html#smooth.AutoMSARIMA.sigma">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.sigma.html#smooth.CES.sigma">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.sigma.html#smooth.ES.sigma">(smooth.ES property)</a>
 </li>
@@ -1261,15 +1642,31 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.sigma.html#smooth.SMA.sigma">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.sigma.html#smooth.TBATS.sigma">(smooth.TBATS property)</a>
+</li>
       </ul></li>
+      <li><a href="_autosummary/smooth.sim_ces.html#smooth.sim_ces">sim_ces() (in module smooth)</a>
+</li>
+      <li><a href="_autosummary/smooth.sim_es.html#smooth.sim_es">sim_es() (in module smooth)</a>
+</li>
+      <li><a href="_autosummary/smooth.sim_gum.html#smooth.sim_gum">sim_gum() (in module smooth)</a>
+</li>
+      <li><a href="_autosummary/smooth.sim_oes.html#smooth.sim_oes">sim_oes() (in module smooth)</a>
+</li>
+      <li><a href="_autosummary/smooth.sim_sma.html#smooth.sim_sma">sim_sma() (in module smooth)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.sim_ssarima.html#smooth.sim_ssarima">sim_ssarima() (in module smooth)</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.simulate.html#smooth.ADAM.simulate">simulate() (smooth.ADAM method)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.simulate.html#smooth.AutoADAM.simulate">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.simulate.html#smooth.AutoMSARIMA.simulate">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.simulate.html#smooth.CES.simulate">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.simulate.html#smooth.ES.simulate">(smooth.ES method)</a>
 </li>
@@ -1281,10 +1678,16 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.simulate.html#smooth.SMA.simulate">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.simulate.html#smooth.TBATS.simulate">(smooth.TBATS method)</a>
+</li>
       </ul></li>
-      <li><a href="_autosummary/smooth.ADAM.sm.html#smooth.ADAM.sm">sm() (smooth.ADAM method)</a>
+      <li><a href="simulate.html#smooth.SimulateResult">SimulateResult (class in smooth)</a>
+</li>
+      <li><a href="_autosummary/smooth.sm.html#smooth.sm">sm() (in module smooth)</a>
 
       <ul>
+        <li><a href="_autosummary/smooth.ADAM.sm.html#smooth.ADAM.sm">(smooth.ADAM method)</a>
+</li>
         <li><a href="_autosummary/smooth.AutoADAM.sm.html#smooth.AutoADAM.sm">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.sm.html#smooth.AutoMSARIMA.sm">(smooth.AutoMSARIMA method)</a>
@@ -1296,6 +1699,8 @@
         <li><a href="_autosummary/smooth.OM.sm.html#smooth.OM.sm">(smooth.OM method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.sm.html#smooth.SMA.sm">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.sm.html#smooth.TBATS.sm">(smooth.TBATS method)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.SMA.html#smooth.SMA">SMA (class in smooth)</a>, <a href="sma.html#smooth.SMA">[1]</a>
@@ -1313,7 +1718,11 @@
 </li>
         <li><a href="_autosummary/smooth.OM.states.html#smooth.OM.states">(smooth.OM property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.states">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.states.html#smooth.SMA.states">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.states.html#smooth.TBATS.states">(smooth.TBATS property)</a>
 </li>
       </ul></li>
       <li><a href="_autosummary/smooth.ADAM.summary.html#smooth.ADAM.summary">summary() (smooth.ADAM method)</a>
@@ -1322,6 +1731,8 @@
         <li><a href="_autosummary/smooth.AutoADAM.summary.html#smooth.AutoADAM.summary">(smooth.AutoADAM method)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.summary.html#smooth.AutoMSARIMA.summary">(smooth.AutoMSARIMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.summary.html#smooth.CES.summary">(smooth.CES method)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.summary.html#smooth.ES.summary">(smooth.ES method)</a>
 </li>
@@ -1333,6 +1744,8 @@
 </li>
         <li><a href="_autosummary/smooth.SMA.summary.html#smooth.SMA.summary">(smooth.SMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.summary.html#smooth.TBATS.summary">(smooth.TBATS method)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -1340,12 +1753,16 @@
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/smooth.TBATS.html#smooth.TBATS">TBATS (class in smooth)</a>, <a href="tbats.html#smooth.TBATS">[1]</a>
+</li>
       <li><a href="_autosummary/smooth.ADAM.time_elapsed.html#smooth.ADAM.time_elapsed">time_elapsed (smooth.ADAM property)</a>
 
       <ul>
         <li><a href="_autosummary/smooth.AutoADAM.time_elapsed.html#smooth.AutoADAM.time_elapsed">(smooth.AutoADAM property)</a>
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.time_elapsed.html#smooth.AutoMSARIMA.time_elapsed">(smooth.AutoMSARIMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.CES.time_elapsed.html#smooth.CES.time_elapsed">(smooth.CES property)</a>
 </li>
         <li><a href="_autosummary/smooth.ES.time_elapsed.html#smooth.ES.time_elapsed">(smooth.ES property)</a>
 </li>
@@ -1356,6 +1773,8 @@
         <li><a href="_autosummary/smooth.OMG.time_elapsed.html#smooth.OMG.time_elapsed">(smooth.OMG property)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.time_elapsed.html#smooth.SMA.time_elapsed">(smooth.SMA property)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.time_elapsed.html#smooth.TBATS.time_elapsed">(smooth.TBATS property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1373,9 +1792,15 @@
 </li>
         <li><a href="_autosummary/smooth.OM.transition.html#smooth.OM.transition">(smooth.OM property)</a>
 </li>
+        <li><a href="simulate.html#smooth.SimulateResult.transition">(smooth.SimulateResult attribute)</a>
+</li>
         <li><a href="_autosummary/smooth.SMA.transition.html#smooth.SMA.transition">(smooth.SMA property)</a>
 </li>
+        <li><a href="_autosummary/smooth.TBATS.transition.html#smooth.TBATS.transition">(smooth.TBATS property)</a>
+</li>
       </ul></li>
+      <li><a href="_autosummary/smooth.TBATS.trend_type_.html#smooth.TBATS.trend_type_">trend_type_ (smooth.TBATS attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -1389,6 +1814,8 @@
 </li>
         <li><a href="_autosummary/smooth.AutoMSARIMA.vcov.html#smooth.AutoMSARIMA.vcov">(smooth.AutoMSARIMA method)</a>
 </li>
+        <li><a href="_autosummary/smooth.CES.vcov.html#smooth.CES.vcov">(smooth.CES method)</a>
+</li>
         <li><a href="_autosummary/smooth.ES.vcov.html#smooth.ES.vcov">(smooth.ES method)</a>
 </li>
         <li><a href="_autosummary/smooth.MSARIMA.vcov.html#smooth.MSARIMA.vcov">(smooth.MSARIMA method)</a>
@@ -1398,6 +1825,8 @@
         <li><a href="_autosummary/smooth.OMG.vcov.html#smooth.OMG.vcov">(smooth.OMG method)</a>
 </li>
         <li><a href="_autosummary/smooth.SMA.vcov.html#smooth.SMA.vcov">(smooth.SMA method)</a>
+</li>
+        <li><a href="_autosummary/smooth.TBATS.vcov.html#smooth.TBATS.vcov">(smooth.TBATS method)</a>
 </li>
       </ul></li>
   </ul></td>

@@ -1,6 +1,6 @@
 ---
 name: explain-smooth
-description: Explain and interpret smooth (ADAM) state-space forecasting outputs in plain language, and pick the right model function — ADAM/AutoADAM, ES, CES/AutoCES, MSARIMA/AutoMSARIMA, SMA, the occurrence models OM/OMG/AutoOM for intermittent demand, msdecompose, and the sim_* simulators. Covers ETS model notation (the three-letter code and Z/X/Y/C/F selection placeholders), persistence/smoothing parameters (alpha, beta, gamma, phi) and their constraints, ARIMA orders, error distributions, information-criteria model selection, point forecasts and prediction intervals, component/state decomposition, holdout accuracy, and explanatory variables / external regressors (ETSX / ARIMAX / oETSX) — the `formula`/`xreg` (R) and `X` (Python) arguments, the `regressors` mode (`use`/`select`/`adapt`/`integrate`), and the Python intercept-drop and `adapt`-bounds caveats. Use when the user asks what a fitted model means, how to read a summary/forecast/plot, why a model or distribution was selected, how to add regressors, or which function fits their data — in either the R package or the Python port.
+description: Explain and interpret smooth (ADAM) state-space forecasting outputs in plain language, and pick the right model function — ADAM/AutoADAM, ES, CES/AutoCES, MSARIMA/AutoMSARIMA, TBATS, SMA, the occurrence models OM/OMG/AutoOM and oes()/oesg() for intermittent demand, the scale model sm, msdecompose, and the sim_* simulators. Covers ETS model notation (the three-letter code and Z/X/Y/C/F selection placeholders), persistence/smoothing parameters (alpha, beta, gamma, phi) and their constraints, ARIMA orders, error distributions, information-criteria model selection, point forecasts and prediction intervals, component/state decomposition, holdout accuracy, and explanatory variables / external regressors (ETSX / ARIMAX / oETSX) — the `formula`/`xreg` (R) and `X` (Python) arguments, the `regressors` mode (`use`/`select`/`adapt`/`integrate`), and the Python intercept-drop and `adapt`-bounds caveats. Use when the user asks what a fitted model means, how to read a summary/forecast/plot, why a model or distribution was selected, how to add regressors, or which function fits their data — in either the R package or the Python port.
 ---
 
 # Explaining smooth (ADAM)
@@ -15,6 +15,9 @@ centrepiece is **ADAM** (Augmented Dynamic Adaptive Model), which unifies ETS
 R package (repo root: `R/`, `src/` C++) and a Python port
 (`python/src/smooth/`); the two are designed for equivalence, so answer in the
 user's language idiom but the statistics are the same.
+
+To choose a function, fit it and produce forecasts with intervals, see the
+`use-smooth` skill: this one is about reading what the model returned.
 
 ## How to explain (principles)
 
@@ -149,9 +152,10 @@ rMAE) are third-line — informative for reporting but skewed by near-zero
 actuals.
 
 ### Explanatory variables (regressors) — ETSX / ARIMAX / oETSX
-Any of the models below can be extended with external regressors, turning
+Any of the models below but `SMA` / `sma()` can be extended with external
+regressors, turning
 `ADAM` into an ETSX / ARIMAX / mixed ETS+ARIMA+X model (`ES` → ETSX, `MSARIMA`
-→ ARIMAX, `OM` / `OMG` → oETSX / oARIMAX etc.). The regressors sit alongside
+→ ARIMAX, `OM` / `OMG` → oETSX / oARIMAX, `TBATS` → TBATSX etc.). The regressors sit alongside
 the ETS/ARIMA states as their own component of the state vector; do **not**
 include an intercept column — the level state acts as the intercept.
 
@@ -212,10 +216,13 @@ Quick picker:
 | Pure exponential smoothing (ETS only) | `es()` | `ES` |
 | Complex Exponential Smoothing | `ces()` | `CES` / `AutoCES` |
 | State-space (multiple seasonal) ARIMA | `(ms/ss)arima()` | `MSARIMA` / `AutoMSARIMA` |
+| Several seasonalities, fractional seasonal periods | `tbats()` | `TBATS` |
 | Simple moving average | `sma()` | `SMA` |
-| Intermittent demand — occurrence probability | `oes()` | `OM` / `OMG` / `AutoOM` |
+| Intermittent demand, data with zeroes — occurrence probability | `om()` / `omg()` / `auto.om()` | `OM` / `OMG` / `AutoOM` |
+| The same, ETS only | `oes()` / `oesg()` | `OM` / `OMG` (no separate class) |
+| Variance changing over time (scale model) | `sm()` | `model.sm()` / `sm` |
 | Multiple-seasonal decomposition | `msdecompose()` | `msdecompose` |
-| Simulate data from a model | `sim_*()` | `sim_es`, `sim_ces`, `sim_ssarima`, `sim_sma`, `sim_gum`, `sim_oes` |
+| Simulate data from a model | `sim.*()` | `sim_es`, `sim_ces`, `sim_ssarima`, `sim_sma`, `sim_gum`, `sim_oes` |
 
 ### `ADAM` — the unified model
 The recommended default and the engine behind every other class here. Combines
@@ -261,7 +268,29 @@ past-error dependence; `constant` adds a drift/intercept. `AutoMSARIMA` (or
 SMA(m) is an **AR(m) model with every coefficient fixed at 1/m**, implemented over
 `ADAM` so it still gives multi-step forecasts and intervals. If `order` is
 omitted it is **selected by IC** (ternary search when `fast=True`, full scan when
-`fast=False`). Explain the chosen order as the averaging window.
+`fast=False`). Explain the chosen order as the averaging window. It takes no
+explanatory variables and none of the other parameters of ADAM.
+
+### `TBATS` — several and fractional seasonalities
+De Livera, Hyndman and Snyder's (2011) model in ADAM's SSOE framework: the
+**level and trend of ETS**, a **trigonometric seasonality** for each period and
+an **ARMA**, all on the **Box-Cox** transformed data. Use it for several
+seasonalities and for fractional seasonal periods (`lags=c(1,7,365.25)` /
+`lags=[1, 7, 365.25]`); the periods of every other model are integers. It
+selects the number of harmonics per period, the trend, the ARMA orders and the
+distribution by IC. Read the name `TBATS(lambda, {p,q}, phi, <period,k>)` as:
+- **lambda** — the Box-Cox parameter: 1 = no transform, 0 = logarithms (a
+  multiplicative model), in between = a variance growing with the level slower
+  than proportionally.
+- **{p,q}** — the ARMA orders; `{0,0}` means the harmonics and the trend left
+  no autocorrelation in the residuals.
+- **phi** — the damping of the trend (1 = not damped; `-` = no trend).
+- **<period,k>** — `k` harmonics for the seasonal period: small `k` = a smooth,
+  sine-like profile, large `k` = a sharp or irregular one. The two smoothing
+  parameters `gamma1`, `gamma2` are shared by the harmonics of a period.
+
+Forecasts come back on the original scale; with lambda < 1 the point forecast
+is the **median** by default and the intervals are asymmetric.
 
 ### Occurrence models — `OM`, `OMG`, `AutoOM` (intermittent demand)
 For intermittent series these model the **probability that demand occurs** (the
@@ -280,7 +309,12 @@ For intermittent series these model the **probability that demand occurs** (the
   returns the lowest-IC one directly. (In R this is `oes(..., occurrence="auto")`;
   in Python also reachable via `OM(occurrence="auto")`.)
 
-All three accept **explanatory variables** — R via `formula = y ~ x1 + x2`
+- **`oes()` / `oesg()`** (R only) — the ETS-only wrappers of `om()` and `omg()`,
+  as `es()` is of `adam()`: no ARIMA and no explanatory variables. Read their
+  output as that of `om()` / `omg()`. In Python the same model is `OM` / `OMG`
+  with an ETS `model` and no `orders` or `X`.
+
+`OM`, `OMG` and `AutoOM` accept **explanatory variables** — R via `formula = y ~ x1 + x2`
 (the LHS `y` is required — the occurrence formula is *not* a one-sided
 formula) and Python via `X` passed to `fit(y, X)` — with `regressors=` in
 `{"use","select","adapt"}`. The model name then renders as `oETSX(MNN)[O]` /
@@ -288,6 +322,23 @@ formula) and Python via `X` passed to `fit(y, X)` — with `regressors=` in
 above for the modes and initialisation options; the
 [Explanatory-Variables](../../smooth.wiki/Explanatory-Variables.md) wiki page
 has the full support matrix and worked examples for both `OM` and `OMG`.
+
+### `sm` — scale model (time-varying variance)
+A **second ADAM fitted to the scale of the error term** of an already fitted
+(location) model, so that the variance evolves over time instead of being one
+number — the state-space counterpart of GARCH. R: `sm(model, ...)`, then
+`implant()` to attach it; Python: `scale = model.sm(...)`, then
+`model.scale_model = scale`. It has its own ETS code, ARIMA orders and
+regressors (default `model="YYY"`, multiplicative ETS). How to read it:
+- its **fitted values are the scale per observation** (`extractScale()` /
+  `model.extract_scale()`), not the level of the data;
+- its **information criteria are those of the location model with the scale
+  model attached**, so they compare directly with the ones before: a lower
+  AICc means that the time-varying variance is worth its parameters;
+- its smoothing parameters say how fast the variance changes (alpha near 0 = an
+  almost constant variance);
+- the **prediction intervals** of the location model then widen and narrow with
+  the fitted scale; the point forecasts do not change.
 
 ### `msdecompose` — multiple-seasonal decomposition
 Classical decomposition for series with one or more frequencies (`lags=[12]`,
@@ -315,9 +366,11 @@ forecasting an observed series.
 | Exponential smoothing | `es` | `R/es.R`, `R/adam-es.R` | `core/es.py` |
 | State-space ARIMA | `ssarima` | `R/ssarima.R`, `R/adam-ssarima.R` | `core/msarima.py` |
 | CES | `ces` | `R/ces.R`, `R/adam-ces.R` | `core/ces_model.py` |
-| Occurrence / intermittent | `OM` | `R/om.R`, `R/omg.R`, `R/om-oes.R` | `core/om.py`, `core/omg.py`, `core/auto_om.py` |
+| Occurrence / intermittent | `OM` | `R/om.R`, `R/omg.R`, `R/auto-om.R`, `R/om-oes.R`, `R/oesg.R` | `core/om.py`, `core/omg.py`, `core/auto_om.py` |
 | Explanatory variables (regressors) | `Explanatory-Variables` | `R/adam.R`, `R/adamGeneral.R` (`formula`, `xreg`) | `adam_general/core/adam.py`, `core/om.py`, `core/omg.py` (`X` arg to `.fit()`) |
-| Moving average | `sma` | `R/sma.R` | `core/sma.py` |
+| Moving average | `sma` | `R/adam-sma.R` | `core/sma.py` |
+| TBATS | `TBATS` | `R/adam-tbats.R` | `core/tbats_model.py`, `core/tbats/` |
+| Scale model | `Scale-Model` | `R/sm.R` | `core/sm.py` |
 | GUM (R-only fitting; sim only in Python) | `gum` | `R/gum.R`, `R/adam-gum.R` | `core/simulate/gum.py` (`sim_gum`) |
 | Simulation | `simulate` | `R/sim*.R` | `core/simulate/` |
 | Decomposition | — | `R/msdecompose.R` | `core/utils/utils.py` (`msdecompose`) |

@@ -24,9 +24,13 @@ it as a rolling window — gives several practical advantages:
 - **Automatic order selection** is available: when ``order`` is left
   unspecified, ``SMA`` evaluates a range of orders and picks the one that
   minimises an information criterion (default ``AICc``).
-- **Full ADAM API** is inherited — ``.fit()``, ``.predict()``, residual
+- **The methods of ADAM** are inherited — ``.predict()``, residual
   diagnostics, and the ``ForecastResult`` return type all behave exactly as
   for :class:`ADAM`.
+
+``SMA`` takes the parameters of R's ``sma()`` only: ``order``, ``ic``, ``h``,
+``holdout``, ``fast``, ``verbose`` and ``head_length``. It has no explanatory
+variables, so ``fit()`` takes the series alone.
 
 Internally ``SMA`` calls :class:`ADAM` with ``model="NNN"``,
 ``ar_order=m``, ``arma={"ar": [1/m] * m}``, ``initial="backcasting"``,

@@ -40,6 +40,24 @@ class TestSMAInit:
         with pytest.raises(ValueError, match="does not support"):
             SMA(distribution="dgamma")
 
+    @pytest.mark.parametrize(
+        "kwargs",
+        [{"regressors": "use"}, {"occurrence": "fixed"}, {"print_level": 1}],
+    )
+    def test_the_parameters_of_adam_raise(self, kwargs):
+        # SMA takes the parameters of R's sma() only
+        with pytest.raises(ValueError, match="does not support"):
+            SMA(**kwargs)
+
+    def test_head_length_accepted(self, y60):
+        # headLength of the ellipsis of R's sma()
+        assert SMA(order=3, head_length=0).fit(y60).model == "SMA(3)"
+
+    def test_no_explanatory_variables(self, y60):
+        # R's sma() has no xreg
+        with pytest.raises(TypeError):
+            SMA(order=3).fit(y60, np.ones((60, 1)))
+
 
 class TestSMAFit:
     def test_fit_returns_self(self, y60):

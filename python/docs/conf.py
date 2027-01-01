@@ -46,3 +46,6 @@ autoclass_content = "class"
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_static_path = ["_static"]
+
+# Copied to the root of the site: the index of the documentation for LLM agents
+html_extra_path = ["llms.txt"]

@@ -7,6 +7,7 @@ inside ADAM gives recursive multi-step forecasts, proper forecast variance,
 and information-criterion-based automatic order selection.
 """
 
+import inspect
 from typing import Literal, Optional
 
 import numpy as np
@@ -69,7 +70,9 @@ class SMA(ADAM):
         Verbosity level. 0 = silent.
 
     **kwargs
-        Additional arguments passed to ADAM (e.g. ``n_iterations``).
+        The ellipsis of R's ``sma()``: ``head_length`` only, as ``ADAM``. The other
+        parameters of ``ADAM`` (``regressors``, ``occurrence``, ...) are not
+        supported, and ``fit()`` takes no explanatory variables, as ``sma()``.
 
     Attributes
     ----------
@@ -110,21 +113,10 @@ class SMA(ADAM):
       Production Research. https://doi.org/10.1080/00207543.2017.1380326
     """
 
+    # The parameters of ADAM that sma() of R does not have: all but head_length
     _BLOCKED_KWARGS = frozenset(
-        {
-            "model",
-            "ar_order",
-            "i_order",
-            "ma_order",
-            "orders",
-            "arima_select",
-            "arma",
-            "initial",
-            "loss",
-            "bounds",
-            "distribution",
-            "lags",
-        }
+        {*inspect.signature(ADAM.__init__).parameters, "lambda", "print_level"}
+        - {"self", "kwargs", "head_length"}
     )
 
     def __init__(
@@ -166,7 +158,7 @@ class SMA(ADAM):
             **kwargs,
         )
 
-    def fit(self, y: NDArray, X: Optional[NDArray] = None) -> "SMA":
+    def fit(self, y: NDArray) -> "SMA":  # type: ignore[override]
         """Fit the SMA model to time series data."""
         # Determine order and obs_in_sample before calling super().fit()
         n = len(y)
@@ -199,7 +191,7 @@ class SMA(ADAM):
         self.bounds = "none"
         self.distribution = "dnorm"
 
-        super().fit(y, X)
+        super().fit(y)
 
         self.model = f"SMA({order})"
         if self._ICs_array is not None:

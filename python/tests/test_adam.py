@@ -1772,7 +1772,7 @@ def test_unknown_distribution_raises(distribution):
         AutoADAM(distribution=["dnorm", distribution])
 
 
-@pytest.mark.parametrize("cls", [ADAM, AutoADAM, ES, MSARIMA, SMA])
+@pytest.mark.parametrize("cls", [ADAM, AutoADAM, ES, MSARIMA])
 def test_an_unknown_occurrence_raises(cls):
     """As R's match.arg(): an unknown occurrence stops, it did not fall back
     to "none"."""

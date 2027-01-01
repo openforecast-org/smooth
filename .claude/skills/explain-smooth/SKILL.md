@@ -294,8 +294,11 @@ is the **median** by default and the intervals are asymmetric.
 
 ### Occurrence models — `OM`, `OMG`, `AutoOM` (intermittent demand)
 For intermittent series these model the **probability that demand occurs** (the
-`o_t` Bernoulli term), independently of its size; pair them with a size model
-(e.g. an `ADAM`) for the full intermittent forecast.
+`o_t` Bernoulli term), independently of its size. Their fitted values and
+forecasts are probabilities, not demand. The forecast of the intermittent demand
+comes from `ADAM` / `adam()` with `occurrence`, which is either the name of the
+type (ADAM then fits the occurrence model itself) or an already fitted `OM` /
+`OMG` (an `om()` / `omg()` / `oes()` object in R), used as it stands.
 - **`OM`** — single occurrence ETS model on the `plogis` link. `occurrence` ∈
   `{"fixed","odds-ratio","inverse-odds-ratio","direct"}`; model name renders as
   `oETS(MNN)[O]`-style. Interpret `fitted` as occurrence probabilities ∈ (0,1).
